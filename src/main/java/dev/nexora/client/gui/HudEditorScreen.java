@@ -16,32 +16,32 @@ public final class HudEditorScreen extends Screen {
  private static final Element[] ELEMENTS={ClientConfig.watermark,ClientConfig.island,ClientConfig.targetInfo,ClientConfig.coordinates};
  private static final int[] COLORS={0xFFFFFFFF,0xFFB7A5FF,0xFF7DE2D1,0xFFFFB36B,0xFFFF6F91,0xFF8BB8FF};
  private int selected;private boolean dragging;private double lastX,lastY;
- public HudEditorScreen(){super(Text.literal("NEXORA HUD STUDIO"));}
+ public HudEditorScreen(){super(Text.literal("NEXRA HUD STUDIO"));}
  private Element current(){return ELEMENTS[selected];}
  private int bx(int i){return switch(i){case 0->225;case 1->width/2-55;case 2->225;default->width-390;};}
  private int by(int i){return switch(i){case 0,1,3->72;default->height-115;};}
  private int previewW(){return selected==2?145:selected==3?138:selected==1?110:112;}
  private int previewH(){return selected==2?46:27;}
  @Override public void render(DrawContext c,int mx,int my,float d){
-  c.fill(0,0,width,height,0xD6000000);
-  for(int x=0;x<width;x+=28)c.fill(x,0,x+1,height,0x12FFFFFF);
-  for(int y=0;y<height;y+=28)c.fill(0,y,width,y+1,0x12FFFFFF);
-  int left=18,top=18;UiDraw.rounded(c,left,top,190,205,12,0xF20D1017);
-  c.drawText(textRenderer,NexoraText.of("HUD ELEMENTS"),left+13,top+13,0xFFF6F5FC,false);
-  for(int i=0;i<NAMES.length;i++){int yy=top+39+i*34;boolean on=i==selected;UiDraw.rounded(c,left+8,yy,174,28,7,on?0xFF302C40:0xFF191D26);c.drawText(textRenderer,NexoraText.of(NAMES[i]),left+17,yy+9,on?0xFFFFFFFF:0xFF9EA2AE,false);c.fill(left+159,yy+10,left+167,yy+18,ELEMENTS[i].visible?0xFF8BE0B7:0xFF555A66);}
+  c.fill(0,0,width,height,0xD61B1030);
+  for(int x=0;x<width;x+=28)c.fill(x,0,x+1,height,0x187A58B5);
+  for(int y=0;y<height;y+=28)c.fill(0,y,width,y+1,0x187A58B5);
+  int left=18,top=18;UiDraw.rounded(c,left,top,190,205,12,0xF2241640);
+  c.drawText(textRenderer,NexoraText.of("HUD ELEMENTS"),left+13,top+13,0xFFFFF8FF,false);
+  for(int i=0;i<NAMES.length;i++){int yy=top+39+i*34;boolean on=i==selected;UiDraw.rounded(c,left+8,yy,174,28,7,on?0xFF58347F:0xFF392451);c.drawText(textRenderer,NexoraText.of(NAMES[i]),left+17,yy+9,on?0xFFFFFFFF:0xFFD0BDEB,false);c.fill(left+159,yy+10,left+167,yy+18,ELEMENTS[i].visible?0xFF8BE0B7:0xFF555A66);}
   Element e=current();int x=bx(selected)+e.x,y=by(selected)+e.y;
   c.getMatrices().pushMatrix();c.getMatrices().translate(x,y);c.getMatrices().scale(e.scale*e.widthScale,e.scale*e.heightScale);
   UiDraw.rounded(c,0,0,previewW(),previewH(),8,((int)(217*e.opacity)<<24)|0x000B0D14);
   c.fill(0,0,3,previewH(),e.color);c.drawText(textRenderer,NexoraText.of(NAMES[selected]+"  /  PREVIEW"),10,9,e.color,false);c.getMatrices().popMatrix();
-  int rx=width-212,ry=18;UiDraw.rounded(c,rx,ry,194,292,12,0xF20D1017);
-  c.drawText(textRenderer,NexoraText.of("ELEMENT STYLE"),rx+13,ry+13,0xFFF6F5FC,false);
+  int rx=width-212,ry=18;UiDraw.rounded(c,rx,ry,194,292,12,0xF2241640);
+  c.drawText(textRenderer,NexoraText.of("ELEMENT STYLE"),rx+13,ry+13,0xFFFFF8FF,false);
   String[] labels={"VISIBILITY","OVERALL SIZE","WIDTH","HEIGHT","OPACITY","COLOR"};
   String[] values={e.visible?"VISIBLE":"HIDDEN",String.format(java.util.Locale.ROOT,"%.2fx",e.scale),String.format(java.util.Locale.ROOT,"%.2fx",e.widthScale),String.format(java.util.Locale.ROOT,"%.2fx",e.heightScale),Math.round(e.opacity*100)+"%","CHANGE"};
-  for(int i=0;i<labels.length;i++){int yy=ry+40+i*37;c.drawText(textRenderer,NexoraText.of(labels[i]),rx+12,yy+7,0xFF9CA2AF,false);UiDraw.rounded(c,rx+106,yy,75,26,7,0xFF252A35);c.drawText(textRenderer,NexoraText.of(values[i]),rx+113,yy+8,ClientConfig.clickGuiAccent,false);}
-  c.drawText(textRenderer,NexoraText.of("DRAG PREVIEW TO MOVE"),rx+13,ry+273,0xFF777F90,false);
-  c.drawText(textRenderer,NexoraText.of("ARROWS: NUDGE  ·  +/-: SCALE"),rx+13,ry+286,0xFF777F90,false);
-  int py=height-52;UiDraw.rounded(c,18,py,width-36,34,8,0xE6101219);
-  c.drawText(textRenderer,NexoraText.of("SELECT  ·  DRAG: MOVE  ·  WHEEL: SCALE  ·  SHIFT+WHEEL: OPACITY  ·  V: VISIBILITY  ·  C: COLOR  ·  R: RESET"),30,py+12,0xFFE1E1E9,false);
+  for(int i=0;i<labels.length;i++){int yy=ry+40+i*37;c.drawText(textRenderer,NexoraText.of(labels[i]),rx+12,yy+7,0xFFD0BDEB,false);UiDraw.rounded(c,rx+106,yy,75,26,7,0xFF422A63);c.drawText(textRenderer,NexoraText.of(values[i]),rx+113,yy+8,ClientConfig.clickGuiAccent,false);}
+  c.drawText(textRenderer,NexoraText.of("DRAG PREVIEW TO MOVE"),rx+13,ry+273,0xFFB69BCF,false);
+  c.drawText(textRenderer,NexoraText.of("ARROWS: NUDGE  ·  +/-: SCALE"),rx+13,ry+286,0xFFB69BCF,false);
+  int py=height-52;UiDraw.rounded(c,18,py,width-36,34,8,0xE62A1946);
+  c.drawText(textRenderer,NexoraText.of("SELECT  ·  DRAG: MOVE  ·  WHEEL: SCALE  ·  SHIFT+WHEEL: OPACITY  ·  V: VISIBILITY  ·  C: COLOR  ·  R: RESET"),30,py+12,0xFFF1E6FF,false);
   super.render(c,mx,my,d);
  }
  @Override public boolean mouseClicked(Click click,boolean doubled){
