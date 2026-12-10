@@ -123,7 +123,7 @@ Status legend:
 | Macros | Pending — user-configurable actions only |
 | Mines | Pending — server-specific integration must use authorized public interfaces |
 | NoCapsLock | Pending |
-| PickUpLogger | Pending |
+| PickUpLogger | Implemented in NEXRA — local pickup toast with item name and amount |
 | Protect | Pending |
 | PvPSafe | Implemented in NEXRA — low-health warning when other players are nearby |
 | ServerPackUnlocker | Pending — requires compatibility and server-policy review |

@@ -24,7 +24,8 @@
     "NoScoreboardMixin",
     "NoPortalOverlayMixin",
     "NoPlayerListMixin",
-    "LockSlotMixin"
+    "LockSlotMixin",
+    "PickupLoggerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

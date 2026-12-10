@@ -72,6 +72,7 @@ public final class FeatureManager {
   FEATURES.add(new StreamerModeFeature());
   FEATURES.add(new LockSlotFeature());
   FEATURES.add(new ChangeHandFeature());
+  FEATURES.add(new PickUpLoggerFeature());
   FEATURES.add(new TrailsFeature());
   FEATURES.add(new FireflyFeature());
   FEATURES.add(new CubesFeature());
