@@ -6,6 +6,8 @@ import dev.nexora.client.feature.FeatureManager;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
+import net.minecraft.world.debug.gizmo.GizmoDrawing;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.text.Text;
@@ -42,6 +44,7 @@ public final class NexraMarkerManager {
                                 .then(ClientCommandManager.literal("clear")
                                         .executes(context -> clear(context.getSource()))))));
         HudRenderCallback.EVENT.register((context, tickCounter) -> render(context));
+        WorldRenderEvents.AFTER_ENTITIES.register(context -> renderWorldLines());
     }
 
     private static int add(net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource source, String name) {
@@ -87,6 +90,19 @@ public final class NexraMarkerManager {
         save();
         source.sendFeedback(Text.literal("NEXRA: cleared " + count + " marker(s)."));
         return count;
+    }
+
+    private static void renderWorldLines() {
+        MinecraftClient client = MinecraftClient.getInstance();
+        if (client.player == null || client.world == null
+                || !FeatureManager.find("World Lines").map(feature -> feature.isEnabled()).orElse(false)) return;
+        String dimension = client.world.getRegistryKey().getValue().toString();
+        Vec3d origin = client.player.getEyePos();
+        for (Marker marker : MARKERS) {
+            if (!marker.dimension.equals(dimension)) continue;
+            Vec3d target = new Vec3d(marker.x, marker.y + 0.15, marker.z);
+            GizmoDrawing.line(origin, target, 0xB07F6BFF, 1.35f);
+        }
     }
 
     private static void render(DrawContext context) {

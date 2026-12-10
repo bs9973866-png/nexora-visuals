@@ -90,7 +90,7 @@ Status legend:
 | TrapTimer | Pending |
 | ViewModel | Existing foundation — NEXRA view-model controls |
 | Wave | Implemented in NEXRA — periodic expanding ground wave rings |
-| WorldLines | Pending |
+| WorldLines | Implemented in NEXRA — world-space lines from the player to saved local markers |
 | WorldLyrics | Pending |
 | Zoom | Implemented in NEXRA — reversible client FOV zoom with restoration |
 
