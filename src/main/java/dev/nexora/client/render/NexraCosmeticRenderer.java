@@ -13,6 +13,8 @@ import net.minecraft.world.debug.gizmo.GizmoDrawing;
 public final class NexraCosmeticRenderer {
     private static final DrawStyle HAT_CROWN = DrawStyle.stroked(0xFFE2C8FF, 2.0f);
     private static final DrawStyle HAT_BRIM = DrawStyle.stroked(0xFF9D6BDE, 2.2f);
+    private static final DrawStyle HALO = DrawStyle.stroked(0xFFFFD98A, 2.4f);
+    private static final DrawStyle ORBIT = DrawStyle.stroked(0xFFB58BFF, 1.8f);
 
     private NexraCosmeticRenderer() {}
 
@@ -30,6 +32,33 @@ public final class NexraCosmeticRenderer {
         if (FeatureManager.find("Hats").map(Feature::isEnabled).orElse(false)) {
             GizmoDrawing.box(new Box(x - 0.23, y + 0.02, z - 0.23, x + 0.23, y + 0.11, z + 0.23), HAT_BRIM);
             GizmoDrawing.box(new Box(x - 0.15, y + 0.11, z - 0.15, x + 0.15, y + 0.34, z + 0.15), HAT_CROWN);
+        }
+
+        if (FeatureManager.find("Halo").map(Feature::isEnabled).orElse(false)) {
+            double cy = y + 0.48;
+            Vec3d previous = null;
+            for (int i = 0; i <= 48; i++) {
+                double angle = Math.PI * 2.0 * i / 48.0;
+                Vec3d point = new Vec3d(x + Math.cos(angle) * 0.30, cy + Math.sin(angle) * 0.055, z + Math.sin(angle) * 0.30);
+                if (previous != null) GizmoDrawing.line(previous, point, 0xFFFFD98A, 2.4f);
+                previous = point;
+            }
+        }
+
+        if (FeatureManager.find("Orbitals").map(Feature::isEnabled).orElse(false)) {
+            long time = client.world.getTime();
+            for (int ring = 0; ring < 2; ring++) {
+                Vec3d previous = null;
+                double phase = time * 0.035 * (ring == 0 ? 1.0 : -1.0);
+                for (int i = 0; i <= 40; i++) {
+                    double angle = Math.PI * 2.0 * i / 40.0 + phase;
+                    double radius = ring == 0 ? 0.38 : 0.46;
+                    double tilt = ring == 0 ? 0.18 : -0.18;
+                    Vec3d point = new Vec3d(x + Math.cos(angle) * radius, y + 0.55 + Math.sin(angle) * radius * tilt, z + Math.sin(angle) * radius);
+                    if (previous != null) GizmoDrawing.line(previous, point, 0xFFB58BFF, 1.8f);
+                    previous = point;
+                }
+            }
         }
 
         if (FeatureManager.find("Custom Models").map(Feature::isEnabled).orElse(false)) {
