@@ -48,8 +48,8 @@ Status legend:
 | Firefly | Implemented in NEXRA — lightweight ambient accent particles around the local player |
 | FogBlur | Existing foundation — fog and post-processing controls; parity pending |
 | FrameESP | Implemented in NEXRA — cached item-frame outline ESP |
-| FriendLabels | Pending |
-| FriendMarkers | Pending |
+| FriendLabels | Implemented in NEXRA — friend badge prefix in player name tags |
+| FriendMarkers | Implemented in NEXRA — world-space guide lines to saved friends |
 | FriendScreen | Pending |
 | Gamma | Implemented in NEXRA — temporary client-side maximum brightness with restoration |
 | GuiCustomized | Existing foundation — NEXRA theme and appearance settings |

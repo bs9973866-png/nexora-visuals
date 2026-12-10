@@ -26,7 +26,8 @@
     "NoPlayerListMixin",
     "LockSlotMixin",
     "PickupLoggerMixin",
-    "KillEffectMixin"
+    "KillEffectMixin",
+    "FriendLabelsMixin"
   ],
   "injectors": {
     "defaultRequire": 1
