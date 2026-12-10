@@ -20,7 +20,7 @@ public final class WorldEspRenderer {
  private static final int MAX_TARGETS=32;
  
  private static final int REFRESH_INTERVAL_TICKS=5;
- private static final DrawStyle TARGET_STYLE=DrawStyle.stroked(0xFFFF7D9B,1.8f);
+ private static final DrawStyle TARGET_STYLE=DrawStyle.stroked(0xFFE6E8ED,2.0f);
  private static final List<LivingEntity> CACHED_ENTITIES=new ArrayList<>(MAX_TARGETS);
  private static ClientWorld cachedWorld;
  private static int ticksUntilRefresh;
@@ -56,7 +56,7 @@ public final class WorldEspRenderer {
    if(!living.isAlive())continue;
    boolean target=living==hit;
    if(esp)GizmoDrawing.box(living.getBoundingBox().expand(0.025),target&&highlight?TARGET_STYLE:boxStyle);
-   if(tracers)GizmoDrawing.line(eye,living.getBoundingBox().getCenter(),target?0xFFFF7D9B:0xAAB7A5FF,target?ClientConfig.targetEspThickness+0.3f:ClientConfig.targetEspThickness);
+   if(tracers)GizmoDrawing.line(eye,living.getBoundingBox().getCenter(),target?0xFFE6E8ED:0x99E6E8ED,target?ClientConfig.targetEspThickness+0.3f:ClientConfig.targetEspThickness);
   }
  }
 }
