@@ -11,6 +11,7 @@ import dev.nexora.client.hud.NexoraToast;
 import dev.nexora.client.feature.impl.WeatherFeature;
 import dev.nexora.client.render.WorldEspRenderer;
 import dev.nexora.client.render.NexoraParticleSystem;
+import dev.nexora.client.marker.NexraMarkerManager;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
@@ -76,6 +77,7 @@ public final class NexoraClient implements ClientModInitializer {
         });
 
         NexoraHud.register();
+        NexraMarkerManager.register();
         NexoraOverlayModules.register();
         WorldEspRenderer.register();
     }
