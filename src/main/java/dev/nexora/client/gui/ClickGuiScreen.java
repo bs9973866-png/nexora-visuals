@@ -79,7 +79,7 @@ public final class ClickGuiScreen extends Screen {
         int contentX=185;
         c.drawText(textRenderer,NexoraText.of(selected.title().toUpperCase()),contentX,82,0xFFF5F6FA,false);
         int enabledInCategory=(int)FeatureManager.byCategory(selected).stream().filter(Feature::isEnabled).count();
-        c.drawText(textRenderer,NexoraText.of("МОДУЛИ  /  "+enabledInCategory+" ИЗ "+FeatureManager.byCategory(selected).size()+" ВКЛЮЧЕНО"),contentX,100,0xFF858C9B,false);
+        c.drawText(textRenderer,NexoraText.of("АКТИВНО  "+enabledInCategory+" / "+FeatureManager.byCategory(selected).size()),contentX,100,0xFF858C9B,false);
         UiDraw.rounded(c,W-238,91,105,23,7,enabledOnly?0xFF343047:0xFF1B202A);
         c.drawText(textRenderer,NexoraText.of(enabledOnly?"● ВКЛЮЧЁННЫЕ":"ВСЕ МОДУЛИ"),W-230,99,enabledOnly?ClientConfig.clickGuiAccent:0xFFADB3C0,false);
         boolean anyEnabled=FeatureManager.byCategory(selected).stream().anyMatch(Feature::isEnabled);
