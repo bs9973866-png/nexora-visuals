@@ -38,6 +38,7 @@ public final class FeatureManager {
   FEATURES.add(new GammaFeature());
   FEATURES.add(new ZoomFeature());
   FEATURES.add(new ArmorNotifierFeature());
+  FEATURES.add(new QuickRespawnFeature());
   initialized=true;
   ClientConfig.restoreFeatureStates();
  }
@@ -53,5 +54,6 @@ public final class FeatureManager {
   find("Gamma").filter(GammaFeature.class::isInstance).map(GammaFeature.class::cast).filter(Feature::isEnabled).ifPresent(GammaFeature::tick);
   find("Zoom").filter(ZoomFeature.class::isInstance).map(ZoomFeature.class::cast).filter(Feature::isEnabled).ifPresent(ZoomFeature::tick);
   find("Armor Notifier").filter(ArmorNotifierFeature.class::isInstance).map(ArmorNotifierFeature.class::cast).filter(Feature::isEnabled).ifPresent(ArmorNotifierFeature::tick);
+  find("Quick Respawn").filter(QuickRespawnFeature.class::isInstance).map(QuickRespawnFeature.class::cast).filter(Feature::isEnabled).ifPresent(QuickRespawnFeature::tick);
  }
 }

@@ -18,7 +18,7 @@ Status legend:
 | HealHelper | Pending |
 | ItemScroller | Pending |
 | LockSlot | Pending |
-| QuickRespawn | Pending |
+| QuickRespawn | Implemented in NEXRA — one-shot respawn request on the death screen |
 | ShiftTap | Pending |
 | TapeMouse | Pending |
 
