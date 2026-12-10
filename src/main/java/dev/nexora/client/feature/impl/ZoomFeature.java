@@ -9,7 +9,7 @@ public final class ZoomFeature extends Feature {
     private Double previousFov;
 
     public ZoomFeature() {
-        super("Zoom", "Smoothly narrows the client field of view while enabled", FeatureCategory.VISUALS, false);
+        super("Zoom", "Narrows the client field of view while enabled", FeatureCategory.VISUALS, false);
     }
 
     public void tick() {
