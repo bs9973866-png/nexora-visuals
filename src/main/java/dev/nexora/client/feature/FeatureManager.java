@@ -78,6 +78,7 @@ public final class FeatureManager {
   FEATURES.add(new PingMarkerFeature());
   FEATURES.add(new FriendLabelsFeature());
   FEATURES.add(new FriendMarkersFeature());
+  FEATURES.add(new ScoreboardFeature());
   FEATURES.add(new WorldLinesFeature());
   FEATURES.add(new KillEffectFeature());
   FEATURES.add(new TrailsFeature());

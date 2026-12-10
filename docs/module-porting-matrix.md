@@ -77,7 +77,7 @@ Status legend:
 | PotionHighlight | Implemented in NEXRA — active effect names, levels and remaining time |
 | Prediction | Pending |
 | Saturation | Implemented in NEXRA — live saturation and hunger HUD |
-| Scoreboard | Pending |
+| Scoreboard | Implemented in NEXRA — custom player/world/position/FPS/ping status board |
 | SeeInvisible | Pending |
 | ShulkerPreview | Pending |
 | SpeechBubbles | Pending |
