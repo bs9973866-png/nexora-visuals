@@ -19,11 +19,11 @@ public abstract class EntityCollisionMixin {
     @Inject(method = "findCollisions", at = @At("RETURN"), cancellable = true)
     private static void nexora$addSnowCollision(Entity entity, World world, Box box,
                                                 CallbackInfoReturnable<List<VoxelShape>> cir) {
-        if (world.isClient() && !cir.getReturnValue().isEmpty()) {
+        if (world.isClient()() && !cir.getReturnValue().isEmpty()) {
             List<VoxelShape> shapes = new ArrayList<>(cir.getReturnValue());
             NexoraParticleSystem.appendSnowCollisions(world, box, shapes);
             cir.setReturnValue(shapes);
-        } else if (world.isClient) {
+        } else if (world.isClient()) {
             List<VoxelShape> shapes = new ArrayList<>();
             NexoraParticleSystem.appendSnowCollisions(world, box, shapes);
             if (!shapes.isEmpty()) cir.setReturnValue(shapes);
