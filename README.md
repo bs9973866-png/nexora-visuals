@@ -7,6 +7,10 @@ An original purple-themed Minecraft 1.21.11 client built on Fabric and Java 21. 
 - Product name: **NEXRA VISUALS**
 - Primary palette: violet, purple and lavender.
 - Theme source: `dev.nexora.client.theme.NexraTheme`
+- Original vector mark: `assets/nexra/textures/brand/nexra-mark.svg`
+- Fabric/mod icon: `assets/nexra/icon.png`
+- Original 64×32 cape texture: `assets/nexra/textures/cape/nexra_cape.png`
+- Shared in-game monogram renderer: `dev.nexora.client.theme.NexraBrand`
 - The theme centralizes ARGB colors and brand labels for UI components.
 
 ## Planned rebuild scope
@@ -26,9 +30,9 @@ The following systems are part of the Nexra product specification and must be im
 
 ## Current implementation
 
-The existing client foundation includes Fabric client initialization, a category-based Click GUI, HUD editor, appearance screen, HUD overlay, weather presets, world ESP, particles and a post-processing pipeline.
+The existing client foundation includes Fabric client initialization, a category-based Click GUI, HUD editor, appearance screen, HUD overlay, weather presets, world ESP, particles and a post-processing pipeline. The NEXRA mark is now used in the Click GUI, HUD watermark, notifications, appearance studio, HUD editor, main menu and pause menu. Optional `Nexra Name Tags` and `Nexra Cape` modules add the NEXRA monogram to player labels and apply the custom cape to the local player.
 
-The violet brand foundation has been added in `NexraTheme`. Existing legacy implementation is not yet a completed Nexra redesign; each screen and feature still requires integration with the shared theme and functional QA.
+The violet brand foundation and first-party logo/cape assets are committed on the working branch. The complete client redesign is still in progress, and the new mixins/modules have not yet been verified by a local Gradle build or in-game test.
 
 ## Controls
 
@@ -37,6 +41,7 @@ The violet brand foundation has been added in `NexraTheme`. Existing legacy impl
 - **F9** — open Appearance settings.
 - **F10** — cycle weather quality.
 - **Left click** a feature — enable or disable it.
+- In the Click GUI under **Рендер**, enable `Nexra Cape` and `Nexra Name Tags` for the new cosmetics.
 
 ## Build
 
