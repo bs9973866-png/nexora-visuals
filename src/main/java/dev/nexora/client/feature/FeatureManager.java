@@ -41,6 +41,7 @@ public final class FeatureManager {
   FEATURES.add(new QuickRespawnFeature());
   FEATURES.add(new AutoEatFeature());
   FEATURES.add(new AutoSwapFeature());
+  FEATURES.add(new HealHelperFeature());
   initialized=true;
   ClientConfig.restoreFeatureStates();
  }

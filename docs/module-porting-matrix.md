@@ -15,7 +15,7 @@ Status legend:
 | AutoSprint | Implemented in NEXRA — Auto Sprint |
 | AutoSwap | Implemented in NEXRA — selects the fastest hotbar tool while mining a targeted block |
 | FastExp | Pending |
-| HealHelper | Pending |
+| HealHelper | Implemented in NEXRA — low-health warning with golden-apple inventory count |
 | ItemScroller | Pending |
 | LockSlot | Pending |
 | QuickRespawn | Implemented in NEXRA — one-shot respawn request on the death screen |

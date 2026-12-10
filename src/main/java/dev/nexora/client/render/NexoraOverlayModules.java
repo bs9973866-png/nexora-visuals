@@ -39,6 +39,7 @@ public final class NexoraOverlayModules {
   }
   if(on("Low Health Alert")&&mc.player.getHealth()<=6f){c.fill(0,0,sw,3,0xDFFF465F);c.fill(0,sh-3,sw,sh,0xDFFF465F);c.fill(0,0,3,sh,0xDFFF465F);c.fill(sw-3,0,sw,sh,0xDFFF465F);panel(c,sw/2-53,sh/2+25,"LOW HEALTH");}
   if(on("FPS Graph"))fpsGraph(c,sw-112,sh-66,100,48,mc);
+  if(on("Heal Helper")&&mc.player.getHealth()<=8f){int healing=0;for(int i=0;i<mc.player.getInventory().size();i++){var st=mc.player.getInventory().getStack(i);if(st.isOf(Items.GOLDEN_APPLE)||st.isOf(Items.ENCHANTED_GOLDEN_APPLE))healing+=st.getCount();}panel(c,sw/2-82,sh-54,"LOW HP  ·  GOLDEN APPLES "+healing);}
  }
  private static void fpsGraph(DrawContext c,int x,int y,int w,int h,MinecraftClient mc){if(++historyClock%3==0){FPS_HISTORY.addLast(mc.getCurrentFps());while(FPS_HISTORY.size()>w/2)FPS_HISTORY.removeFirst();}UiDraw.rounded(c,x-6,y-6,w+12,h+12,7,0xB9211438);int i=0;for(int fps:FPS_HISTORY){int bh=Math.max(2,Math.min(h,(int)(fps/240f*h)));c.fill(x+i*2,y+h-bh,x+i*2+1,y+h,0xFFB7A5FF);i++;}c.drawText(mc.textRenderer,NexoraText.of("FPS "+mc.getCurrentFps()),x,y-3,0xFFFFFFFF,false);}
  private static void panel(DrawContext c,int x,int y,String s){int w=MinecraftClient.getInstance().textRenderer.getWidth(s)+18;UiDraw.rounded(c,x,y,w,20,7,0xD9211438);c.drawText(MinecraftClient.getInstance().textRenderer,NexoraText.of(s),x+9,y+6,0xFFF0EEFA,false);}
