@@ -120,7 +120,7 @@ Status legend:
 | HWHelper | Pending — server-specific integration must use authorized public interfaces |
 | InventoryManager | Pending |
 | Joiner | Pending |
-| Macros | Pending — user-configurable actions only |
+| Macros | Implemented in NEXRA — named, user-triggered chat message macros with local persistence |
 | Mines | Pending — server-specific integration must use authorized public interfaces |
 | NoCapsLock | Implemented in NEXRA — local lowercase chat input when enabled |
 | PickUpLogger | Implemented in NEXRA — local pickup toast with item name and amount |
