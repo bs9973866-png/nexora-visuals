@@ -85,19 +85,19 @@ public final class ModuleSettingsScreen extends Screen {
 
     @Override public boolean mouseClicked(Click click, boolean doubled) {
         double x = click.x(), y = click.y();
-        if (x >= left + 465 && x <= left + 520 && y >= top + 96 && y <= top + 144) {
+        if (click.button() == 0 && x >= left + 465 && x <= left + 520 && y >= top + 96 && y <= top + 144) {
             feature.toggle();
             ClientConfig.save();
             NexoraToast.show("NEXORA / " + feature.getName(),
                     feature.isEnabled() ? "Модуль активирован" : "Модуль отключён");
             return true;
         }
-        if (hasHudControls() && x >= left + 25 && x <= left + 200
+        if (click.button() == 0 && hasHudControls() && x >= left + 25 && x <= left + 200
                 && y >= top + 265 && y <= top + 290) {
             MinecraftClient.getInstance().setScreen(new HudEditorScreen(this));
             return true;
         }
-        if (hasHudControls() && y >= top + 205 && y <= top + 239) {
+        if (click.button() == 0 && hasHudControls() && y >= top + 205 && y <= top + 239) {
             if (x >= left + 215 && x <= left + 280) {
                 ClientConfig.hudScale = ClientConfig.clamp(ClientConfig.hudScale
                         + (x < left + 244 ? -0.05f : 0.05f), 0.5f, 2f);
