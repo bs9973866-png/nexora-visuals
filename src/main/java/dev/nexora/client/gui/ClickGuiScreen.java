@@ -71,7 +71,7 @@ public final class ClickGuiScreen extends Screen {
             String detail = feature.getDescription();
             if (feature instanceof WeatherFeature) detail = "Preset: " + WeatherFeature.getWeather() + "  · RMB cycle";
             else if (feature instanceof WorldTweaksFeature) detail = "Time: " + WorldTweaksFeature.getPreset() + "  · RMB cycle";
-            else if (feature instanceof ViewModelFeature) detail = "Preset: " + ViewModelFeature.getPreset() + "  · RMB cycle";
+            else if (feature instanceof ViewModelFeature) detail = "Independent XYZ / rotation / scale  · RMB settings";
             context.drawText(textRenderer, NexoraText.of(detail), contentX + 14, rowY + 24, 0xFF85858D, false);
             int switchX = x + PANEL_WIDTH - 53;
             UiDraw.rounded(context, switchX, rowY + 10, 25, 14, 7,
@@ -116,7 +116,7 @@ public final class ClickGuiScreen extends Screen {
                 } else if (feature instanceof WorldTweaksFeature) {
                     WorldTweaksFeature.cyclePreset();
                 } else if (feature instanceof ViewModelFeature) {
-                    ViewModelFeature.cyclePreset();
+                    client.setScreen(new ViewModelSettingsScreen());
                 }
                 return true;
             }
