@@ -86,6 +86,7 @@ public final class FeatureManager {
   FEATURES.add(new CustomHitBoxFeature());
   FEATURES.add(new HatsFeature());
   FEATURES.add(new CustomModelsFeature());
+  FEATURES.add(new PredictionFeature());
   FEATURES.add(new WorldLinesFeature());
   FEATURES.add(new KillEffectFeature());
   FEATURES.add(new TrailsFeature());

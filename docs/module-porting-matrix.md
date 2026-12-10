@@ -75,7 +75,7 @@ Status legend:
 | Particles | Existing foundation — NEXRA particle system |
 | PingMarker | Implemented in NEXRA — temporary 60-second world ping via /nexra ping |
 | PotionHighlight | Implemented in NEXRA — active effect names, levels and remaining time |
-| Prediction | Pending |
+| Prediction | Implemented in NEXRA — local trajectory preview for player-owned projectiles |
 | Saturation | Implemented in NEXRA — live saturation and hunger HUD |
 | Scoreboard | Implemented in NEXRA — custom player/world/position/FPS/ping status board |
 | SeeInvisible | Implemented in NEXRA — renders invisible entities to the local player only |
