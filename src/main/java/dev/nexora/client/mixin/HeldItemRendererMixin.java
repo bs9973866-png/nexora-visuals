@@ -23,14 +23,7 @@ public abstract class HeldItemRendererMixin {
             matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(ViewModelFeature.rotationY));
             matrices.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(ViewModelFeature.rotationZ));
         }
-        if(SwingAnimationFeature.active) {
-            float t=(System.nanoTime()%3_200_000_000L)/1_000_000_000.0f;
-            float wave=(float)Math.sin(t*Math.PI*2.0f);
-            float strength=SwingAnimationFeature.strength;
-            matrices.translate(wave*0.009f,Math.abs(wave)*0.012f,0.0f);
-            matrices.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(wave*1.1f*strength));
-            matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(Math.abs(wave)*0.8f*strength));
-        }
+
     }
 
     @Inject(method="applySwingOffset", at=@At("HEAD"))

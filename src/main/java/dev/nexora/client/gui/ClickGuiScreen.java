@@ -1,5 +1,6 @@
 package dev.nexora.client.gui;
 
+
 import dev.nexora.client.config.ClientConfig;
 import dev.nexora.client.feature.Feature;
 import dev.nexora.client.feature.FeatureCategory;
@@ -96,6 +97,7 @@ public final class ClickGuiScreen extends Screen {
 
         c.fill(20,H-39,W-20,H-38,0x24FFFFFF);
         c.drawText(textRenderer,NexoraText.of("RIGHT SHIFT  ЗАКРЫТЬ"),22,H-26,0xFF858C9B,false);
+        c.drawText(textRenderer,NexoraText.of("HUD РЕДАКТОР  [H]"),W/2-64,H-26,ClientConfig.clickGuiAccent,false);
         c.drawText(textRenderer,NexoraText.of("МАСШТАБ  "+Math.round(scale*100)+"%"),W-185,H-26,0xFF858C9B,false);
         c.getMatrices().popMatrix();
     }
@@ -104,6 +106,7 @@ public final class ClickGuiScreen extends Screen {
         double mx=logicalX(click.x()),my=logicalY(click.y());
         int button=click.button();
         if(button==0&&mx>=W-190&&mx<=W-15&&my>=12&&my<=52){MinecraftClient.getInstance().setScreen(new AppearanceScreen(this));return true;}
+        if(button==0&&mx>=W/2-75&&mx<=W/2+75&&my>=H-38&&my<=H-12){MinecraftClient.getInstance().setScreen(new HudEditorScreen());return true;}
         if(button!=0&&button!=1)return super.mouseClicked(click,doubled);
         if(button==0&&mx>=15&&mx<=52&&my>=12&&my<=52){
             int[] accents={0xFFB7A5FF,0xFF71D6C2,0xFF78A9FF,0xFFFFA86B,0xFFFF7EAA,0xFFE6D879};

@@ -4,6 +4,8 @@ import dev.nexora.client.config.ClientConfig;
 import dev.nexora.client.config.ClientConfig.Element;
 import dev.nexora.client.render.NexoraText;
 import dev.nexora.client.render.UiDraw;
+import dev.nexora.client.feature.FeatureManager;
+import dev.nexora.client.feature.impl.SyncAnimationsFeature;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
@@ -15,18 +17,20 @@ public final class NexoraHud {
     private NexoraHud(){}
     public static void register(){HudRenderCallback.EVENT.register((ctx,tick)->render(ctx));}
     private static void render(DrawContext c){
+        boolean sync=FeatureManager.find("Sync Animations").map(f->f.isEnabled()).orElse(false);
+        float syncPulse=sync?(float)(0.94+0.06*Math.sin(SyncAnimationsFeature.phase(2.4f)*Math.PI*2.0)):1.0f;
         MinecraftClient mc=MinecraftClient.getInstance();
         if(!ClientConfig.hudEnabled||mc.options.hudHidden||mc.player==null)return;
         if(ClientConfig.watermarkEnabled&&ClientConfig.watermark.visible) {
             Element e=ClientConfig.watermark;c.getMatrices().pushMatrix();c.getMatrices().translate(12+e.x,12+e.y);c.getMatrices().scale(e.scale*ClientConfig.hudScale*e.widthScale,e.scale*ClientConfig.hudScale*e.heightScale);
-            panel(c,0,0,112,27,e.opacity*ClientConfig.hudOpacity);c.drawText(mc.textRenderer,NexoraText.of("NEXORA"),10,9,e.color,false);
+            panel(c,0,0,112,27,e.opacity*ClientConfig.hudOpacity*syncPulse);c.drawText(mc.textRenderer,NexoraText.of("NEXORA"),10,9,e.color,false);
             c.fill(79,10,81,17,alpha(ClientConfig.hudAccent,e.opacity*ClientConfig.hudOpacity));c.getMatrices().popMatrix();
         }
         if(ClientConfig.islandEnabled&&ClientConfig.island.visible) {
             Element e=ClientConfig.island;String status=ClientConfig.showFps?mc.getCurrentFps()+" FPS":"VISUAL CLIENT";
             int w=mc.textRenderer.getWidth(status)+24,center=c.getScaledWindowWidth()/2;
             c.getMatrices().pushMatrix();c.getMatrices().translate(center-w/2+e.x,12+e.y);c.getMatrices().scale(e.scale*ClientConfig.hudScale*e.widthScale,e.scale*ClientConfig.hudScale*e.heightScale);
-            panel(c,0,0,w,27,e.opacity*ClientConfig.hudOpacity);c.fill(12,23,16,27,alpha(ClientConfig.hudAccent,e.opacity*ClientConfig.hudOpacity));
+            panel(c,0,0,w,27,e.opacity*ClientConfig.hudOpacity*syncPulse);c.fill(12,23,16,27,alpha(ClientConfig.hudAccent,e.opacity*ClientConfig.hudOpacity));
             c.drawText(mc.textRenderer,NexoraText.of(status),21,9,e.color,false);c.getMatrices().popMatrix();
         }
         if(ClientConfig.targetInfoEnabled&&ClientConfig.targetInfo.visible&&mc.crosshairTarget instanceof EntityHitResult hit&&hit.getEntity() instanceof LivingEntity target&&target.isAlive()){
