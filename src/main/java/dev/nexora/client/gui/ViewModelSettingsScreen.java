@@ -36,7 +36,7 @@ public final class ViewModelSettingsScreen extends Screen {
         super.render(c,mx,my,d);
     }
     @Override public boolean mouseClicked(Click click,boolean doubled){if(click.button()==0){for(int i=0;i<7;i++){int y=top+78+i*32;if(click.y()>=y-5&&click.y()<=y+17&&click.x()>=left+195&&click.x()<=left+440){active=i;update(i,click.x());return true;}}}return super.mouseClicked(click,doubled);}
-    @Override public boolean mouseDragged(double x,double y,int button,double dx,double dy){if(active>=0&&button==0){update(active,x);return true;}return super.mouseDragged(x,y,button,dx,dy);}
+    @Override public boolean mouseDragged(Click click,double dx,double dy){if(active>=0&&click.button()==0){update(active,click.x());return true;}return super.mouseDragged(click,dx,dy);}
     @Override public boolean mouseReleased(Click click){if(click.button()==0){active=-1;return true;}return super.mouseReleased(click);}
     @Override public boolean keyPressed(net.minecraft.client.input.KeyInput input){if(input.key()==82){ViewModelFeature.reset();ClientConfig.save();return true;}return super.keyPressed(input);}
     @Override public boolean shouldPause(){return false;}
