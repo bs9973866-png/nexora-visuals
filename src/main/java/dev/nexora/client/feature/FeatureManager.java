@@ -82,6 +82,7 @@ public final class FeatureManager {
   FEATURES.add(new ItemHelperFeature());
   FEATURES.add(new AmbienceFeature());
   FEATURES.add(new ShulkerPreviewFeature());
+  FEATURES.add(new ProtectFeature());
   FEATURES.add(new WorldLinesFeature());
   FEATURES.add(new KillEffectFeature());
   FEATURES.add(new TrailsFeature());

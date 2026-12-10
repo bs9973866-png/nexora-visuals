@@ -124,7 +124,7 @@ Status legend:
 | Mines | Pending — server-specific integration must use authorized public interfaces |
 | NoCapsLock | Pending |
 | PickUpLogger | Implemented in NEXRA — local pickup toast with item name and amount |
-| Protect | Pending |
+| Protect | Implemented in NEXRA — health, armor and totem status panel with low-health warning |
 | PvPSafe | Implemented in NEXRA — low-health warning when other players are nearby |
 | ServerPackUnlocker | Pending — requires compatibility and server-policy review |
 | StreamerMode | Existing foundation — masks player names in NEXRA target and distance HUD; full vanilla UI coverage pending |
