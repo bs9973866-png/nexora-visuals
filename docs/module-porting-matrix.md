@@ -20,7 +20,7 @@ Status legend:
 | LockSlot | Implemented in NEXRA — locks the selected hotbar slot until disabled |
 | QuickRespawn | Implemented in NEXRA — one-shot respawn request on the death screen |
 | ShiftTap | Existing foundation — Auto Sprint and sprint-state helpers are present; tap timing pending |
-| TapeMouse | Pending |
+| TapeMouse | Pending — automatic mouse clicking needs server-rule and anti-cheat review |
 
 ## Render and visual (67)
 
@@ -69,7 +69,7 @@ Status legend:
 | KillEffect | Implemented in NEXRA — violet particle burst on client-observed entity death |
 | MainMenu | Existing foundation — NEXRA branded main menu overlay; full redesign pending |
 | Markers | Implemented in NEXRA — persistent local waypoints |
-| MeteorFly | Pending |
+| MeteorFly | Pending — movement automation requires server-rule and anti-cheat review |
 | NameTag | Implemented in NEXRA — NEXRA name tags |
 | NoFluids | Implemented in NEXRA — cancels local fluid surface rendering when enabled |
 | NoRender | Existing foundation — NEXRA No Particles suppresses particle rendering; other render filters pending |
@@ -104,8 +104,8 @@ Status legend:
 | AnarchyFinder | Pending — requires independent design and server-policy review |
 | AucSearch | Pending — requires independent design and server-policy review |
 | AutoEvent | Pending — event providers must be public/authorized; no embedded credentials |
-| AutoLogin | Pending — credentials must never be stored in plaintext or copied from source |
-| AutoMessage | Pending |
+| AutoLogin | Pending — credentials must use an approved secure vault; no plaintext storage or copied source secrets |
+| AutoMessage | Existing foundation — Macros provides manual, user-triggered chat messages; automatic messaging is intentionally not included |
 | AutoReconnect | Implemented in NEXRA — retries the last server up to two times with a five-second delay |
 | AutoResell | Pending — requires independent design and server-policy review |
 | ChatHelper | Implemented in NEXRA — local coordinate/dimension/help commands and clipboard support |
