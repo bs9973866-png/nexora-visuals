@@ -52,7 +52,7 @@ public final class ClickGuiScreen extends Screen {
             int itemY = sideY + 12 + index * 37;
             boolean active = category == selected;
             if (active) UiDraw.rounded(context, sideX + 7, itemY - 5, 119, 29, 8, 0xFF292930);
-            context.drawText(textRenderer, category.title().copy().styled(style -> style.withFont(new StyleSpriteSource.Font(Identifier.of("nexora", "display")))), sideX + 17, itemY + 4,
+            context.drawText(textRenderer, NexoraText.of(category.title()), sideX + 17, itemY + 4,
                     active ? 0xFFFFFFFF : 0xFF898991, false);
             index++;
         }
