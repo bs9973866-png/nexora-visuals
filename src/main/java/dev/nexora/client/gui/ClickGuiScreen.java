@@ -133,7 +133,8 @@ public final class ClickGuiScreen extends Screen {
     }
 
     @Override public boolean mouseScrolled(double mouseX,double mouseY,double horizontalAmount,double verticalAmount){
-        if(mouseX>=180&&mouseY>=120&&mouseY<=H-45){int max=Math.max(0,FeatureManager.byCategory(selected).size()-5);moduleScroll=Math.max(0,Math.min(max,moduleScroll+(verticalAmount<0?1:-1)));return true;}
+        double lx=logicalX(mouseX),ly=logicalY(mouseY);
+        if(lx>=180&&ly>=120&&ly<=H-45){int max=Math.max(0,FeatureManager.byCategory(selected).size()-5);moduleScroll=Math.max(0,Math.min(max,moduleScroll+(verticalAmount<0?1:-1)));return true;}
         ClientConfig.clickGuiScale=ClientConfig.clamp(ClientConfig.clickGuiScale+(verticalAmount>0?0.05f:-0.05f),0.75f,1.35f);
         scale=ClientConfig.clickGuiScale;
         ClientConfig.save();
