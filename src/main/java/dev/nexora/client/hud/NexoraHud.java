@@ -38,7 +38,7 @@ public final class NexoraHud {
                     UiDraw.alpha(0xFF11141A, e.opacity * globalOpacity), false);
             c.drawText(mc.textRenderer, NexoraText.of("NEXORA"), 37, 8,
                     UiDraw.alpha(e.color, e.opacity * globalOpacity), false);
-            c.drawText(mc.textRenderer, NexoraText.of("VISUAL CLIENT"), 37, 21,
+            c.drawText(mc.textRenderer, NexoraText.of("CLIENT"), 37, 21,
                     UiDraw.alpha(0xFF9CA6B4, e.opacity * globalOpacity), false);
             UiDraw.badge(c, 91, 10, 32, "LIVE", 0x334C5968,
                     UiDraw.alpha(0xFFE6E8ED, e.opacity * globalOpacity));
@@ -80,7 +80,7 @@ public final class NexoraHud {
             c.getMatrices().translate(12 + e.x, c.getScaledWindowHeight() - 62 + e.y);
             c.getMatrices().scale(e.scale * ClientConfig.hudScale * e.widthScale,
                     e.scale * ClientConfig.hudScale * e.heightScale);
-            panel(c, 0, 0, w, 49, e.opacity * globalOpacity, true);
+            panel(c, 0, 0, w, 55, e.opacity * globalOpacity, true);
             c.drawText(mc.textRenderer, NexoraText.of(name), 10, 8,
                     UiDraw.alpha(e.color, e.opacity * globalOpacity), false);
             UiDraw.badge(c, w - mc.textRenderer.getWidth(health) - 23, 7,
@@ -89,8 +89,8 @@ public final class NexoraHud {
             float ratio = target.getMaxHealth() <= 0 ? 0
                     : MathHelper.clamp(target.getHealth() / target.getMaxHealth(), 0, 1);
             int barW = w - 20;
-            UiDraw.rounded(c, 10, 34, barW, 4, 2, UiDraw.alpha(0xFF343B45, e.opacity));
-            UiDraw.rounded(c, 10, 34, Math.max(2, Math.round(barW * ratio)), 4, 2,
+            UiDraw.rounded(c, 10, 44, barW, 4, 2, UiDraw.alpha(0xFF343B45, e.opacity));
+            UiDraw.rounded(c, 10, 44, Math.max(2, Math.round(barW * ratio)), 4, 2,
                     UiDraw.alpha(ClientConfig.hudAccent, e.opacity * globalOpacity));
             c.getMatrices().popMatrix();
         }
@@ -99,16 +99,16 @@ public final class NexoraHud {
             Element e = ClientConfig.coordinates;
             String coords = MathHelper.floor(mc.player.getX()) + "  "
                     + MathHelper.floor(mc.player.getY()) + "  " + MathHelper.floor(mc.player.getZ());
-            int w = mc.textRenderer.getWidth(coords) + 26;
+            int w = mc.textRenderer.getWidth(coords) + 62;
             int x = c.getScaledWindowWidth() - w - 12;
             c.getMatrices().pushMatrix();
             c.getMatrices().translate(x + e.x, 12 + e.y);
             c.getMatrices().scale(e.scale * ClientConfig.hudScale * e.widthScale,
                     e.scale * ClientConfig.hudScale * e.heightScale);
             panel(c, 0, 0, w, 30, e.opacity * globalOpacity, false);
-            UiDraw.badge(c, 7, 7, 29, "XYZ", 0x33434D5A,
+            UiDraw.badge(c, 7, 7, 36, "XYZ", 0x33434D5A,
                     UiDraw.alpha(0xFFE6E8ED, e.opacity * globalOpacity));
-            c.drawText(mc.textRenderer, NexoraText.of(coords), 43, 10,
+            c.drawText(mc.textRenderer, NexoraText.of(coords), 50, 10,
                     UiDraw.alpha(e.color, e.opacity * globalOpacity), false);
             c.getMatrices().popMatrix();
         }
