@@ -39,6 +39,19 @@ public final class NexoraHud {
             context.drawText(client.textRenderer, status, center - width / 2 + 21, 21, 0xFFECECEF, false);
         }
 
+        if (ClientConfig.targetEspEnabled && client.crosshairTarget instanceof EntityHitResult espHit
+                && espHit.getEntity() instanceof LivingEntity espTarget && espTarget.isAlive()) {
+            double distance = client.player.distanceTo(espTarget);
+            float scale = (float) (42.0 / Math.max(1.0, distance));
+            int boxHeight = Math.max(24, Math.min(150, Math.round(espTarget.getHeight() * scale)));
+            int boxWidth = Math.max(16, Math.min(100, Math.round(espTarget.getWidth() * scale * 1.65f)));
+            int centerX = context.getScaledWindowWidth() / 2;
+            int centerY = context.getScaledWindowHeight() / 2;
+            int left = centerX - boxWidth / 2;
+            int top = centerY - boxHeight / 2;
+            drawCornerBox(context, left, top, boxWidth, boxHeight, 0xFFF4F4F6);
+        }
+
         if (ClientConfig.targetInfoEnabled && client.crosshairTarget instanceof EntityHitResult hit
                 && hit.getEntity() instanceof LivingEntity target && target.isAlive()) {
             String name = target.getName().getString();
