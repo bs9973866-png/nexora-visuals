@@ -110,35 +110,65 @@ public final class NexraMarkerManager {
             Vec3d target = new Vec3d(marker.x, marker.y + 0.15, marker.z);
             GizmoDrawing.line(origin, target, 0xB07F6BFF, 1.35f);
         }
+        if (PING != null && pingTicks > 0 && PING.dimension.equals(dimension)
+                && FeatureManager.find("Ping Marker").map(feature -> feature.isEnabled()).orElse(false)) {
+            GizmoDrawing.line(origin, new Vec3d(PING.x, PING.y + 0.15, PING.z), 0xFFFF79B8, 1.8f);
+        }
     }
 
-    private static int setPing(net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource source) {\n        MinecraftClient client = MinecraftClient.getInstance();\n        if (client.player == null || client.world == null) return 0;\n        Vec3d pos = client.crosshairTarget == null ? client.player.getPos().add(client.player.getRotationVec(1.0f).multiply(8.0)) : client.crosshairTarget.getPos();\n        PING = new Marker("PING", client.world.getRegistryKey().getValue().toString(), pos.x, pos.y, pos.z);\n        pingTicks = 1200;\n        source.sendFeedback(Text.literal("NEXRA: ping placed for 60 seconds."));\n        return 1;\n    }\n\n    private static void render(DrawContext context) {
+    private static int setPing(net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource source) {
+        MinecraftClient client = MinecraftClient.getInstance();
+        if (client.player == null || client.world == null) return 0;
+        Vec3d pos = client.crosshairTarget == null ? client.player.getPos().add(client.player.getRotationVec(1.0f).multiply(8.0)) : client.crosshairTarget.getPos();
+        PING = new Marker("PING", client.world.getRegistryKey().getValue().toString(), pos.x, pos.y, pos.z);
+        pingTicks = 1200;
+        source.sendFeedback(Text.literal("NEXRA: ping placed for 60 seconds."));
+        return 1;
+    }
+
+    private static void render(DrawContext context) {
         MinecraftClient client = MinecraftClient.getInstance();
         if (client.player == null || client.world == null || client.options.hudHidden) return;
-        boolean markersEnabled = FeatureManager.find("Nexra Markers").map(feature -> feature.isEnabled()).orElse(false);\n        boolean pingEnabled = FeatureManager.find("Ping Marker").map(feature -> feature.isEnabled()).orElse(false);\n        if (!markersEnabled && !pingEnabled) return;
+        boolean markersEnabled = FeatureManager.find("Nexra Markers").map(feature -> feature.isEnabled()).orElse(false);
+        boolean pingEnabled = FeatureManager.find("Ping Marker").map(feature -> feature.isEnabled()).orElse(false);
+        if (!markersEnabled && !pingEnabled) return;
+
         String dimension = client.world.getRegistryKey().getValue().toString();
         Vec3d playerPos = new Vec3d(client.player.getX(), client.player.getY(), client.player.getZ());
         List<Marker> visible = markersEnabled ? MARKERS.stream()
                 .filter(marker -> marker.dimension.equals(dimension))
                 .sorted(Comparator.comparingDouble(marker -> playerPos.squaredDistanceTo(new Vec3d(marker.x, marker.y, marker.z))))
-                .limit(5).toList();
-        if (visible.isEmpty()) return;
+                .limit(5).toList() : List.of();
+        boolean showPing = pingEnabled && PING != null && pingTicks > 0 && PING.dimension.equals(dimension);
+        if (visible.isEmpty() && !showPing) return;
 
-        int width = 188;
-        int height = 22 + visible.size() * 18;
-        int x = context.getScaledWindowWidth() - width - 12;
-        int y = context.getScaledWindowHeight() - height - 14;
-        context.fill(x, y, x + width, y + height, 0xD9211438);
-        context.fill(x + 10, y + 1, x + width - 10, y + 2, 0x887C55B5);
-        context.drawText(client.textRenderer, Text.literal("NEXRA  ·  МЕТКИ"), x + 10, y + 8, 0xFFDCCBFF, false);
-        int rowY = y + 25;
-        for (Marker marker : visible) {
-            double distance = playerPos.distanceTo(new Vec3d(marker.x, marker.y, marker.z));
-            String label = marker.name.length() > 17 ? marker.name.substring(0, 16) + "…" : marker.name;
-            context.drawText(client.textRenderer, Text.literal(label), x + 10, rowY, 0xFFF1E8FF, false);
-            String value = Math.round(distance) + " m";
-            context.drawText(client.textRenderer, Text.literal(value), x + width - 10 - client.textRenderer.getWidth(value), rowY, 0xFFBCA8D8, false);
-            rowY += 18;
+        if (!visible.isEmpty()) {
+            int width = 188;
+            int height = 22 + visible.size() * 18;
+            int x = context.getScaledWindowWidth() - width - 12;
+            int y = context.getScaledWindowHeight() - height - 14;
+            context.fill(x, y, x + width, y + height, 0xD9211438);
+            context.fill(x + 10, y + 1, x + width - 10, y + 2, 0x887C55B5);
+            context.drawText(client.textRenderer, Text.literal("NEXRA  ·  МЕТКИ"), x + 10, y + 8, 0xFFDCCBFF, false);
+            int rowY = y + 25;
+            for (Marker marker : visible) {
+                double distance = playerPos.distanceTo(new Vec3d(marker.x, marker.y, marker.z));
+                String label = marker.name.length() > 17 ? marker.name.substring(0, 16) + "…" : marker.name;
+                context.drawText(client.textRenderer, Text.literal(label), x + 10, rowY, 0xFFF1E8FF, false);
+                String value = Math.round(distance) + " m";
+                context.drawText(client.textRenderer, Text.literal(value), x + width - 10 - client.textRenderer.getWidth(value), rowY, 0xFFBCA8D8, false);
+                rowY += 18;
+            }
+        }
+
+        if (showPing) {
+            double distance = playerPos.distanceTo(new Vec3d(PING.x, PING.y, PING.z));
+            String label = "PING  ·  " + Math.round(distance) + " m  ·  " + (pingTicks / 20) + "s";
+            int x = 12;
+            int y = context.getScaledWindowHeight() - 36;
+            int width = client.textRenderer.getWidth(label) + 20;
+            context.fill(x, y, x + width, y + 24, 0xD9271740);
+            context.drawText(client.textRenderer, Text.literal(label), x + 10, y + 8, 0xFFFFB5D5, false);
         }
     }
 
