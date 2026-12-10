@@ -3,6 +3,7 @@ package dev.nexora.client;
 import dev.nexora.client.config.ClientConfig;
 import dev.nexora.client.feature.FeatureManager;
 import dev.nexora.client.gui.ClickGuiScreen;
+import dev.nexora.client.gui.HudEditorScreen;
 import dev.nexora.client.hud.NexoraHud;
 import dev.nexora.client.render.WorldEspRenderer;
 import net.fabricmc.api.ClientModInitializer;
@@ -16,12 +17,16 @@ import org.lwjgl.glfw.GLFW;
 public final class NexoraClient implements ClientModInitializer {
     public static final String MOD_ID = "nexora";
     private static KeyBinding openGuiKey;
+    private static KeyBinding openHudEditorKey;
     private static final KeyBinding.Category CATEGORY = KeyBinding.Category.create(Identifier.of(MOD_ID, "general"));
 
     @Override
     public void onInitializeClient() {
         ClientConfig.load();
         FeatureManager.initialize();
+
+        openHudEditorKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.nexora.hud_editor", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_F8, CATEGORY));
 
         openGuiKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.nexora.open_gui",
@@ -32,6 +37,9 @@ public final class NexoraClient implements ClientModInitializer {
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             FeatureManager.tick();
+            while (openHudEditorKey.wasPressed()) {
+                if (client.currentScreen == null) client.setScreen(new HudEditorScreen());
+            }
             while (openGuiKey.wasPressed()) {
                 if (client.currentScreen == null) {
                     client.setScreen(new ClickGuiScreen());
