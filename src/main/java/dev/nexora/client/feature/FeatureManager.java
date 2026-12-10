@@ -43,6 +43,7 @@ public final class FeatureManager {
   FEATURES.add(new AutoSwapFeature());
   FEATURES.add(new HealHelperFeature());
   FEATURES.add(new TntTimerFeature());
+  FEATURES.add(new HitRangeFeature());
   initialized=true;
   ClientConfig.restoreFeatureStates();
  }

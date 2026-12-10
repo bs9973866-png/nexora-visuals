@@ -58,7 +58,7 @@ Status legend:
 | HitBubbles | Pending |
 | HitColor | Pending |
 | HitCounter | Pending |
-| HitRange | Pending |
+| HitRange | Implemented in NEXRA — live crosshair hit-distance HUD |
 | Hud | Existing foundation — NEXRA HUD and editor |
 | ItemHelper | Pending |
 | ItemPhysic | Pending |
