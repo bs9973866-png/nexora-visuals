@@ -4,6 +4,7 @@ import dev.nexora.client.config.ClientConfig;
 import dev.nexora.client.feature.FeatureManager;
 import dev.nexora.client.gui.ClickGuiScreen;
 import dev.nexora.client.hud.NexoraHud;
+import dev.nexora.client.render.WorldEspRenderer;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
@@ -39,5 +40,6 @@ public final class NexoraClient implements ClientModInitializer {
         });
 
         NexoraHud.register();
+        WorldEspRenderer.register();
     }
 }
