@@ -93,6 +93,14 @@ public final class ClickGuiScreen extends Screen {
         double mx=logicalX(click.x()),my=logicalY(click.y());
         int button=click.button();
         if(button!=0&&button!=1)return super.mouseClicked(click,doubled);
+        if(button==0&&mx>=15&&mx<=52&&my>=12&&my<=52){
+            int[] accents={0xFFB7A5FF,0xFF71D6C2,0xFF78A9FF,0xFFFFA86B,0xFFFF7EAA,0xFFE6D879};
+            int next=0;
+            for(int n=0;n<accents.length;n++)if(accents[n]==ClientConfig.clickGuiAccent)next=(n+1)%accents.length;
+            ClientConfig.clickGuiAccent=accents[next];
+            ClientConfig.save();
+            return true;
+        }
         int i=0;
         for(FeatureCategory category:FeatureCategory.values()){
             int iy=91+i*39;
