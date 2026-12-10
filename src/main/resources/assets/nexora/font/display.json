@@ -1,1 +1,1 @@
-{"providers":[{"type":"ttf","file":"nexora:font/roboto.ttf","shift":[0,0],"size":11,"oversample":2}]}
+{"providers":[{"type":"ttf","file":"nexora:font/roboto.ttf","shift":[0,0],"size":11,"oversample":2},{"type":"reference","id":"minecraft:default"}]}

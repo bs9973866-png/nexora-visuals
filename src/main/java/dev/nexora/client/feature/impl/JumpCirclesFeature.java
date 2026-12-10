@@ -2,16 +2,16 @@ package dev.nexora.client.feature.impl;
 
 import dev.nexora.client.feature.Feature;
 import dev.nexora.client.feature.FeatureCategory;
+import dev.nexora.client.render.NexoraParticleSystem;
 import net.minecraft.client.MinecraftClient;
-import net.minecraft.particle.ParticleTypes;
 
-/** Emits a lightweight ring of particles at the player's take-off point. */
+/** Jump rings are simulated and rendered by NEXORA, never by ParticleManager. */
 public final class JumpCirclesFeature extends Feature {
     private boolean wasOnGround = true;
     private int cooldown;
 
     public JumpCirclesFeature() {
-        super("Jump Circles", "Subtle ring effect on every jump", FeatureCategory.VISUALS, false);
+        super("Jump Circles", "NEXORA world-space ring on player take-off", FeatureCategory.VISUALS, false);
     }
 
     public void tick() {
@@ -22,17 +22,9 @@ public final class JumpCirclesFeature extends Feature {
         }
         if (cooldown > 0) cooldown--;
         boolean grounded = client.player.isOnGround();
-        if (isEnabled() && wasOnGround && !grounded && client.player.getVelocity().y > 0.08 && cooldown == 0) {
-            var p = client.player;
-            double y = p.getY() + 0.06;
-            for (int i = 0; i < 24; i++) {
-                double angle = Math.PI * 2.0 * i / 24.0;
-                double radius = 0.48;
-                client.particleManager.addParticle(ParticleTypes.END_ROD,
-                        p.getX() + Math.cos(angle) * radius, y,
-                        p.getZ() + Math.sin(angle) * radius,
-                        Math.cos(angle) * 0.012, 0.008, Math.sin(angle) * 0.012);
-            }
+        if (isEnabled() && wasOnGround && !grounded
+                && client.player.getVelocity().y > 0.08 && cooldown == 0) {
+            NexoraParticleSystem.jumpBurst();
             cooldown = 8;
         }
         wasOnGround = grounded;
