@@ -71,6 +71,7 @@ public final class FeatureManager {
   FEATURES.add(new PvPSafeFeature());
   FEATURES.add(new StreamerModeFeature());
   FEATURES.add(new LockSlotFeature());
+  FEATURES.add(new ChangeHandFeature());
   initialized=true;
   ClientConfig.restoreFeatureStates();
  }
@@ -91,6 +92,7 @@ public final class FeatureManager {
   find("No Nausea").filter(NoNauseaFeature.class::isInstance).map(NoNauseaFeature.class::cast).filter(Feature::isEnabled).ifPresent(NoNauseaFeature::tick);
   find("No Darkness").filter(NoDarknessFeature.class::isInstance).map(NoDarknessFeature.class::cast).filter(Feature::isEnabled).ifPresent(NoDarknessFeature::tick);
   find("No FOV Effect").filter(NoFovEffectFeature.class::isInstance).map(NoFovEffectFeature.class::cast).filter(Feature::isEnabled).ifPresent(NoFovEffectFeature::tick);
+  find("Change Hand").filter(ChangeHandFeature.class::isInstance).map(ChangeHandFeature.class::cast).filter(Feature::isEnabled).ifPresent(ChangeHandFeature::tick);
   find("Effect Remind").filter(EffectRemindFeature.class::isInstance).map(EffectRemindFeature.class::cast).filter(Feature::isEnabled).ifPresent(EffectRemindFeature::tick);
   find("Quick Respawn").filter(QuickRespawnFeature.class::isInstance).map(QuickRespawnFeature.class::cast).filter(Feature::isEnabled).ifPresent(QuickRespawnFeature::tick);
   find("Auto Eat").filter(AutoEatFeature.class::isInstance).map(AutoEatFeature.class::cast).filter(Feature::isEnabled).ifPresent(AutoEatFeature::tick);

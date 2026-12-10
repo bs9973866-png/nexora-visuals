@@ -33,7 +33,7 @@ Status legend:
 | AspectRatio | Pending |
 | BlockOverlay | Implemented in NEXRA — targeted block name and coordinates HUD |
 | Cape | Implemented in NEXRA — original NEXRA cape |
-| ChangeHand | Pending |
+| ChangeHand | Implemented in NEXRA — temporarily switches the main hand to left and restores the prior setting |
 | ClickGui | Existing foundation — NEXRA Click GUI |
 | Cooldowns | Implemented in NEXRA — live attack cooldown percentage HUD |
 | Cosmetics | Existing foundation — NEXRA cape and name tags; catalogue pending |
