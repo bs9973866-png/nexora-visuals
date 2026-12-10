@@ -114,7 +114,7 @@ Status legend:
 | FakePlayer | Pending — local-only behavior to be assessed |
 | FastLabel | Pending |
 | FreeFPS | Implemented in NEXRA — raises the local FPS cap and restores the previous setting |
-| Freelook | Pending |
+| Freelook | Implemented in NEXRA — independent camera yaw/pitch while player rotation stays fixed |
 | FTHelper | Pending — server-specific integration must use authorized public interfaces |
 | Globals | Implemented in NEXRA — local dimension, coordinates, biome and player-count HUD |
 | HWHelper | Pending — server-specific integration must use authorized public interfaces |

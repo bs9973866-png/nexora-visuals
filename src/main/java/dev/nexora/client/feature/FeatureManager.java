@@ -91,6 +91,7 @@ public final class FeatureManager {
   FEATURES.add(new ItemPhysicFeature());
   FEATURES.add(new ItemScrollerFeature());
   FEATURES.add(new ChatHelperFeature());
+  FEATURES.add(new FreelookFeature());
   FEATURES.add(new WorldLinesFeature());
   FEATURES.add(new KillEffectFeature());
   FEATURES.add(new TrailsFeature());
@@ -125,6 +126,7 @@ public final class FeatureManager {
   find("No Nausea").filter(NoNauseaFeature.class::isInstance).map(NoNauseaFeature.class::cast).filter(Feature::isEnabled).ifPresent(NoNauseaFeature::tick);
   find("No Darkness").filter(NoDarknessFeature.class::isInstance).map(NoDarknessFeature.class::cast).filter(Feature::isEnabled).ifPresent(NoDarknessFeature::tick);
   find("No FOV Effect").filter(NoFovEffectFeature.class::isInstance).map(NoFovEffectFeature.class::cast).filter(Feature::isEnabled).ifPresent(NoFovEffectFeature::tick);
+  find("Freelook").filter(FreelookFeature.class::isInstance).map(FreelookFeature.class::cast).filter(Feature::isEnabled).ifPresent(FreelookFeature::tick);
   find("Change Hand").filter(ChangeHandFeature.class::isInstance).map(ChangeHandFeature.class::cast).filter(Feature::isEnabled).ifPresent(ChangeHandFeature::tick);
   find("Trails").filter(TrailsFeature.class::isInstance).map(TrailsFeature.class::cast).filter(Feature::isEnabled).ifPresent(TrailsFeature::tick);
   find("Firefly").filter(FireflyFeature.class::isInstance).map(FireflyFeature.class::cast).filter(Feature::isEnabled).ifPresent(FireflyFeature::tick);

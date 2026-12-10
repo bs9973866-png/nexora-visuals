@@ -31,7 +31,9 @@
     "SeeInvisibleMixin",
     "NoCapsLockMixin",
     "ItemPhysicMixin",
-    "ItemScrollerMixin"
+    "ItemScrollerMixin",
+    "FreelookEntityMixin",
+    "FreelookCameraMixin"
   ],
   "injectors": {
     "defaultRequire": 1
