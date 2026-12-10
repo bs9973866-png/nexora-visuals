@@ -6,6 +6,7 @@ import dev.nexora.client.feature.impl.DynamicIslandFeature;
 import dev.nexora.client.feature.impl.FpsFeature;
 import dev.nexora.client.feature.impl.HudFeature;
 import dev.nexora.client.feature.impl.TargetInfoFeature;
+import dev.nexora.client.feature.impl.TargetEspFeature;
 import dev.nexora.client.feature.impl.WatermarkFeature;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -20,6 +21,7 @@ public final class FeatureManager {
   if(initialized)return;
   FEATURES.add(new HudFeature());
   FEATURES.add(new TargetInfoFeature());
+  FEATURES.add(new TargetEspFeature());
   FEATURES.add(new CoordinatesFeature());
   FEATURES.add(new FpsFeature());
   FEATURES.add(new WatermarkFeature());
