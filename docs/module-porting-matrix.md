@@ -65,7 +65,7 @@ Status legend:
 | ItemHelper | Implemented in NEXRA — held-item name, count and durability HUD |
 | ItemPhysic | Implemented in NEXRA — stable dropped-item rendering with vanilla bob offset removed |
 | JumpCircle | Existing foundation — jump circles |
-| Karaoke | Pending |
+| Karaoke | Existing foundation — World Lyrics supports user-supplied lyric text; audio sync is not ported |
 | KillEffect | Implemented in NEXRA — violet particle burst on client-observed entity death |
 | MainMenu | Existing foundation — NEXRA branded main menu overlay; full redesign pending |
 | Markers | Implemented in NEXRA — persistent local waypoints |
