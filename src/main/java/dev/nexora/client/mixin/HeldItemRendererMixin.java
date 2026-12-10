@@ -32,4 +32,17 @@ public abstract class HeldItemRendererMixin {
             matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(Math.abs(wave)*0.8f*strength));
         }
     }
+
+    @Inject(method="applySwingOffset", at=@At("HEAD"))
+    private void nexora$hitAnimation(MatrixStack matrices, Arm arm, float swingProgress, CallbackInfo ci) {
+        if (!SwingAnimationFeature.active || swingProgress <= 0.0f) return;
+        float p = Math.max(0.0f, Math.min(1.0f, swingProgress));
+        float wave = SwingAnimationFeature.hitX(p) * SwingAnimationFeature.strength;
+        float lift = SwingAnimationFeature.hitY(p) * SwingAnimationFeature.strength;
+        float side = arm == Arm.RIGHT ? 1.0f : -1.0f;
+        matrices.translate(side * wave * 0.12f, -lift * 0.10f, -Math.sin(p * Math.PI) * 0.045f);
+        matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(-wave * 24.0f));
+        matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(side * lift * 16.0f));
+        matrices.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(side * wave * 18.0f));
+    }
 }

@@ -6,6 +6,8 @@ import dev.nexora.client.feature.FeatureCategory;
 import dev.nexora.client.feature.FeatureManager;
 import dev.nexora.client.feature.impl.ViewModelFeature;
 import dev.nexora.client.feature.impl.WeatherFeature;
+import dev.nexora.client.feature.impl.FogFeature;
+import dev.nexora.client.feature.impl.SwingAnimationFeature;
 import dev.nexora.client.feature.impl.WorldTweaksFeature;
 import dev.nexora.client.render.NexoraText;
 import dev.nexora.client.render.UiDraw;
@@ -45,8 +47,8 @@ public final class ClickGuiScreen extends Screen {
         UiDraw.rounded(c,20,17,27,27,9,ClientConfig.clickGuiAccent);
         c.drawText(textRenderer,NexoraText.of("N"),28,24,0xFF101116,false);
         c.drawText(textRenderer,NexoraText.of("NEXORA"),58,18,0xFFF5F6FA,false);
-        c.drawText(textRenderer,NexoraText.of("VISUAL CONTROL CENTER"),58,34,0xFF888E9D,false);
-        c.drawText(textRenderer,NexoraText.of("APPEARANCE  ↗"),W-175,25,ClientConfig.clickGuiAccent,false);
+        c.drawText(textRenderer,NexoraText.of("ЦЕНТР УПРАВЛЕНИЯ"),58,34,0xFF888E9D,false);
+        c.drawText(textRenderer,NexoraText.of("ВНЕШНИЙ ВИД  ↗"),W-175,25,ClientConfig.clickGuiAccent,false);
 
         UiDraw.rounded(c,18,76,145,H-98,12,0xFF12151C);
         int i=0;
@@ -62,8 +64,8 @@ public final class ClickGuiScreen extends Screen {
 
         int contentX=185;
         c.drawText(textRenderer,NexoraText.of(selected.title().toUpperCase()),contentX,82,0xFFF5F6FA,false);
-        c.drawText(textRenderer,NexoraText.of("Manage visual modules and their behavior"),contentX,100,0xFF858C9B,false);
-        c.drawText(textRenderer,NexoraText.of("LMB  TOGGLE     RMB  SETTINGS"),W-224,101,0xFF777F90,false);
+        c.drawText(textRenderer,NexoraText.of("Управление визуальными модулями и эффектами"),contentX,100,0xFF858C9B,false);
+        c.drawText(textRenderer,NexoraText.of("ЛКМ  ВКЛ/ВЫКЛ     ПКМ  РЕЖИМ"),W-224,101,0xFF777F90,false);
         featureStartY=128;
         int row=0;
         var visibleFeatures=FeatureManager.byCategory(selected);
@@ -75,11 +77,13 @@ public final class ClickGuiScreen extends Screen {
             UiDraw.rounded(c,contentX,ry,W-contentX-20,43,9,
                     f.isEnabled()?0xFF202633:0xFF171B23);
             if(f.isEnabled())UiDraw.rounded(c,contentX+9,ry+10,3,23,2,ClientConfig.clickGuiAccent);
-            c.drawText(textRenderer,NexoraText.of(f.getName()),contentX+21,ry+7,0xFFF1F3F8,false);
-            String detail=f.getDescription();
-            if(f instanceof WeatherFeature)detail="Preset: "+WeatherFeature.getWeather()+"  · RMB cycle";
-            else if(f instanceof WorldTweaksFeature)detail="Time: "+WorldTweaksFeature.getPreset()+"  · RMB cycle";
-            else if(f instanceof ViewModelFeature)detail="Position / rotation / scale  · RMB settings";
+            c.drawText(textRenderer,NexoraText.of(russianName(f.getName())),contentX+21,ry+7,0xFFF1F3F8,false);
+            String detail=russianDescription(f.getName());
+            if(f instanceof WeatherFeature)detail="Погода: "+weatherName(WeatherFeature.getWeather())+"  · ПКМ сменить";
+            else if(f instanceof WorldTweaksFeature)detail="Время: "+WorldTweaksFeature.getPreset()+"  · ПКМ сменить";
+            else if(f instanceof ViewModelFeature)detail="Позиция / вращение / масштаб  · ПКМ настройки";
+            else if(f instanceof FogFeature)detail="Туман: "+fogName(FogFeature.getPreset())+"  · ПКМ сменить";
+            else if(f instanceof SwingAnimationFeature)detail="Удар: "+swingName(SwingAnimationFeature.getMode())+"  · ПКМ сменить";
             c.drawText(textRenderer,NexoraText.of(detail),contentX+21,ry+24,0xFF9299A8,false);
             int sx=W-55;
             UiDraw.rounded(c,sx,ry+14,27,15,8,f.isEnabled()?ClientConfig.clickGuiAccent:0xFF414753);
@@ -87,12 +91,12 @@ public final class ClickGuiScreen extends Screen {
             row++;
         }
         if(maxScroll>0){
-            c.drawText(textRenderer,NexoraText.of("SCROLL MODULES  "+(moduleScroll+1)+"/"+visibleFeatures.size()),W-178,365,0xFF777F90,false);
+            c.drawText(textRenderer,NexoraText.of("ПРОКРУТКА  "+(moduleScroll+1)+"/"+visibleFeatures.size()),W-178,365,0xFF777F90,false);
         }
 
         c.fill(20,H-39,W-20,H-38,0x24FFFFFF);
-        c.drawText(textRenderer,NexoraText.of("RIGHT SHIFT  CLOSE"),22,H-26,0xFF858C9B,false);
-        c.drawText(textRenderer,NexoraText.of("SCROLL  UI SCALE  "+Math.round(scale*100)+"%"),W-185,H-26,0xFF858C9B,false);
+        c.drawText(textRenderer,NexoraText.of("RIGHT SHIFT  ЗАКРЫТЬ"),22,H-26,0xFF858C9B,false);
+        c.drawText(textRenderer,NexoraText.of("МАСШТАБ  "+Math.round(scale*100)+"%"),W-185,H-26,0xFF858C9B,false);
         c.getMatrices().popMatrix();
     }
 
@@ -122,6 +126,8 @@ public final class ClickGuiScreen extends Screen {
             if(mx>=180&&mx<=W-15&&my>=ry&&my<=ry+43){
                 if(button==0)f.toggle();
                 else if(f instanceof WeatherFeature)WeatherFeature.cycleWeather();
+                else if(f instanceof FogFeature)FogFeature.cyclePreset();
+                else if(f instanceof SwingAnimationFeature)SwingAnimationFeature.cycleMode();
                 else if(f instanceof WorldTweaksFeature)WorldTweaksFeature.cyclePreset();
                 else if(f instanceof ViewModelFeature)MinecraftClient.getInstance().setScreen(new ViewModelSettingsScreen());
                 ClientConfig.save();
@@ -139,6 +145,59 @@ public final class ClickGuiScreen extends Screen {
         scale=ClientConfig.clickGuiScale;
         ClientConfig.save();
         return true;
+    }
+
+
+    private static String russianName(String name) {
+        return switch(name) {
+            case "Target ESP" -> "Подсветка сущностей";
+            case "Jump Circles" -> "Круги прыжка";
+            case "Swing Animation" -> "Анимация удара";
+            case "Weather" -> "Погода";
+            case "Fog" -> "Туман";
+            case "World Tweaks" -> "Атмосфера мира";
+            case "View Model" -> "Модель руки";
+            case "Blur + Bloom + Glow" -> "Размытие + свечение";
+            case "Sync Animations" -> "Синхронизация анимаций";
+            case "Ping HUD" -> "Пинг";
+            case "FPS Graph" -> "График FPS";
+            case "Clock HUD" -> "Часы";
+            case "Biome HUD" -> "Биом";
+            case "Totem Counter" -> "Счётчик тотемов";
+            case "Item Durability" -> "Прочность предмета";
+            case "Low Health Alert" -> "Низкое здоровье";
+            case "Weather HUD" -> "Индикатор погоды";
+            case "Tracers" -> "Трассеры";
+            case "Entity Distance" -> "Дистанция до сущностей";
+            case "Target Highlight" -> "Выделение цели";
+            case "Custom Crosshair" -> "Свой прицел";
+            case "Keystrokes" -> "Клавиши";
+            case "Armor Status" -> "Броня";
+            case "Potion Status" -> "Эффекты зелий";
+            case "Direction HUD" -> "Направление";
+            default -> name;
+        };
+    }
+    private static String russianDescription(String name) {
+        return switch(name) {
+            case "Fog" -> "Объёмные слои тумана вокруг игрока";
+            case "Weather" -> "Локальные эффекты дождя и снегопада";
+            case "Jump Circles" -> "Многослойная ударная волна при прыжке";
+            case "Swing Animation" -> "Настраиваемая анимация взмаха предметом";
+            case "World Tweaks" -> "Локальная настройка времени и атмосферы";
+            case "Tracers" -> "Линии до ближайших сущностей";
+            case "Target Highlight" -> "Выделение сущности под прицелом";
+            default -> "Визуальный модуль NEXORA";
+        };
+    }
+    private static String weatherName(WeatherFeature.Weather w) {
+        return switch(w) { case CLEAR -> "Ясно"; case RAIN -> "Дождь"; case SNOW -> "Снег"; case STORM -> "Шторм"; case BLIZZARD -> "Метель"; };
+    }
+    private static String fogName(FogFeature.Preset p) {
+        return switch(p) { case SOFT -> "Лёгкий"; case DENSE -> "Густой"; case COLD -> "Холодный"; case DREAM -> "Мягкий"; };
+    }
+    private static String swingName(SwingAnimationFeature.Mode m) {
+        return switch(m) { case CLASSIC -> "Классика"; case SNAP -> "Резкий"; case FLOW -> "Плавный"; case ORBIT -> "Орбита"; case HEAVY -> "Тяжёлый"; };
     }
 
     @Override public boolean shouldPause(){return false;}
