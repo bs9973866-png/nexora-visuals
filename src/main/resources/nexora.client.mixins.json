@@ -21,7 +21,8 @@
     "NoUnderwaterOverlayMixin",
     "NoInWallOverlayMixin",
     "NoBossBarMixin",
-    "NoScoreboardMixin"
+    "NoScoreboardMixin",
+    "NoPortalOverlayMixin"
   ],
   "injectors": {
     "defaultRequire": 1

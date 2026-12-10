@@ -66,6 +66,7 @@ public final class FeatureManager {
   FEATURES.add(new NoFovEffectFeature());
   FEATURES.add(new NoBossBarFeature());
   FEATURES.add(new NoScoreboardFeature());
+  FEATURES.add(new NoPortalOverlayFeature());
   initialized=true;
   ClientConfig.restoreFeatureStates();
  }
