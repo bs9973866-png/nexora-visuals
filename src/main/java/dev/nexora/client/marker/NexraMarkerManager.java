@@ -1,0 +1,164 @@
+package dev.nexora.client.marker;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import dev.nexora.client.feature.FeatureManager;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gui.DrawContext;
+import net.minecraft.text.Text;
+import net.minecraft.util.math.Vec3d;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+
+public final class NexraMarkerManager {
+    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+    private static final Path FILE = net.fabricmc.loader.api.FabricLoader.getInstance()
+            .getConfigDir().resolve("nexra-markers.json");
+    private static final List<Marker> MARKERS = new ArrayList<>();
+
+    private NexraMarkerManager() {}
+
+    public static void register() {
+        load();
+        ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) ->
+                dispatcher.register(ClientCommandManager.literal("nexra")
+                        .then(ClientCommandManager.literal("marker")
+                                .then(ClientCommandManager.literal("add")
+                                        .then(ClientCommandManager.argument("name", com.mojang.brigadier.arguments.StringArgumentType.greedyString())
+                                                .executes(context -> add(context.getSource(), com.mojang.brigadier.arguments.StringArgumentType.getString(context, "name")))))
+                                .then(ClientCommandManager.literal("remove")
+                                        .then(ClientCommandManager.argument("name", com.mojang.brigadier.arguments.StringArgumentType.greedyString())
+                                                .executes(context -> remove(context.getSource(), com.mojang.brigadier.arguments.StringArgumentType.getString(context, "name")))))
+                                .then(ClientCommandManager.literal("list")
+                                        .executes(context -> list(context.getSource())))
+                                .then(ClientCommandManager.literal("clear")
+                                        .executes(context -> clear(context.getSource()))))));
+        HudRenderCallback.EVENT.register((context, tickCounter) -> render(context));
+    }
+
+    private static int add(net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource source, String name) {
+        MinecraftClient client = MinecraftClient.getInstance();
+        if (client.player == null || client.world == null) {
+            source.sendFeedback(Text.literal("NEXRA: enter a world before adding a marker."));
+            return 0;
+        }
+        String clean = name.trim();
+        if (clean.isEmpty()) return 0;
+        String dimension = client.world.getRegistryKey().getValue().toString();
+        MARKERS.removeIf(marker -> marker.name.equalsIgnoreCase(clean) && marker.dimension.equals(dimension));
+        Vec3d pos = client.player.getPos();
+        MARKERS.add(new Marker(clean, dimension, pos.x, pos.y, pos.z));
+        save();
+        source.sendFeedback(Text.literal("NEXRA: marker saved — " + clean));
+        return 1;
+    }
+
+    private static int remove(net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource source, String name) {
+        String clean = name.trim();
+        boolean removed = MARKERS.removeIf(marker -> marker.name.equalsIgnoreCase(clean));
+        if (removed) save();
+        source.sendFeedback(Text.literal(removed ? "NEXRA: marker removed — " + clean : "NEXRA: marker not found — " + clean));
+        return removed ? 1 : 0;
+    }
+
+    private static int list(net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource source) {
+        if (MARKERS.isEmpty()) {
+            source.sendFeedback(Text.literal("NEXRA: no saved markers. Use /nexra marker add <name>."));
+        } else {
+            source.sendFeedback(Text.literal("NEXRA markers: " + MARKERS.size()));
+            for (Marker marker : MARKERS) {
+                source.sendFeedback(Text.literal("• " + marker.name + " — " + Math.round(marker.x) + " " + Math.round(marker.y) + " " + Math.round(marker.z) + " [" + marker.dimension + "]"));
+            }
+        }
+        return MARKERS.size();
+    }
+
+    private static int clear(net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource source) {
+        int count = MARKERS.size();
+        MARKERS.clear();
+        save();
+        source.sendFeedback(Text.literal("NEXRA: cleared " + count + " marker(s)."));
+        return count;
+    }
+
+    private static void render(DrawContext context) {
+        MinecraftClient client = MinecraftClient.getInstance();
+        if (client.player == null || client.world == null || client.options.hudHidden) return;
+        if (!FeatureManager.find("Nexra Markers").map(feature -> feature.isEnabled()).orElse(false)) return;
+        String dimension = client.world.getRegistryKey().getValue().toString();
+        List<Marker> visible = MARKERS.stream()
+                .filter(marker -> marker.dimension.equals(dimension))
+                .sorted(Comparator.comparingDouble(marker -> client.player.getPos().squaredDistanceTo(new Vec3d(marker.x, marker.y, marker.z))))
+                .limit(5).toList();
+        if (visible.isEmpty()) return;
+
+        int width = 188;
+        int height = 22 + visible.size() * 18;
+        int x = context.getScaledWindowWidth() - width - 12;
+        int y = context.getScaledWindowHeight() - height - 14;
+        context.fill(x, y, x + width, y + height, 0xD9211438);
+        context.fill(x + 10, y + 1, x + width - 10, y + 2, 0x887C55B5);
+        context.drawText(client.textRenderer, Text.literal("NEXRA  ·  МЕТКИ"), x + 10, y + 8, 0xFFDCCBFF, false);
+        int rowY = y + 25;
+        for (Marker marker : visible) {
+            double distance = client.player.getPos().distanceTo(new Vec3d(marker.x, marker.y, marker.z));
+            String label = marker.name.length() > 17 ? marker.name.substring(0, 16) + "…" : marker.name;
+            context.drawText(client.textRenderer, Text.literal(label), x + 10, rowY, 0xFFF1E8FF, false);
+            String value = Math.round(distance) + " m";
+            context.drawText(client.textRenderer, Text.literal(value), x + width - 10 - client.textRenderer.getWidth(value), rowY, 0xFFBCA8D8, false);
+            rowY += 18;
+        }
+    }
+
+    private static void load() {
+        if (!Files.exists(FILE)) return;
+        try {
+            Data data = GSON.fromJson(Files.readString(FILE), Data.class);
+            if (data != null && data.markers != null) {
+                MARKERS.clear();
+                MARKERS.addAll(data.markers);
+            }
+        } catch (IOException | RuntimeException exception) {
+            System.err.println("[NEXRA] Marker load failed: " + exception.getMessage());
+        }
+    }
+
+    private static void save() {
+        try {
+            Files.createDirectories(FILE.getParent());
+            Data data = new Data();
+            data.markers = new ArrayList<>(MARKERS);
+            Files.writeString(FILE, GSON.toJson(data));
+        } catch (IOException exception) {
+            System.err.println("[NEXRA] Marker save failed: " + exception.getMessage());
+        }
+    }
+
+    private static final class Data {
+        List<Marker> markers = new ArrayList<>();
+    }
+
+    private static final class Marker {
+        String name;
+        String dimension;
+        double x;
+        double y;
+        double z;
+
+        Marker(String name, String dimension, double x, double y, double z) {
+            this.name = name;
+            this.dimension = dimension;
+            this.x = x;
+            this.y = y;
+            this.z = z;
+        }
+    }
+}
