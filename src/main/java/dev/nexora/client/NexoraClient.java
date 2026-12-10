@@ -29,8 +29,8 @@ public final class NexoraClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        ClientConfig.load();
         FeatureManager.initialize();
+        ClientConfig.load();
         NexoraParticleSystem.register();
 
         openAppearanceKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
