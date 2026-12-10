@@ -15,7 +15,8 @@
     "MinecraftWindowTitleMixin",
     "FluidRendererMixin",
     "ParticleManagerMixin",
-    "NoHurtCamMixin"
+    "NoHurtCamMixin",
+    "NoBobMixin"
   ],
   "injectors": {
     "defaultRequire": 1
