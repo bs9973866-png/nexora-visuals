@@ -51,6 +51,17 @@ public final class NexoraParticleSystem {
         while (DOTS.size() > 240) DOTS.remove(0);
     }
 
+    public static void ambientAccent() {
+        MinecraftClient mc = MinecraftClient.getInstance();
+        if (mc.getWindow() == null) return;
+        double cx = mc.getWindow().getScaledWidth() * 0.5;
+        double cy = mc.getWindow().getScaledHeight() * 0.72;
+        double a = random() * Math.PI * 2.0;
+        double radius = 24 + random() * 30;
+        DOTS.add(new Dot(cx + Math.cos(a) * radius, cy + Math.sin(a) * radius,
+                Math.cos(a) * 0.18, Math.sin(a) * 0.18 - 0.08, 42, 2));
+    }
+
     private static double random() {
         seed ^= seed << 13; seed ^= seed >>> 7; seed ^= seed << 17;
         return (seed >>> 11) * 0x1.0p-53;
