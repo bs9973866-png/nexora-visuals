@@ -19,7 +19,8 @@ public final class ClientConfig {
     public static boolean hudEnabled=true,clickGuiBlur=true,showFps=true,showCoordinates=false;
     public static float clickGuiScale=1.0f;
     public static int clickGuiAccent=0xFFE6E8ED;
-    public static int appearanceRoundness=12,particleDensity=100;\n    public static float targetEspRange=28.0f,targetEspThickness=1.35f,crosshairSize=7.0f;
+    public static int appearanceRoundness=12,particleDensity=100;
+    public static float targetEspRange=28.0f,targetEspThickness=1.35f,crosshairSize=7.0f;
     public static boolean customParticles=true;
     public static boolean fpsBoost=false, particleOptimizer=false, espOptimizer=false, premiumWeather=true, weatherLite=false, hudMotionReduction=false;
     public static boolean watermarkEnabled=true,islandEnabled=true,targetInfoEnabled=true;
