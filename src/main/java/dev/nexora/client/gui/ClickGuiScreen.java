@@ -28,7 +28,7 @@ public final class ClickGuiScreen extends Screen {
     private boolean enabledOnly;
     private double scale=1.0;
 
-    public ClickGuiScreen(){super(Text.literal("NEXORA CONTROL CENTER"));}
+    public ClickGuiScreen(){super(Text.literal("NEXRA CONTROL CENTER"));}
 
     private double logicalX(double x){return (x-width/2.0)/scale+W/2.0;}
     private double logicalY(double y){return (y-height/2.0)/scale+H/2.0;}
@@ -42,50 +42,50 @@ public final class ClickGuiScreen extends Screen {
         c.getMatrices().scale((float)scale,(float)scale);
         c.getMatrices().translate(-W/2f,-H/2f);
 
-        UiDraw.rounded(c,0,0,W,H,20,0xF20A0C12);
-        UiDraw.outline(c,0,0,W,H,0x55FFFFFF);
-        UiDraw.rounded(c,3,3,W-6,H-6,18,0x18000000);
-        UiDraw.rounded(c,1,1,W-2,58,17,0xFF151821);
-        c.fill(1,48,W-1,59,0xFF151821);
-        c.fill(22,58,W-22,59,0x24FFFFFF);
+        UiDraw.rounded(c,0,0,W,H,20,0xF2211438);
+        UiDraw.outline(c,0,0,W,H,0x557E58B8);
+        UiDraw.rounded(c,3,3,W-6,H-6,18,0x18331A55);
+        UiDraw.rounded(c,1,1,W-2,58,17,0xFF321B55);
+        c.fill(1,48,W-1,59,0xFF321B55);
+        c.fill(22,58,W-22,59,0x447A54B5);
 
         UiDraw.rounded(c,20,17,27,27,9,ClientConfig.clickGuiAccent);
-        c.drawText(textRenderer,NexoraText.of("N"),28,24,0xFF101116,false);
-        c.drawText(textRenderer,NexoraText.of("NEXORA"),58,18,0xFFF5F6FA,false);
-        c.drawText(textRenderer,NexoraText.of("ЦЕНТР УПРАВЛЕНИЯ"),58,34,0xFF888E9D,false);
-        UiDraw.rounded(c,W-183,17,158,27,9,0xFF222633);
+        c.drawText(textRenderer,NexoraText.of("N"),28,24,0xFFF5ECFF,false);
+        c.drawText(textRenderer,NexoraText.of("NEXRA"),58,18,0xFFF7F0FF,false);
+        c.drawText(textRenderer,NexoraText.of("ЦЕНТР УПРАВЛЕНИЯ"),58,34,0xFFC4A9E8,false);
+        UiDraw.rounded(c,W-183,17,158,27,9,0xFF43266B);
         c.drawText(textRenderer,NexoraText.of("СТУДИЯ ВНЕШНЕГО ВИДА  ↗"),W-174,26,ClientConfig.clickGuiAccent,false);
         int activeCount=(int)FeatureManager.all().stream().filter(Feature::isEnabled).count();
-        UiDraw.rounded(c,W-183,49,158,3,2,0xFF343947);
+        UiDraw.rounded(c,W-183,49,158,3,2,0xFF60418B);
         UiDraw.rounded(c,W-183,49,Math.max(3,158*activeCount/Math.max(1,FeatureManager.all().size())),3,2,ClientConfig.clickGuiAccent);
 
-        UiDraw.rounded(c,18,76,145,H-98,12,0xFF12151C);
+        UiDraw.rounded(c,18,76,145,H-98,12,0xFF28183F);
         int i=0;
         for(FeatureCategory category:FeatureCategory.values()){
             int iy=91+i*39;
             boolean active=category==selected;
             boolean hovered=hoverX>=26&&hoverX<=155&&hoverY>=iy-5&&hoverY<=iy+26;
-            if(active||hovered)UiDraw.rounded(c,26,iy-5,129,31,8,active?0xFF292E3B:0xFF202530);
+            if(active||hovered)UiDraw.rounded(c,26,iy-5,129,31,8,active?0xFF4B2D70:0xFF392451);
             if(active)c.fill(26,iy+2,28,iy+20,ClientConfig.clickGuiAccent);
             c.drawText(textRenderer,NexoraText.of(category.title()),38,iy+5,
-                    active?0xFFF5F6FA:0xFF9298A7,false);
+                    active?0xFFF7F0FF:0xFFD0BDEB,false);
             int total=FeatureManager.byCategory(category).size();
             int enabled=(int)FeatureManager.byCategory(category).stream().filter(Feature::isEnabled).count();
             c.drawText(textRenderer,NexoraText.of(enabled+"/"+total),124,iy+5,
-                    active?ClientConfig.clickGuiAccent:0xFF626977,false);
+                    active?ClientConfig.clickGuiAccent:0xFFA78ACD,false);
             i++;
         }
 
         int contentX=185;
-        c.drawText(textRenderer,NexoraText.of(selected.title().toUpperCase()),contentX,82,0xFFF5F6FA,false);
+        c.drawText(textRenderer,NexoraText.of(selected.title().toUpperCase()),contentX,82,0xFFF7F0FF,false);
         int enabledInCategory=(int)FeatureManager.byCategory(selected).stream().filter(Feature::isEnabled).count();
-        c.drawText(textRenderer,NexoraText.of("МОДУЛИ  /  "+enabledInCategory+" ВКЛЮЧЕНО"),contentX,82,0xFFF5F6FA,false);
-        c.drawText(textRenderer,NexoraText.of("Персональная панель визуальных эффектов"),contentX,100,0xFF858C9B,false);
-        UiDraw.rounded(c,W-238,91,105,23,7,enabledOnly?0xFF343047:0xFF1B202A);
-        c.drawText(textRenderer,NexoraText.of(enabledOnly?"● ВКЛЮЧЁННЫЕ":"ВСЕ МОДУЛИ"),W-230,99,enabledOnly?ClientConfig.clickGuiAccent:0xFFADB3C0,false);
+        c.drawText(textRenderer,NexoraText.of("МОДУЛИ  /  "+enabledInCategory+" ВКЛЮЧЕНО"),contentX,82,0xFFF7F0FF,false);
+        c.drawText(textRenderer,NexoraText.of("Персональная панель визуальных эффектов"),contentX,100,0xFFBCA8D8,false);
+        UiDraw.rounded(c,W-238,91,105,23,7,enabledOnly?0xFF54377D:0xFF302047);
+        c.drawText(textRenderer,NexoraText.of(enabledOnly?"● ВКЛЮЧЁННЫЕ":"ВСЕ МОДУЛИ"),W-230,99,enabledOnly?ClientConfig.clickGuiAccent:0xFFE1D2F5,false);
         boolean anyEnabled=FeatureManager.byCategory(selected).stream().anyMatch(Feature::isEnabled);
-        UiDraw.rounded(c,W-126,91,108,23,7,0xFF1B202A);
-        c.drawText(textRenderer,NexoraText.of(anyEnabled?"ВЫКЛ. ВСЕ":"ВКЛ. ВСЕ"),W-111,99,0xFFADB3C0,false);
+        UiDraw.rounded(c,W-126,91,108,23,7,0xFF302047);
+        c.drawText(textRenderer,NexoraText.of(anyEnabled?"ВЫКЛ. ВСЕ":"ВКЛ. ВСЕ"),W-111,99,0xFFE1D2F5,false);
         featureStartY=128;
         int row=0;
         var visibleFeatures=FeatureManager.byCategory(selected).stream().filter(f->!enabledOnly||f.isEnabled()).toList();
@@ -98,9 +98,9 @@ public final class ClickGuiScreen extends Screen {
             if(cardY+65>H-48)break;
             int cardW=196;
             boolean hovered=hoverX>=cardX&&hoverX<=cardX+cardW&&hoverY>=cardY&&hoverY<=cardY+65;
-            int cardColor=f.isEnabled()?(hovered?0xFF30384A:0xFF242A38):(hovered?0xFF222936:0xFF171B24);
+            int cardColor=f.isEnabled()?(hovered?0xFF503276:0xFF392451):(hovered?0xFF34204D:0xFF28183C);
             UiDraw.rounded(c,cardX,cardY,cardW,65,11,cardColor);
-            UiDraw.outline(c,cardX,cardY,cardW,65,f.isEnabled()?0x664F5B7B:hovered?0x44FFFFFF:0x20FFFFFF);
+            UiDraw.outline(c,cardX,cardY,cardW,65,f.isEnabled()?0x887C55B5:hovered?0x557C5BA8:0x337C5BA8);
             if(f.isEnabled())UiDraw.rounded(c,cardX+10,cardY+10,3,44,2,ClientConfig.clickGuiAccent);
             c.drawText(textRenderer,NexoraText.of(russianName(f.getName())),cardX+20,cardY+10,0xFFF1F3F8,false);
             String detail=russianDescription(f.getName());
@@ -116,10 +116,10 @@ public final class ClickGuiScreen extends Screen {
         }
         if(maxScroll>0)c.drawText(textRenderer,NexoraText.of("СТРАНИЦА  "+(moduleScroll+1)+" / "+(maxScroll+1)),W-178,365,0xFF777F90,false);
 
-        c.fill(20,H-39,W-20,H-38,0x24FFFFFF);
-        c.drawText(textRenderer,NexoraText.of("RIGHT SHIFT  ЗАКРЫТЬ"),22,H-26,0xFF858C9B,false);
+        c.fill(20,H-39,W-20,H-38,0x447A54B5);
+        c.drawText(textRenderer,NexoraText.of("RIGHT SHIFT  ЗАКРЫТЬ"),22,H-26,0xFFBCA8D8,false);
         c.drawText(textRenderer,NexoraText.of("HUD РЕДАКТОР  [H]"),W/2-64,H-26,ClientConfig.clickGuiAccent,false);
-        c.drawText(textRenderer,NexoraText.of("МАСШТАБ  "+Math.round(scale*100)+"%"),W-185,H-26,0xFF858C9B,false);
+        c.drawText(textRenderer,NexoraText.of("МАСШТАБ  "+Math.round(scale*100)+"%"),W-185,H-26,0xFFBCA8D8,false);
         c.getMatrices().popMatrix();
     }
 
@@ -238,12 +238,12 @@ public final class ClickGuiScreen extends Screen {
             case "World Tweaks" -> "Локальная настройка времени и атмосферы";
             case "Tracers" -> "Линии до ближайших сущностей";
             case "Target Highlight" -> "Выделение сущности под прицелом";
-            case "FPS Boost" -> "Снижает нагрузку рендера NEXORA";
+            case "FPS Boost" -> "Снижает нагрузку рендера NEXRA";
             case "Particle Optimizer" -> "Адаптивный бюджет погоды и эффектов";
             case "ESP Optimizer" -> "Уменьшает радиус и кэширует цели";
             case "Weather Lite" -> "Снижает плотность эффектов погоды";
             case "HUD Motion Reduction" -> "Отключает необязательные пульсации";
-            default -> "Визуальный модуль NEXORA";
+            default -> "Визуальный модуль NEXRA";
         };
     }
     private static String weatherName(WeatherFeature.Weather w) {
