@@ -13,6 +13,7 @@ import dev.nexora.client.feature.impl.SwingAnimationFeature;
 import dev.nexora.client.feature.impl.WorldTweaksFeature;
 import dev.nexora.client.render.NexoraText;
 import dev.nexora.client.render.UiDraw;
+import dev.nexora.client.theme.NexraBrand;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.DrawContext;
@@ -50,7 +51,7 @@ public final class ClickGuiScreen extends Screen {
         c.fill(22,58,W-22,59,0x447A54B5);
 
         UiDraw.rounded(c,20,17,27,27,9,ClientConfig.clickGuiAccent);
-        c.drawText(textRenderer,NexoraText.of("N"),28,24,0xFFF5ECFF,false);
+        NexraBrand.drawMark(c,25,22,16,0xFFF5ECFF);
         c.drawText(textRenderer,NexoraText.of("NEXRA"),58,18,0xFFF7F0FF,false);
         c.drawText(textRenderer,NexoraText.of("ЦЕНТР УПРАВЛЕНИЯ"),58,34,0xFFC4A9E8,false);
         UiDraw.rounded(c,W-183,17,158,27,9,0xFF43266B);
@@ -132,7 +133,7 @@ public final class ClickGuiScreen extends Screen {
             else{
                 boolean enable=FeatureManager.byCategory(selected).stream().noneMatch(Feature::isEnabled);
                 for(Feature feature:FeatureManager.byCategory(selected))feature.setEnabled(enable);
-                NexoraToast.show("NEXORA · "+selected.title(),enable?"Все модули включены":"Все модули выключены");
+                NexoraToast.show("NEXRA · "+selected.title(),enable?"Все модули включены":"Все модули выключены");
                 ClientConfig.save();
             }
             return true;
@@ -160,7 +161,7 @@ public final class ClickGuiScreen extends Screen {
             if(mx>=cardX&&mx<=cardX+196&&my>=ry&&my<=ry+65){
                 if(button==0){
                     f.toggle();
-                    NexoraToast.show("NEXORA · "+russianName(f.getName()),f.isEnabled()?"Модуль включён":"Модуль выключен");
+                    NexoraToast.show("NEXRA · "+russianName(f.getName()),f.isEnabled()?"Модуль включён":"Модуль выключен");
                 } else if(f instanceof WeatherFeature){
                     WeatherFeature.cycleWeather();
                     NexoraToast.show("ПОГОДА", "Режим: "+weatherName(WeatherFeature.getWeather()));
