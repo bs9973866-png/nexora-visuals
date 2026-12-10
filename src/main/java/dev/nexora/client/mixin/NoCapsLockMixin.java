@@ -7,18 +7,18 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.ChatScreen;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 /** Lowercases chat input locally; all other text entry remains untouched. */
 @Mixin(Keyboard.class)
 public abstract class NoCapsLockMixin {
-    @Inject(method = "onChar", at = @At("HEAD"), cancellable = true)
-    private void nexra$lowercaseChat(long window, int codePoint, int modifiers, CallbackInfo ci) {
+    @ModifyVariable(method = "onChar", at = @At("HEAD"), argsOnly = true, ordinal = 0)
+    private int nexra$lowercaseChat(int codePoint) {
         MinecraftClient client = MinecraftClient.getInstance();
-        if (!(client.currentScreen instanceof ChatScreen) || !Character.isUpperCase(codePoint)
-                || !FeatureManager.find("No CapsLock").map(Feature::isEnabled).orElse(false)) return;
-        client.currentScreen.charTyped((char) Character.toLowerCase(codePoint), modifiers);
-        ci.cancel();
+        if (client.currentScreen instanceof ChatScreen
+                && FeatureManager.find("No CapsLock").map(Feature::isEnabled).orElse(false)) {
+            return Character.toLowerCase(codePoint);
+        }
+        return codePoint;
     }
 }

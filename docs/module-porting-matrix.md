@@ -87,7 +87,7 @@ Status legend:
 | TimeChanger | Existing foundation — world time presets |
 | TntTimer | Implemented in NEXRA — nearby primed TNT fuse and distance HUD |
 | Trails | Implemented in NEXRA — local movement trail with bounded history and render-time lines |
-| TrapTimer | Pending |
+| TrapTimer | Implemented in NEXRA — local trap detection and elapsed-time HUD |
 | ViewModel | Existing foundation — NEXRA view-model controls |
 | Wave | Implemented in NEXRA — periodic expanding ground wave rings |
 | WorldLines | Implemented in NEXRA — world-space lines from the player to saved local markers |
@@ -116,13 +116,13 @@ Status legend:
 | FreeFPS | Implemented in NEXRA — raises the local FPS cap and restores the previous setting |
 | Freelook | Pending |
 | FTHelper | Pending — server-specific integration must use authorized public interfaces |
-| Globals | Pending |
+| Globals | Implemented in NEXRA — local dimension, coordinates, biome and player-count HUD |
 | HWHelper | Pending — server-specific integration must use authorized public interfaces |
 | InventoryManager | Pending |
 | Joiner | Pending |
 | Macros | Pending — user-configurable actions only |
 | Mines | Pending — server-specific integration must use authorized public interfaces |
-| NoCapsLock | Pending |
+| NoCapsLock | Implemented in NEXRA — lowercases chat input when enabled |
 | PickUpLogger | Implemented in NEXRA — local pickup toast with item name and amount |
 | Protect | Implemented in NEXRA — health, armor and totem status panel with low-health warning |
 | PvPSafe | Implemented in NEXRA — low-health warning when other players are nearby |
