@@ -14,7 +14,7 @@ public final class ClientConfig {
     private static final Path FILE=FabricLoader.getInstance().getConfigDir().resolve("nexora.json");
     public static boolean hudEnabled=true,clickGuiBlur=true,showFps=true,showCoordinates=false;
     public static float clickGuiScale=1.0f;
-    public static int clickGuiAccent=0xFFB7A5FF;
+    public static int clickGuiAccent=0xFFB7A5FF;\n    public static int appearanceRoundness=12,particleDensity=100;\n    public static boolean customParticles=true;
     public static boolean watermarkEnabled=true,islandEnabled=true,targetInfoEnabled=true;
     public static boolean targetEspEnabled=true,weatherEnabled=false;
     public static int hudAccent=0xFFB7A5FF;
@@ -32,7 +32,7 @@ public final class ClientConfig {
             Data d=GSON.fromJson(Files.readString(FILE),Data.class); if(d==null)return;
             hudEnabled=d.hudEnabled;clickGuiBlur=d.clickGuiBlur;showFps=d.showFps;showCoordinates=d.showCoordinates;
             watermarkEnabled=d.watermarkEnabled;islandEnabled=d.islandEnabled;targetInfoEnabled=d.targetInfoEnabled;
-            targetEspEnabled=d.targetEspEnabled;weatherEnabled=d.weatherEnabled;hudAccent=d.hudAccent;clickGuiScale=clamp(d.clickGuiScale,.75f,1.35f);clickGuiAccent=d.clickGuiAccent;
+            targetEspEnabled=d.targetEspEnabled;weatherEnabled=d.weatherEnabled;hudAccent=d.hudAccent;clickGuiScale=clamp(d.clickGuiScale,.75f,1.35f);clickGuiAccent=d.clickGuiAccent;appearanceRoundness=d.appearanceRoundness;particleDensity=d.particleDensity;customParticles=d.customParticles;
             hudScale=clamp(d.hudScale,.65f,1.6f);hudOpacity=clamp(d.hudOpacity,.15f,1f);hudX=d.hudX;hudY=d.hudY;
             copy(d.watermark,watermark);copy(d.island,island);copy(d.targetInfo,targetInfo);copy(d.coordinates,coordinates);
             ViewModelFeature.setCustom(d.vmX,d.vmY,d.vmZ,d.vmScale,d.vmRotX,d.vmRotY,d.vmRotZ);
@@ -41,7 +41,7 @@ public final class ClientConfig {
     public static void save(){
         Data d=new Data();d.hudEnabled=hudEnabled;d.clickGuiBlur=clickGuiBlur;d.showFps=showFps;d.showCoordinates=showCoordinates;
         d.watermarkEnabled=watermarkEnabled;d.islandEnabled=islandEnabled;d.targetInfoEnabled=targetInfoEnabled;
-        d.targetEspEnabled=targetEspEnabled;d.weatherEnabled=weatherEnabled;d.hudAccent=hudAccent;d.clickGuiScale=clickGuiScale;d.clickGuiAccent=clickGuiAccent;
+        d.targetEspEnabled=targetEspEnabled;d.weatherEnabled=weatherEnabled;d.hudAccent=hudAccent;d.clickGuiScale=clickGuiScale;d.clickGuiAccent=clickGuiAccent;d.appearanceRoundness=appearanceRoundness;d.particleDensity=particleDensity;d.customParticles=customParticles;
         d.hudScale=hudScale;d.hudOpacity=hudOpacity;d.hudX=hudX;d.hudY=hudY;
         d.watermark=watermark.copy();d.island=island.copy();d.targetInfo=targetInfo.copy();d.coordinates=coordinates.copy();
         d.vmX=ViewModelFeature.offsetX;d.vmY=ViewModelFeature.offsetY;d.vmZ=ViewModelFeature.offsetZ;d.vmScale=ViewModelFeature.scale;
@@ -59,7 +59,7 @@ public final class ClientConfig {
     private static final class Data{
         boolean hudEnabled=true,clickGuiBlur=true,showFps=true,showCoordinates=false,targetEspEnabled=true,weatherEnabled=false;
         boolean watermarkEnabled=true,islandEnabled=true,targetInfoEnabled=true;
-        int hudAccent=0xFFB7A5FF,hudX=0,hudY=0,clickGuiAccent=0xFFB7A5FF;float clickGuiScale=1.0f,hudScale=1f,hudOpacity=.88f;
+        int hudAccent=0xFFB7A5FF,hudX=0,hudY=0,clickGuiAccent=0xFFB7A5FF,appearanceRoundness=12,particleDensity=100;boolean customParticles=true;float clickGuiScale=1.0f,hudScale=1f,hudOpacity=.88f;
         Element watermark=new Element(0,0,1,.88f,0xFFFFFFFF,true),island=new Element(0,0,1,.88f,0xFFFFFFFF,true);
         Element targetInfo=new Element(0,0,1,.88f,0xFFFFFFFF,true),coordinates=new Element(0,0,1,.88f,0xFFFFFFFF,false);
         float vmX=0,vmY=0,vmZ=0,vmScale=1,vmRotX=0,vmRotY=0,vmRotZ=0;
