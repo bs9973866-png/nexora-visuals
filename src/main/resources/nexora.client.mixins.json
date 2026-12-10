@@ -27,7 +27,8 @@
     "LockSlotMixin",
     "PickupLoggerMixin",
     "KillEffectMixin",
-    "FriendLabelsMixin"
+    "FriendLabelsMixin",
+    "SeeInvisibleMixin"
   ],
   "injectors": {
     "defaultRequire": 1

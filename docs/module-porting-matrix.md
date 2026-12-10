@@ -78,7 +78,7 @@ Status legend:
 | Prediction | Pending |
 | Saturation | Implemented in NEXRA — live saturation and hunger HUD |
 | Scoreboard | Implemented in NEXRA — custom player/world/position/FPS/ping status board |
-| SeeInvisible | Pending |
+| SeeInvisible | Implemented in NEXRA — renders invisible entities to the local player only |
 | ShulkerPreview | Implemented in NEXRA — held container contents preview with item names and counts |
 | SpeechBubbles | Pending |
 | Split | Pending |

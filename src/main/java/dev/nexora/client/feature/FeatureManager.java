@@ -93,6 +93,7 @@ public final class FeatureManager {
   FEATURES.add(new SaturationFeature());
   FEATURES.add(new FastExpFeature());
   FEATURES.add(new AspectRatioFeature());
+  FEATURES.add(new SeeInvisibleFeature());
   initialized=true;
   ClientConfig.restoreFeatureStates();
  }
