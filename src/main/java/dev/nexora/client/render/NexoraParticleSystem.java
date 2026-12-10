@@ -164,6 +164,16 @@ public final class NexoraParticleSystem {
                 (int)(random() * ACCENT_STYLES.length), Kind.ACCENT));
     }
 
+    public static void hitBurst(Vec3d origin) {
+        for (int i = 0; i < 10; i++) {
+            double angle = Math.PI * 2.0 * i / 10.0;
+            double speed = 0.025 + random() * 0.02;
+            Vec3d velocity = new Vec3d(Math.cos(angle) * speed, 0.018 + random() * 0.025, Math.sin(angle) * speed);
+            add(new WorldParticle(origin, velocity, 18 + (int)(random() * 10), 0.018 + random() * 0.012,
+                    (int)(random() * ACCENT_STYLES.length), Kind.ACCENT));
+        }
+    }
+
     public static void cubePulse() {
         MinecraftClient mc = MinecraftClient.getInstance();
         if (mc.player == null || mc.world == null) return;

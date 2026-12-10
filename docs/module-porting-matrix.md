@@ -55,7 +55,7 @@ Status legend:
 | GuiCustomized | Existing foundation — NEXRA theme and appearance settings |
 | Hands | Existing foundation — view-model controls |
 | Hats | Pending |
-| HitBubbles | Pending |
+| HitBubbles | Implemented in NEXRA — small violet burst at player-initiated entity attacks |
 | HitColor | Implemented in NEXRA — changes the custom crosshair accent when targeting an entity |
 | HitCounter | Implemented in NEXRA — local counter for player-initiated entity attacks |
 | HitRange | Implemented in NEXRA — live crosshair hit-distance HUD |

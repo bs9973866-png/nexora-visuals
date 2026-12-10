@@ -3,6 +3,7 @@ package dev.nexora.client.feature.impl;
 import dev.nexora.client.feature.Feature;
 import dev.nexora.client.feature.FeatureCategory;
 import dev.nexora.client.feature.FeatureManager;
+import dev.nexora.client.render.NexoraParticleSystem;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.entity.LivingEntity;
@@ -24,6 +25,9 @@ public final class HitCounterFeature extends Feature {
                     && entity instanceof LivingEntity
                     && FeatureManager.find("Hit Counter").map(Feature::isEnabled).orElse(false)) {
                 count++;
+                if (FeatureManager.find("Hit Bubbles").map(Feature::isEnabled).orElse(false)) {
+                    NexoraParticleSystem.hitBurst(entity.getPos().add(0, entity.getHeight() * 0.5, 0));
+                }
             }
             return ActionResult.PASS;
         });
