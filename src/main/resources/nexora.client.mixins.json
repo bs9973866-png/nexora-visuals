@@ -18,7 +18,8 @@
     "NoHurtCamMixin",
     "NoBobMixin",
     "NoFireOverlayMixin",
-    "NoUnderwaterOverlayMixin"
+    "NoUnderwaterOverlayMixin",
+    "NoInWallOverlayMixin"
   ],
   "injectors": {
     "defaultRequire": 1

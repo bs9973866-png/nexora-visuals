@@ -60,6 +60,7 @@ public final class FeatureManager {
   FEATURES.add(new NoFireOverlayFeature());
   FEATURES.add(new NoVignetteFeature());
   FEATURES.add(new NoUnderwaterOverlayFeature());
+  FEATURES.add(new NoInWallOverlayFeature());
   initialized=true;
   ClientConfig.restoreFeatureStates();
  }
