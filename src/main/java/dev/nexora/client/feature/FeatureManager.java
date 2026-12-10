@@ -35,6 +35,7 @@ public final class FeatureManager {
   FEATURES.add(new OptimizationFeature("Weather Lite","Снижает плотность осадков и детализацию снежного покрова",OptimizationFeature.Mode.WEATHER));
   FEATURES.add(new OptimizationFeature("HUD Motion Reduction","Убирает необязательную анимацию интерфейса",OptimizationFeature.Mode.HUD));
   FEATURES.add(new AutoSprintFeature());
+  FEATURES.add(new GammaFeature());
   initialized=true;
   ClientConfig.restoreFeatureStates();
  }
@@ -46,5 +47,6 @@ public final class FeatureManager {
   find("Auto Sprint").filter(AutoSprintFeature.class::isInstance).map(AutoSprintFeature.class::cast).filter(Feature::isEnabled).ifPresent(AutoSprintFeature::tick);\n  find("ChamParticles").filter(ChamParticlesFeature.class::isInstance).map(ChamParticlesFeature.class::cast).ifPresent(ChamParticlesFeature::tick);
   find("Jump Circles").filter(JumpCirclesFeature.class::isInstance).map(JumpCirclesFeature.class::cast).ifPresent(JumpCirclesFeature::tick);
   if(find("World Tweaks").map(Feature::isEnabled).orElse(false))WorldTweaksFeature.apply();
+  find("Gamma").filter(GammaFeature.class::isInstance).map(GammaFeature.class::cast).filter(Feature::isEnabled).ifPresent(GammaFeature::tick);
  }
 }
