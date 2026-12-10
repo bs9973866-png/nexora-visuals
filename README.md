@@ -34,7 +34,7 @@ The following systems are part of the Nexra product specification and must be im
 
 The existing client foundation includes Fabric client initialization, a category-based Click GUI, HUD editor, appearance screen, HUD overlay, weather presets, world ESP, particles and a post-processing pipeline. The NEXRA mark is now used in the Click GUI, HUD watermark, notifications, appearance studio, HUD editor, main menu and pause menu. The `Косметика` category contains `Nexra Name Tags` and `Nexra Cape`. The `Nexra Markers` module adds persistent local waypoints: use `/nexra marker add <name>` at a location, `/nexra marker remove <name>`, `/nexra marker list`, or `/nexra marker clear`. Up to five same-dimension markers are shown with live distances.
 
-The violet brand foundation and first-party logo/cape assets are committed on the working branch. The complete client redesign is still in progress, and the new mixins/modules have not yet been verified by a local Gradle build or in-game test.
+The latest GitHub Actions build completed successfully, including Java compilation and JAR packaging. In-game behavior still requires a Minecraft 1.21.11 client smoke test; compilation alone does not prove that every mixin and render path behaves correctly. The full rebuild remains in progress.
 
 ## Controls
 
@@ -43,7 +43,9 @@ The violet brand foundation and first-party logo/cape assets are committed on th
 - **F9** — open Appearance settings.
 - **F10** — cycle weather quality.
 - **Left click** a feature — enable or disable it.
-- In the Click GUI under **Рендер**, enable `Nexra Cape` and `Nexra Name Tags` for the new cosmetics.
+- In the Click GUI under **Косметика**, enable `Nexra Cape` and `Nexra Name Tags`.
+- `/nexra marker add <name>` saves a waypoint at your current position.
+- `/nexra marker remove <name>`, `/nexra marker list`, and `/nexra marker clear` manage saved waypoints.
 
 ## Build
 
