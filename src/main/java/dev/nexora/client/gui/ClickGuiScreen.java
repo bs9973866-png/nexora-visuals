@@ -183,6 +183,8 @@ public final class ClickGuiScreen extends Screen {
             case "FPS Boost" -> "Ускорение FPS";
             case "Particle Optimizer" -> "Оптимизация частиц";
             case "ESP Optimizer" -> "Оптимизация ESP";
+            case "Weather Lite" -> "Лёгкая погода";
+            case "HUD Motion Reduction" -> "Меньше анимаций HUD";
             case "Custom Crosshair" -> "Свой прицел";
             case "Keystrokes" -> "Клавиши";
             case "Armor Status" -> "Броня";
@@ -203,6 +205,8 @@ public final class ClickGuiScreen extends Screen {
             case "FPS Boost" -> "Снижает нагрузку рендера NEXORA";
             case "Particle Optimizer" -> "Адаптивный бюджет погоды и эффектов";
             case "ESP Optimizer" -> "Уменьшает радиус и кэширует цели";
+            case "Weather Lite" -> "Снижает плотность эффектов погоды";
+            case "HUD Motion Reduction" -> "Отключает необязательные пульсации";
             default -> "Визуальный модуль NEXORA";
         };
     }

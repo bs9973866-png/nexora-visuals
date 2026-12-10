@@ -28,6 +28,8 @@ public final class FeatureManager {
   FEATURES.add(new OptimizationFeature("FPS Boost","Снижает внутреннюю нагрузку NEXORA и частоту тяжёлых обновлений",OptimizationFeature.Mode.FPS));
   FEATURES.add(new OptimizationFeature("Particle Optimizer","Адаптивный лимит погоды, снега и визуальных частиц",OptimizationFeature.Mode.PARTICLES));
   FEATURES.add(new OptimizationFeature("ESP Optimizer","Кэширование и уменьшение радиуса ESP для стабильного FPS",OptimizationFeature.Mode.ESP));
+  FEATURES.add(new OptimizationFeature("Weather Lite","Снижает плотность осадков и детализацию снежного покрова",OptimizationFeature.Mode.WEATHER));
+  FEATURES.add(new OptimizationFeature("HUD Motion Reduction","Убирает необязательную анимацию интерфейса",OptimizationFeature.Mode.HUD));
   initialized=true;
  }
  public static List<Feature> all(){return Collections.unmodifiableList(FEATURES);}

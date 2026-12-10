@@ -120,6 +120,7 @@ public final class NexoraParticleSystem {
         if (ClientConfig.particleOptimizer) density = Math.min(density, 42);
         int spawn = Math.max(2, density / (snow ? 16 : 9));
         if (storm) spawn = (int)(spawn * 1.55);
+        if (ClientConfig.weatherLite) spawn = Math.max(1, (int)(spawn * 0.48));
         for (int i = 0; i < spawn; i++) spawnWeather(snow, storm);
 
         if (snow && weatherClock % 8 == 0) accumulateSnow();
@@ -445,8 +446,9 @@ public final class NexoraParticleSystem {
 
     private static void renderSnowCover(MinecraftClient mc) {
         int px = mc.player.getBlockX(), pz = mc.player.getBlockZ();
-        int minX = (px - 28) * 2, maxX = (px + 28) * 2;
-        int minZ = (pz - 28) * 2, maxZ = (pz + 28) * 2;
+        int radius = ClientConfig.weatherLite ? 18 : 28;
+        int minX = (px - radius) * 2, maxX = (px + radius) * 2;
+        int minZ = (pz - radius) * 2, maxZ = (pz + radius) * 2;
         for (int gx = minX; gx <= maxX; gx++) for (int gz = minZ; gz <= maxZ; gz++) {
             Float depth = SNOW_COVER.get(new SnowCell(gx, gz));
             if (depth == null || depth < 0.008f) continue;

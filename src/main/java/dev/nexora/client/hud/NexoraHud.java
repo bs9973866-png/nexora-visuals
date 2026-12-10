@@ -18,7 +18,7 @@ public final class NexoraHud {
     public static void register(){HudRenderCallback.EVENT.register((ctx,tick)->render(ctx));}
     private static void render(DrawContext c){
         boolean sync=FeatureManager.find("Sync Animations").map(f->f.isEnabled()).orElse(false);
-        float syncPulse=sync?(float)(0.94+0.06*Math.sin(SyncAnimationsFeature.phase(2.4f)*Math.PI*2.0)):1.0f;
+        float syncPulse=sync&&!ClientConfig.hudMotionReduction?(float)(0.94+0.06*Math.sin(SyncAnimationsFeature.phase(2.4f)*Math.PI*2.0)):1.0f;
         MinecraftClient mc=MinecraftClient.getInstance();
         if(!ClientConfig.hudEnabled||mc.options.hudHidden||mc.player==null)return;
         if(ClientConfig.watermarkEnabled&&ClientConfig.watermark.visible) {
