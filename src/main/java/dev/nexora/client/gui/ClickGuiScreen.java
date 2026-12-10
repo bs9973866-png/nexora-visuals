@@ -86,7 +86,7 @@ public final class ClickGuiScreen extends Screen {
                 W - 221, 90, enabledOnly ? 0xFFF1F3F6 : 0xFFA0A8B5, false);
         c.drawText(textRenderer, NexoraText.of("SCROLL TO BROWSE"), W - 119, 90, 0xFF737E8D, false);
 
-        contentTop = 122;
+        contentTop = 118;
         var modules = FeatureManager.byCategory(selected).stream()
                 .filter(f -> !enabledOnly || f.isEnabled()).toList();
         int rows = (modules.size() + 1) / 2;
@@ -95,23 +95,23 @@ public final class ClickGuiScreen extends Screen {
         int row = 0;
         for (Feature feature : modules.stream().skip(moduleScroll * 2L).limit(6).toList()) {
             int col = row % 2, line = row / 2;
-            int cx = x + col * 254, cy = contentTop + line * 91;
-            if (cy + 80 > H - 72) break;
+            int cx = x + col * 254, cy = contentTop + line * 81;
+            if (cy + 72 > H - 68) break;
             boolean hover = hx >= cx && hx <= cx + 244 && hy >= cy && hy <= cy + 80;
-            UiDraw.glass(c, cx, cy, 244, 80, 12, hover ? 1f : 0.86f, feature.isEnabled());
-            if (feature.isEnabled()) UiDraw.rounded(c, cx + 10, cy + 13, 2, 52, 1, 0xFFE6E8ED);
+            UiDraw.glass(c, cx, cy, 244, 72, 12, hover ? 1f : 0.86f, feature.isEnabled());
+            if (feature.isEnabled()) UiDraw.rounded(c, cx + 10, cy + 11, 2, 48, 1, 0xFFE6E8ED);
             c.drawText(textRenderer, NexoraText.of(russianName(feature.getName())),
-                    cx + 21, cy + 13, 0xFFF1F3F6, false);
+                    cx + 21, cy + 10, 0xFFF1F3F6, false);
             String description = shortDescription(feature);
             c.drawText(textRenderer, NexoraText.of(description.length() > 31
                     ? description.substring(0, 30) + "…" : description),
-                    cx + 21, cy + 33, 0xFF929BA8, false);
-            UiDraw.badge(c, cx + 20, cy + 54, feature.isEnabled() ? 48 : 57,
+                    cx + 21, cy + 28, 0xFF929BA8, false);
+            UiDraw.badge(c, cx + 20, cy + 49, feature.isEnabled() ? 48 : 57,
                     feature.isEnabled() ? "ACTIVE" : "STANDBY",
                     feature.isEnabled() ? 0x443E5551 : 0x33363D48,
                     feature.isEnabled() ? 0xFFD9E7E2 : 0xFF9AA3AF);
-            UiDraw.toggle(c, cx + 201, cy + 13, feature.isEnabled(), ClientConfig.clickGuiAccent);
-            c.drawText(textRenderer, NexoraText.of("⚙"), cx + 211, cy + 55, 0xFFADB6C2, false);
+            UiDraw.toggle(c, cx + 201, cy + 11, feature.isEnabled(), ClientConfig.clickGuiAccent);
+            c.drawText(textRenderer, NexoraText.of("⚙"), cx + 211, cy + 50, 0xFFADB6C2, false);
             row++;
         }
         if (maxScroll > 0) {
@@ -146,8 +146,8 @@ public final class ClickGuiScreen extends Screen {
         int row = 0;
         for (Feature feature : FeatureManager.byCategory(selected).stream()
                 .filter(f -> !enabledOnly || f.isEnabled()).skip(moduleScroll * 2L).limit(6).toList()) {
-            int col = row % 2, line = row / 2, cx = 181 + col * 254, cy = contentTop + line * 91;
-            if (cy + 80 > H - 72) break;
+            int col = row % 2, line = row / 2, cx = 181 + col * 254, cy = contentTop + line * 81;
+            if (cy + 72 > H - 68) break;
             if (mx >= cx && mx <= cx + 244 && my >= cy && my <= cy + 80) {
                 if (button == 0) {
                     feature.toggle();
