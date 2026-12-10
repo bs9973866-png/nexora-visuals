@@ -35,7 +35,7 @@ public final class TrailsFeature extends Feature {
             POINTS.clear();
             return;
         }
-        Vec3d point = client.player.getPos().add(0, 0.08, 0);
+        Vec3d point = new Vec3d(client.player.getX(), client.player.getY(), client.player.getZ()).add(0, 0.08, 0);
         if (POINTS.isEmpty() || POINTS.get(POINTS.size() - 1).squaredDistanceTo(point) > 0.015) {
             POINTS.add(point);
             if (POINTS.size() > MAX_POINTS) POINTS.remove(0);

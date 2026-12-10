@@ -19,6 +19,6 @@ public abstract class KillEffectMixin {
         MinecraftClient client = MinecraftClient.getInstance();
         if (client.world == null) return;
         LivingEntity entity = (LivingEntity)(Object)this;
-        NexoraParticleSystem.hitBurst(entity.getPos().add(0, entity.getHeight() * 0.5, 0));
+        NexoraParticleSystem.hitBurst(new net.minecraft.util.math.Vec3d(entity.getX(), entity.getY(), entity.getZ()).add(0, entity.getHeight() * 0.5, 0));
     }
 }

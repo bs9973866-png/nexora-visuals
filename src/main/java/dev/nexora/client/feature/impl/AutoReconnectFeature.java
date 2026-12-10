@@ -5,7 +5,7 @@ import dev.nexora.client.feature.FeatureCategory;
 import dev.nexora.client.hud.NexoraToast;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.multiplayer.ConnectScreen;
-import net.minecraft.client.gui.screen.multiplayer.DisconnectedScreen;
+import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.network.ServerAddress;
 import net.minecraft.client.network.ServerInfo;
 
@@ -28,7 +28,7 @@ public final class AutoReconnectFeature extends Feature {
             return;
         }
         if (client.currentScreen instanceof ConnectScreen) return;
-        if (!(client.currentScreen instanceof DisconnectedScreen screen)) {
+        if (!(client.currentScreen instanceof Screen screen) || !screen.getClass().getSimpleName().equals("DisconnectedScreen")) {
             reset();
             return;
         }

@@ -86,8 +86,8 @@ public final class NexraFriendManager {
         if (client.player == null || client.world == null) return;
         Vec3d origin = client.player.getEyePos();
         for (var player : client.world.getPlayers()) {
-            if (player == client.player || !isFriend(player.getGameProfile().getName())) continue;
-            GizmoDrawing.line(origin, player.getPos().add(0, player.getHeight() * 0.55, 0), 0xFF63D6A6, 1.6f);
+            if (player == client.player || !isFriend(player.getName().getString())) continue;
+            GizmoDrawing.line(origin, new Vec3d(player.getX(), player.getY(), player.getZ()).add(0, player.getHeight() * 0.55, 0), 0xFF63D6A6, 1.6f);
         }
     }
 

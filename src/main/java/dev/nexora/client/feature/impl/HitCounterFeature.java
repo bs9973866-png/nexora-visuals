@@ -26,7 +26,7 @@ public final class HitCounterFeature extends Feature {
             if (player == MinecraftClient.getInstance().player && entity instanceof LivingEntity
                     && (counterEnabled || bubblesEnabled)) {
                 if (counterEnabled) count++;
-                if (bubblesEnabled) NexoraParticleSystem.hitBurst(entity.getPos().add(0, entity.getHeight() * 0.5, 0));
+                if (bubblesEnabled) NexoraParticleSystem.hitBurst(new net.minecraft.util.math.Vec3d(entity.getX(), entity.getY(), entity.getZ()).add(0, entity.getHeight() * 0.5, 0));
             }
             return ActionResult.PASS;
         });

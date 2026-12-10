@@ -122,7 +122,7 @@ public final class NexraMarkerManager {
     private static int setPing(net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource source) {
         MinecraftClient client = MinecraftClient.getInstance();
         if (client.player == null || client.world == null) return 0;
-        Vec3d pos = client.crosshairTarget == null ? client.player.getPos().add(client.player.getRotationVec(1.0f).multiply(8.0)) : client.crosshairTarget.getPos();
+        Vec3d pos = client.crosshairTarget == null ? new Vec3d(client.player.getX(), client.player.getY(), client.player.getZ()).add(client.player.getRotationVec(1.0f).multiply(8.0)) : client.crosshairTarget.getPos();
         PING = new Marker("PING", client.world.getRegistryKey().getValue().toString(), pos.x, pos.y, pos.z);
         pingTicks = 1200;
         source.sendFeedback(Text.literal("NEXRA: ping placed for 60 seconds."));
