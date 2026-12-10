@@ -95,6 +95,7 @@ public final class FeatureManager {
   FEATURES.add(new MacrosFeature());
   FEATURES.add(new SpeechBubblesFeature());
   FEATURES.add(new WorldLyricsFeature());
+  FEATURES.add(new InventoryManagerFeature());
   FEATURES.add(new WorldLinesFeature());
   FEATURES.add(new KillEffectFeature());
   FEATURES.add(new TrailsFeature());

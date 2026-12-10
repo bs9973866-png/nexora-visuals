@@ -120,7 +120,7 @@ Status legend:
 | FTHelper | Pending — server-specific integration must use authorized public interfaces |
 | Globals | Implemented in NEXRA — local dimension, coordinates, biome and player-count HUD |
 | HWHelper | Pending — server-specific integration must use authorized public interfaces |
-| InventoryManager | Pending |
+| InventoryManager | Implemented in NEXRA — inventory capacity, stack count and offhand status HUD |
 | Joiner | Pending |
 | Macros | Implemented in NEXRA — named, user-triggered chat message macros with local persistence |
 | Mines | Pending — server-specific integration must use authorized public interfaces |
