@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "id": "nexora",
   "version": "${version}",
-  "name": "NEXORA VISUALS",
-  "description": "A monochrome visual client with a custom HUD and glass-inspired interface.",
+  "name": "NEXRA VISUALS",
+  "description": "A violet-themed Minecraft visual client with a custom Nexra GUI and HUD.",
   "authors": [
-    "NEXORA"
+    "NEXRA"
   ],
   "environment": "client",
   "entrypoints": {
