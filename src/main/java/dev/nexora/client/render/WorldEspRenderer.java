@@ -80,7 +80,7 @@ public final class WorldEspRenderer {
         if (client.world == null || client.player == null) return;
 
         for (LivingEntity living : CACHED_ENTITIES) {
-            if (!living.isAlive() || living.getWorld() != client.world) continue;
+            if (!living.isAlive()) continue;
             GizmoDrawing.box(living.getBoundingBox().expand(0.025), BOX_STYLE);
         }
     }
