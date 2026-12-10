@@ -91,6 +91,8 @@ public final class FeatureManager {
   FEATURES.add(new WaveFeature());
   FEATURES.add(new HitBubblesFeature());
   FEATURES.add(new SaturationFeature());
+  FEATURES.add(new FastExpFeature());
+  FEATURES.add(new AspectRatioFeature());
   initialized=true;
   ClientConfig.restoreFeatureStates();
  }

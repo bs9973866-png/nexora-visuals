@@ -14,7 +14,7 @@ Status legend:
 | AutoEat | Implemented in NEXRA — eats held main/offhand food at low hunger; no automatic inventory swapping |
 | AutoSprint | Implemented in NEXRA — Auto Sprint |
 | AutoSwap | Implemented in NEXRA — selects the fastest hotbar tool while mining a targeted block |
-| FastExp | Pending |
+| FastExp | Implemented in NEXRA — live XP level and progress HUD |
 | HealHelper | Implemented in NEXRA — low-health warning with golden-apple inventory count |
 | ItemScroller | Pending |
 | LockSlot | Implemented in NEXRA — locks the selected hotbar slot until disabled |
@@ -30,7 +30,7 @@ Status legend:
 | Animations | Existing foundation — animation synchronization exists; parity pending |
 | ArmorDurabilityTag | Implemented in NEXRA — armor piece and durability HUD |
 | ArmorNotifier | Implemented in NEXRA — threshold alerts for equipped armor durability |
-| AspectRatio | Pending |
+| AspectRatio | Implemented in NEXRA — optional 16:9 cinematic letterboxing |
 | BlockOverlay | Implemented in NEXRA — targeted block name and coordinates HUD |
 | Cape | Implemented in NEXRA — original NEXRA cape |
 | ChangeHand | Implemented in NEXRA — temporarily switches the main hand to left and restores the prior setting |
