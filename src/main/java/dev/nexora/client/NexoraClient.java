@@ -17,6 +17,7 @@ import dev.nexora.client.marker.NexraMarkerManager;
 import dev.nexora.client.friend.NexraFriendManager;
 import dev.nexora.client.render.NexraCosmeticRenderer;
 import dev.nexora.client.render.ProjectilePredictionRenderer;
+import dev.nexora.client.emote.NexraEmoteManager;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
@@ -90,5 +91,6 @@ public final class NexoraClient implements ClientModInitializer {
         TrailsFeature.register();
         NexraCosmeticRenderer.register();
         ProjectilePredictionRenderer.register();
+        NexraEmoteManager.register();
     }
 }

@@ -87,6 +87,7 @@ public final class FeatureManager {
   FEATURES.add(new HatsFeature());
   FEATURES.add(new CustomModelsFeature());
   FEATURES.add(new PredictionFeature());
+  FEATURES.add(new EmotionsFeature());
   FEATURES.add(new WorldLinesFeature());
   FEATURES.add(new KillEffectFeature());
   FEATURES.add(new TrailsFeature());
@@ -98,9 +99,6 @@ public final class FeatureManager {
   FEATURES.add(new FastExpFeature());
   FEATURES.add(new AspectRatioFeature());
   FEATURES.add(new SeeInvisibleFeature());
-  FEATURES.add(new NoCapsLockFeature());
-  FEATURES.add(new GlobalsFeature());
-  FEATURES.add(new TrapTimerFeature());
   initialized=true;
   ClientConfig.restoreFeatureStates();
  }
@@ -132,6 +130,5 @@ public final class FeatureManager {
   find("Auto Eat").filter(AutoEatFeature.class::isInstance).map(AutoEatFeature.class::cast).filter(Feature::isEnabled).ifPresent(AutoEatFeature::tick);
   find("Auto Swap").filter(AutoSwapFeature.class::isInstance).map(AutoSwapFeature.class::cast).filter(Feature::isEnabled).ifPresent(AutoSwapFeature::tick);
   find("Lock Slot").filter(LockSlotFeature.class::isInstance).map(LockSlotFeature.class::cast).filter(Feature::isEnabled).ifPresent(LockSlotFeature::tick);
-  find("Trap Timer").filter(TrapTimerFeature.class::isInstance).map(TrapTimerFeature.class::cast).filter(Feature::isEnabled).ifPresent(TrapTimerFeature::tick);
  }
 }

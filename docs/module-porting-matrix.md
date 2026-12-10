@@ -44,7 +44,7 @@ Status legend:
 | CustomModels | Implemented in NEXRA — original wireframe NEXRA monogram cosmetic above the local player |
 | CustomWorld | Existing foundation — world tweaks and local weather |
 | EffectRemind | Implemented in NEXRA — active potion-effect count HUD |
-| Emotions | Pending |
+| Emotions | Implemented in NEXRA — local wave/heart/spark emote commands with particle feedback |
 | Firefly | Implemented in NEXRA — lightweight ambient accent particles around the local player |
 | FogBlur | Existing foundation — fog and post-processing controls; parity pending |
 | FrameESP | Implemented in NEXRA — cached item-frame outline ESP |
@@ -87,7 +87,7 @@ Status legend:
 | TimeChanger | Existing foundation — world time presets |
 | TntTimer | Implemented in NEXRA — nearby primed TNT fuse and distance HUD |
 | Trails | Implemented in NEXRA — local movement trail with bounded history and render-time lines |
-| TrapTimer | Implemented in NEXRA — local trap detection and elapsed-time HUD |
+| TrapTimer | Pending |
 | ViewModel | Existing foundation — NEXRA view-model controls |
 | Wave | Implemented in NEXRA — periodic expanding ground wave rings |
 | WorldLines | Implemented in NEXRA — world-space lines from the player to saved local markers |
@@ -116,13 +116,13 @@ Status legend:
 | FreeFPS | Implemented in NEXRA — raises the local FPS cap and restores the previous setting |
 | Freelook | Pending |
 | FTHelper | Pending — server-specific integration must use authorized public interfaces |
-| Globals | Implemented in NEXRA — local dimension, coordinates, biome and player-count HUD |
+| Globals | Pending |
 | HWHelper | Pending — server-specific integration must use authorized public interfaces |
 | InventoryManager | Pending |
 | Joiner | Pending |
 | Macros | Pending — user-configurable actions only |
 | Mines | Pending — server-specific integration must use authorized public interfaces |
-| NoCapsLock | Implemented in NEXRA — lowercases chat input when enabled |
+| NoCapsLock | Pending |
 | PickUpLogger | Implemented in NEXRA — local pickup toast with item name and amount |
 | Protect | Implemented in NEXRA — health, armor and totem status panel with low-health warning |
 | PvPSafe | Implemented in NEXRA — low-health warning when other players are nearby |
