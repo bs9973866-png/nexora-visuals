@@ -60,7 +60,7 @@ public final class NexoraClient implements ClientModInitializer {
                     case BALANCED -> "Баланс";
                     case CINEMATIC -> "Кинематографично";
                 };
-                NexoraToast.show("NEXORA · ПОГОДА", "Качество: " + quality);
+                NexoraToast.show("NEXRA · ПОГОДА", "Качество: " + quality);
             }
             while (openAppearanceKey.wasPressed()) {
                 if (client.currentScreen == null) client.setScreen(new AppearanceScreen());
