@@ -48,8 +48,14 @@ public final class HudEditorScreen extends Screen {
   int rx=width-212,ry=18;
   if(mx>=rx+100&&mx<=rx+190&&my>=ry+40&&my<=ry+40+6*37){int row=(int)((my-(ry+40))/37);Element e=current();float dir=button==1?-1f:1f;
    switch(row){case 0->toggleVisible();case 1->e.scale=ClientConfig.clamp(e.scale+dir*.1f,.5f,2f);case 2->e.widthScale=ClientConfig.clamp(e.widthScale+dir*.1f,.65f,1.8f);case 3->e.heightScale=ClientConfig.clamp(e.heightScale+dir*.1f,.65f,1.8f);case 4->e.opacity=ClientConfig.clamp(e.opacity+dir*.05f,.1f,1f);case 5->e.color=nextColor(e.color);}ClientConfig.save();return true;}
-  if(button==1){toggleVisible();ClientConfig.save();return true;}
-  if(button==0){dragging=true;lastX=mx;lastY=my;return true;}
+  Element preview=current();
+  double previewX=bx(selected)+preview.x, previewY=by(selected)+preview.y;
+  double previewW=previewW()*preview.scale*preview.widthScale;
+  double previewH=previewH()*preview.scale*preview.heightScale;
+  boolean overPreview=mx>=previewX&&mx<=previewX+previewW
+          &&my>=previewY&&my<=previewY+previewH;
+  if(button==1&&overPreview){toggleVisible();ClientConfig.save();return true;}
+  if(button==0&&overPreview){dragging=true;lastX=mx;lastY=my;return true;}
   return super.mouseClicked(click,doubled);
  }
  private void toggleVisible(){Element e=current();e.visible=!e.visible;if(selected==0)ClientConfig.watermarkEnabled=e.visible;if(selected==1)ClientConfig.islandEnabled=e.visible;if(selected==2)ClientConfig.targetInfoEnabled=e.visible;if(selected==3)ClientConfig.showCoordinates=e.visible;}
