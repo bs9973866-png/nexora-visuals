@@ -7,7 +7,9 @@
     "HeldItemRendererMixin",
     "GameRendererAccessor",
     "FogRendererMixin",
-    "EntityCollisionMixin"
+    "EntityCollisionMixin",
+    "NexraCapeMixin",
+    "NexraNametagMixin"
   ],
   "injectors": {
     "defaultRequire": 1
