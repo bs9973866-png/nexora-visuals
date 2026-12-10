@@ -199,26 +199,32 @@ public final class NexoraParticleSystem {
     private static void accumulateSnow() {
         MinecraftClient mc = MinecraftClient.getInstance();
         int px = mc.player.getBlockX(), pz = mc.player.getBlockZ();
-        // Half-block snow cells create a continuous, gently sloped blanket.
-        for (int i = 0; i < 72; i++) {
-            double wx = px + (random() - 0.5) * 16.0;
-            double wz = pz + (random() - 0.5) * 16.0;
-            int gx = (int)Math.floor(wx * 2.0);
-            int gz = (int)Math.floor(wz * 2.0);
-            int bx = (int)Math.floor(gx * 0.5), bz = (int)Math.floor(gz * 0.5);
-            int top = mc.world.getTopY(Heightmap.Type.MOTION_BLOCKING, bx, bz);
-            BlockPos support = new BlockPos(bx, top - 1, bz);
-            var state = mc.world.getBlockState(support);
-            if (state.isAir() || !state.getFluidState().isEmpty()
-                    || state.getCollisionShape(mc.world, support).isEmpty()) continue;
-            SnowCell cell = new SnowCell(gx, gz);
-            float growth = 0.035f + (float)random() * 0.028f;
-            SNOW_COVER.put(cell, Math.min(0.82f, SNOW_COVER.getOrDefault(cell, 0f) + growth));
-            // Snow drifts softly into adjacent cells, creating connected banks rather than isolated tiles.
-            if (random() < 0.24) {
-                int dx = random() < 0.5 ? -1 : 1;
-                SnowCell drift = new SnowCell(gx + dx, gz);
-                SNOW_COVER.merge(drift, 0.008f + (float)random() * 0.012f, (oldDepth, add) -> Math.min(0.82f, oldDepth + add));
+
+        // Deposit compact drifting banks instead of unrelated half-block decals.
+        // Overlapping radial deposits blend into one continuous, softly rolling blanket.
+        int clusters = ClientConfig.weatherLite ? 2 : 4;
+        for (int cluster = 0; cluster < clusters; cluster++) {
+            int centerX = (int)Math.floor((px + (random() - 0.5) * 13.0) * 2.0);
+            int centerZ = (int)Math.floor((pz + (random() - 0.5) * 13.0) * 2.0);
+            float intensity = 0.018f + (float)random() * 0.014f;
+            int reach = 2 + (int)(random() * 2.0);
+            for (int dx = -reach; dx <= reach; dx++) {
+                for (int dz = -reach; dz <= reach; dz++) {
+                    double distance = Math.sqrt(dx * dx + dz * dz);
+                    if (distance > reach + 0.25) continue;
+                    int gx = centerX + dx, gz = centerZ + dz;
+                    int bx = Math.floorDiv(gx, 2), bz = Math.floorDiv(gz, 2);
+                    int top = mc.world.getTopY(Heightmap.Type.MOTION_BLOCKING, bx, bz);
+                    BlockPos support = new BlockPos(bx, top - 1, bz);
+                    var state = mc.world.getBlockState(support);
+                    if (state.isAir() || !state.getFluidState().isEmpty()
+                            || state.getCollisionShape(mc.world, support).isEmpty()) continue;
+                    float falloff = (float)Math.max(0.12, 1.0 - distance / (reach + 0.65));
+                    float growth = intensity * falloff * (0.78f + (float)random() * 0.44f);
+                    SnowCell cell = new SnowCell(gx, gz);
+                    SNOW_COVER.merge(cell, growth,
+                            (oldDepth, add) -> Math.min(0.82f, oldDepth + add));
+                }
             }
         }
     }
