@@ -17,19 +17,19 @@ public final class NexoraHud {
     private static void render(DrawContext c){
         MinecraftClient mc=MinecraftClient.getInstance();
         if(!ClientConfig.hudEnabled||mc.options.hudHidden||mc.player==null)return;
-        if(ClientConfig.watermark.visible) {
+        if(ClientConfig.watermarkEnabled&&ClientConfig.watermark.visible) {
             Element e=ClientConfig.watermark;c.getMatrices().push();c.getMatrices().translate(12+e.x,12+e.y,0);c.getMatrices().scale(e.scale,e.scale,1);
             panel(c,0,0,112,27,e.opacity);c.drawText(mc.textRenderer,NexoraText.of("NEXORA"),10,9,e.color,false);
             c.fill(79,10,81,17,alpha(ClientConfig.hudAccent,e.opacity));c.getMatrices().pop();
         }
-        if(ClientConfig.island.visible) {
+        if(ClientConfig.islandEnabled&&ClientConfig.island.visible) {
             Element e=ClientConfig.island;String status=ClientConfig.showFps?mc.getCurrentFps()+" FPS":"VISUAL CLIENT";
             int w=mc.textRenderer.getWidth(status)+24,center=c.getScaledWindowWidth()/2;
             c.getMatrices().push();c.getMatrices().translate(center-w/2+e.x,12+e.y,0);c.getMatrices().scale(e.scale,e.scale,1);
             panel(c,0,0,w,27,e.opacity);c.fill(12,23,16,27,alpha(ClientConfig.hudAccent,e.opacity));
             c.drawText(mc.textRenderer,NexoraText.of(status),21,9,e.color,false);c.getMatrices().pop();
         }
-        if(ClientConfig.targetInfo.visible&&mc.crosshairTarget instanceof EntityHitResult hit&&hit.getEntity() instanceof LivingEntity target&&target.isAlive()){
+        if(ClientConfig.targetInfoEnabled&&ClientConfig.targetInfo.visible&&mc.crosshairTarget instanceof EntityHitResult hit&&hit.getEntity() instanceof LivingEntity target&&target.isAlive()){
             Element e=ClientConfig.targetInfo;String name=target.getName().getString(),health=String.format(java.util.Locale.ROOT,"%.1f / %.1f HP",target.getHealth(),target.getMaxHealth());
             int w=Math.max(mc.textRenderer.getWidth(name),mc.textRenderer.getWidth(health))+24;
             c.getMatrices().push();c.getMatrices().translate(12+e.x,c.getScaledWindowHeight()-58+e.y,0);c.getMatrices().scale(e.scale,e.scale,1);
