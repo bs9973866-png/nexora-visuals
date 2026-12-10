@@ -4,6 +4,7 @@ import dev.nexora.client.config.ClientConfig;
 import dev.nexora.client.config.ClientConfig.Element;
 import dev.nexora.client.render.NexoraText;
 import dev.nexora.client.render.UiDraw;
+import dev.nexora.client.theme.NexraBrand;
 import dev.nexora.client.feature.FeatureManager;
 import dev.nexora.client.feature.impl.SyncAnimationsFeature;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
@@ -23,7 +24,7 @@ public final class NexoraHud {
         if(!ClientConfig.hudEnabled||mc.options.hudHidden||mc.player==null)return;
         if(ClientConfig.watermarkEnabled&&ClientConfig.watermark.visible) {
             Element e=ClientConfig.watermark;c.getMatrices().pushMatrix();c.getMatrices().translate(12+e.x,12+e.y);c.getMatrices().scale(e.scale*ClientConfig.hudScale*e.widthScale,e.scale*ClientConfig.hudScale*e.heightScale);
-            panel(c,0,0,126,31,e.opacity*ClientConfig.hudOpacity*syncPulse);UiDraw.rounded(c,6,5,20,20,6,alpha(ClientConfig.hudAccent,e.opacity*ClientConfig.hudOpacity));UiDraw.outline(c,6,5,20,20,alpha(0x88FFFFFF,e.opacity*ClientConfig.hudOpacity));c.fill(10,9,12,21,alpha(0xFFFFF9FF,e.opacity*ClientConfig.hudOpacity));c.fill(12,9,20,11,alpha(0xFFFFF9FF,e.opacity*ClientConfig.hudOpacity));c.fill(18,9,20,21,alpha(0xFFFFF9FF,e.opacity*ClientConfig.hudOpacity));c.fill(12,19,20,21,alpha(0xFFFFF9FF,e.opacity*ClientConfig.hudOpacity));c.drawText(mc.textRenderer,NexoraText.of("NEXRA"),32,7,e.color,false);c.drawText(mc.textRenderer,NexoraText.of("VISUALS"),32,19,alpha(0xFFB7BBC8,e.opacity*ClientConfig.hudOpacity),false);c.getMatrices().popMatrix();
+            panel(c,0,0,126,31,e.opacity*ClientConfig.hudOpacity*syncPulse);UiDraw.rounded(c,6,5,20,20,6,alpha(ClientConfig.hudAccent,e.opacity*ClientConfig.hudOpacity));UiDraw.outline(c,6,5,20,20,alpha(0x88FFFFFF,e.opacity*ClientConfig.hudOpacity));NexraBrand.drawMark(c,10,9,12,alpha(0xFFFFF9FF,e.opacity*ClientConfig.hudOpacity));c.drawText(mc.textRenderer,NexoraText.of("NEXRA"),32,7,e.color,false);c.drawText(mc.textRenderer,NexoraText.of("VISUALS"),32,19,alpha(0xFFB7BBC8,e.opacity*ClientConfig.hudOpacity),false);c.getMatrices().popMatrix();
         }
         if(ClientConfig.islandEnabled&&ClientConfig.island.visible) {
             Element e=ClientConfig.island;String status=ClientConfig.showFps?mc.getCurrentFps()+" FPS":"VISUAL CLIENT";
