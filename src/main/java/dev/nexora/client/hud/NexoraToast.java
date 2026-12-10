@@ -3,6 +3,7 @@ package dev.nexora.client.hud;
 import dev.nexora.client.config.ClientConfig;
 import dev.nexora.client.render.NexoraText;
 import dev.nexora.client.render.UiDraw;
+import dev.nexora.client.theme.NexraBrand;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.sound.PositionedSoundInstance;
@@ -49,10 +50,10 @@ public final class NexoraToast {
             int accent = ((int)(255 * alpha) << 24) | (ClientConfig.hudAccent & 0x00FFFFFF);
             UiDraw.rounded(context, x + offset, y, width, 39, 9, panel);
             UiDraw.outline(context, x + offset, y, width, 39, border);
-            UiDraw.rounded(context, x + offset + 9, y + 9, 3, 21, 2, accent);
-            context.drawText(mc.textRenderer, NexoraText.of(toast.title), x + offset + 19, y + 7,
+            NexraBrand.drawMark(context, x + offset + 9, y + 12, 13, accent);
+            context.drawText(mc.textRenderer, NexoraText.of(toast.title), x + offset + 28, y + 7,
                     ((int)(245 * alpha) << 24) | 0x00F4F5FA, false);
-            context.drawText(mc.textRenderer, NexoraText.of(toast.detail), x + offset + 19, y + 22,
+            context.drawText(mc.textRenderer, NexoraText.of(toast.detail), x + offset + 28, y + 22,
                     ((int)(160 * alpha) << 24) | 0x00BFC5D1, false);
             y += 46;
         }
