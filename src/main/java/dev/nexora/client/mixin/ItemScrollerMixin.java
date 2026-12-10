@@ -26,7 +26,7 @@ public abstract class ItemScrollerMixin {
                 || !FeatureManager.find("Item Scroller").map(Feature::isEnabled).orElse(false)) return;
         MinecraftClient client = MinecraftClient.getInstance();
         if (client.player == null || client.interactionManager == null || client.getWindow() == null) return;
-        long window = client.getWindow().getHandle();
+        var window = client.getWindow();
         boolean shiftDown = InputUtil.isKeyPressed(window, GLFW.GLFW_KEY_LEFT_SHIFT)
                 || InputUtil.isKeyPressed(window, GLFW.GLFW_KEY_RIGHT_SHIFT);
         if (!shiftDown) return;
