@@ -12,6 +12,7 @@ import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
+import net.minecraft.text.StyleSpriteSource;
 import net.minecraft.util.Identifier;
 
 public final class ClickGuiScreen extends Screen {
@@ -35,7 +36,7 @@ public final class ClickGuiScreen extends Screen {
         UiDraw.rounded(context, x + 1, y + 1, PANEL_WIDTH - 2, 43, 12, 0xFF151519);
         context.fill(x + 1, y + 34, x + PANEL_WIDTH - 1, y + 44, 0xFF151519);
         context.fill(x + 15, y + 43, x + PANEL_WIDTH - 15, y + 44, 0x24FFFFFF);
-        context.drawText(textRenderer, Text.literal("NEXORA").styled(style -> style.withFont(Identifier.of("nexora", "display"))), x + 19, y + 15, 0xFFFFFFFF, false);
+        context.drawText(textRenderer, Text.literal("NEXORA").styled(style -> style.withFont(new StyleSpriteSource.Font(Identifier.of("nexora", "display")))), x + 19, y + 15, 0xFFFFFFFF, false);
         context.drawText(textRenderer, "VISUALS", x + 83, y + 15, 0xFF92929A, false);
         context.drawText(textRenderer, "CLIENT  /  1.0", x + PANEL_WIDTH - 104, y + 16, 0xFF777780, false);
 
@@ -60,7 +61,11 @@ public final class ClickGuiScreen extends Screen {
             if (rowY + 35 > y + PANEL_HEIGHT - 18) break;
             UiDraw.rounded(context, contentX, rowY, PANEL_WIDTH - 170, 35, 7, 0xFF17171B);
             context.drawText(textRenderer, Text.literal(feature.getName()).styled(style -> style.withFont(Identifier.of("nexora", "display"))), contentX + 12, rowY + 7, 0xFFF1F1F3, false);
-            context.drawText(textRenderer, feature.getDescription(), contentX + 12, rowY + 20, 0xFF85858D, false);
+            String detail = feature.getDescription();
+            if (feature instanceof WeatherFeature) detail = "Preset: " + WeatherFeature.getWeather() + "  ·  RMB cycle";
+            else if (feature instanceof WorldTweaksFeature) detail = "Time: " + WorldTweaksFeature.getPreset() + "  ·  RMB cycle";
+            else if (feature instanceof ViewModelFeature) detail = "Preset: " + ViewModelFeature.getPreset() + "  ·  RMB cycle";
+            context.drawText(textRenderer, detail, contentX + 12, rowY + 20, 0xFF85858D, false);
             int switchX = x + PANEL_WIDTH - 48;
             UiDraw.rounded(context, switchX, rowY + 10, 25, 14, 7,
                     feature.isEnabled() ? 0xFFE8E8EB : 0xFF414147);
@@ -104,7 +109,7 @@ public final class ClickGuiScreen extends Screen {
                 } else if (feature instanceof WorldTweaksFeature) {
                     WorldTweaksFeature.cyclePreset();
                 } else if (feature instanceof ViewModelFeature) {
-                    ViewModelFeature.reset();
+                    ViewModelFeature.cyclePreset();
                 }
                 return true;
             }

@@ -2,7 +2,8 @@
   "targets": {
     "bright": {},
     "blur_h": {},
-    "blur_v": {}
+    "blur_v": {},
+    "final": {}
   },
   "passes": [
     {
@@ -53,10 +54,23 @@
         { "sampler_name": "Scene", "target": "minecraft:main" },
         { "sampler_name": "Bloom", "target": "blur_v", "bilinear": true }
       ],
-      "output": "minecraft:main",
+      "output": "final",
       "uniforms": {
         "GlowConfig": [
           { "name": "Intensity", "type": "float", "value": 0.42 }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "minecraft:post/blit",
+      "inputs": [
+        { "sampler_name": "In", "target": "final", "bilinear": true }
+      ],
+      "output": "minecraft:main",
+      "uniforms": {
+        "BlitConfig": [
+          { "name": "ColorModulate", "type": "vec4", "value": [1.0, 1.0, 1.0, 1.0] }
         ]
       }
     }

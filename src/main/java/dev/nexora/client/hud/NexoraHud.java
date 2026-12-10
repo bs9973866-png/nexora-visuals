@@ -10,6 +10,8 @@ import net.minecraft.client.gui.DrawContext;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.Identifier;
 import net.minecraft.text.Text;
+import net.minecraft.text.StyleSpriteSource;
+import dev.nexora.client.feature.impl.SyncAnimationsFeature;
 
 public final class NexoraHud {
     private NexoraHud() {}
@@ -29,7 +31,7 @@ public final class NexoraHud {
 
         if (ClientConfig.watermarkEnabled) {
             panel(context, x, y, 112, 27);
-            context.drawText(client.textRenderer, Text.literal("NEXORA").styled(style -> style.withFont(Identifier.of("nexora", "display"))), x + 10, y + 9, 0xFFFFFFFF, false);
+            context.drawText(client.textRenderer, Text.literal("NEXORA").styled(style -> style.withFont(new StyleSpriteSource.Font(Identifier.of("nexora", "display")))), x + 10, y + 9, 0xFFFFFFFF, false);
             context.fill(x + 79, y + 10, x + 81, y + 17, 0xFFFFFFFF);
         }
 
@@ -38,7 +40,11 @@ public final class NexoraHud {
             int width = client.textRenderer.getWidth(status) + 24;
             int center = context.getScaledWindowWidth() / 2;
             panel(context, center - width / 2, 12, width, 27);
-            context.fill(center - width / 2 + 10, 23, center - width / 2 + 15, 28, 0xFFFFFFFF);
+            float pulse = (float) (0.5 + 0.5 * Math.sin(SyncAnimationsFeature.phase(1.6f) * Math.PI * 2.0));
+            int dotSize = 3 + Math.round(pulse * 2.0f);
+            int dotX = center - width / 2 + 12;
+            int dotY = 25;
+            context.fill(dotX, dotY - dotSize / 2, dotX + dotSize, dotY + (dotSize + 1) / 2, 0xFFFFFFFF);
             context.drawText(client.textRenderer, status, center - width / 2 + 21, 21, 0xFFECECEF, false);
         }
 
