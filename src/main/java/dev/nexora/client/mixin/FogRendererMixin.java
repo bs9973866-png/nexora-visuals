@@ -28,7 +28,6 @@ public abstract class FogRendererMixin {
                 color.y * 0.18f + green * 0.82f,
                 color.z * 0.18f + blue * 0.82f, 1.0f);
 
-        int viewDistanceChunks = Math.max(2, (Integer) args.get(1));
         float vanillaEnd = (Float) args.get(6);
         float presetScale = switch (FogFeature.getPreset()) {
             case SOFT -> 0.88f;
@@ -36,7 +35,7 @@ public abstract class FogRendererMixin {
             case COLD -> 0.70f;
             case DREAM -> 0.76f;
         };
-        float end = Math.min(vanillaEnd, viewDistanceChunks * 16.0f * presetScale);
+        float end = Math.max(16.0f, vanillaEnd * presetScale);
         float startScale = switch (FogFeature.getPreset()) {
             case SOFT -> 0.62f;
             case DENSE -> 0.28f;
