@@ -101,17 +101,20 @@ public final class NexraMarkerManager {
 
     private static void renderWorldLines() {
         MinecraftClient client = MinecraftClient.getInstance();
-        if (client.player == null || client.world == null
-                || !FeatureManager.find("World Lines").map(feature -> feature.isEnabled()).orElse(false)) return;
+        if (client.player == null || client.world == null) return;
+        boolean worldLines = FeatureManager.find("World Lines").map(feature -> feature.isEnabled()).orElse(false);
+        boolean pingEnabled = FeatureManager.find("Ping Marker").map(feature -> feature.isEnabled()).orElse(false);
+        if (!worldLines && !pingEnabled) return;
         String dimension = client.world.getRegistryKey().getValue().toString();
         Vec3d origin = client.player.getEyePos();
-        for (Marker marker : MARKERS) {
-            if (!marker.dimension.equals(dimension)) continue;
-            Vec3d target = new Vec3d(marker.x, marker.y + 0.15, marker.z);
-            GizmoDrawing.line(origin, target, 0xB07F6BFF, 1.35f);
+        if (worldLines) {
+            for (Marker marker : MARKERS) {
+                if (!marker.dimension.equals(dimension)) continue;
+                Vec3d target = new Vec3d(marker.x, marker.y + 0.15, marker.z);
+                GizmoDrawing.line(origin, target, 0xB07F6BFF, 1.35f);
+            }
         }
-        if (PING != null && pingTicks > 0 && PING.dimension.equals(dimension)
-                && FeatureManager.find("Ping Marker").map(feature -> feature.isEnabled()).orElse(false)) {
+        if (PING != null && pingTicks > 0 && PING.dimension.equals(dimension) && pingEnabled) {
             GizmoDrawing.line(origin, new Vec3d(PING.x, PING.y + 0.15, PING.z), 0xFFFF79B8, 1.8f);
         }
     }
