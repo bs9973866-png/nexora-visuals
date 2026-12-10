@@ -1,0 +1,19 @@
+{
+  "brand": "NEXRA",
+  "product": "NEXRA VISUALS",
+  "assets": {
+    "mark": "nexra:textures/brand/nexra-mark.svg",
+    "cape": "nexra:textures/cape/nexra_cape.png"
+  },
+  "cape": {
+    "resolution": "64x32",
+    "palette": ["#190C32", "#32185F", "#8755E8", "#D3BEFF"],
+    "scope": "local-player",
+    "module": "Nexra Cape"
+  },
+  "nameTags": {
+    "monogram": "N",
+    "accent": "#B58CFF",
+    "module": "Nexra Name Tags"
+  }
+}
