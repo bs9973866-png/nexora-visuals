@@ -6,7 +6,7 @@ import dev.nexora.client.mixin.GameRendererAccessor;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.util.Identifier;
 
-/** Activates NEXORA's multi-pass GPU bloom and glow post-effect pipeline. */
+/** Activates NEXRA's multi-pass GPU bloom and glow post-effect pipeline. */
 public final class PostFxFeature extends Feature {
     public PostFxFeature() {
         super("Blur + Bloom + Glow", "Multi-target GPU blur, bloom extraction and glow composite",
