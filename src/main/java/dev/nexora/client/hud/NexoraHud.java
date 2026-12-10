@@ -50,40 +50,9 @@ public final class NexoraHud {
             c.getMatrices().pushMatrix();c.getMatrices().translate(right+e.x,12+e.y);c.getMatrices().scale(e.scale*ClientConfig.hudScale*e.widthScale,e.scale*ClientConfig.hudScale*e.heightScale);
             panel(c,0,0,w,27,e.opacity*ClientConfig.hudOpacity);c.drawText(mc.textRenderer,NexoraText.of(s),9,9,e.color,false);c.getMatrices().popMatrix();
         }
-        renderUtilityHud(c,mc);
         NexoraToast.render(c);
     }
 
-    private static void renderUtilityHud(DrawContext c,MinecraftClient mc){
-        int y=46;
-        if(FeatureManager.find("Armor Status").map(f->f.isEnabled()).orElse(false)){
-            int pieces=0,damage=0;
-            for(net.minecraft.item.ItemStack stack:mc.player.getArmorItems()){
-                if(!stack.isEmpty()){pieces++;if(stack.isDamageable())damage+=Math.round(100f*(stack.getMaxDamage()-stack.getDamage())/stack.getMaxDamage());}
-            }
-            String value="ARMOR  "+pieces+"/4  ·  "+(pieces==0?"—":Math.round((float)damage/pieces)+"%");
-            drawUtility(c,mc,value,12,y);y+=30;
-        }
-        if(FeatureManager.find("Potion Status").map(f->f.isEnabled()).orElse(false)){
-            int effects=mc.player.getStatusEffects().size();
-            drawUtility(c,mc,"EFFECTS  "+effects+" ACTIVE",12,y);y+=30;
-        }
-        if(FeatureManager.find("Direction HUD").map(f->f.isEnabled()).orElse(false)){
-            String[] dirs={"S","SW","W","NW","N","NE","E","SE"};
-            int index=Math.floorMod(Math.round(mc.player.getYaw()/45f)+4,8);
-            drawUtility(c,mc,"HEADING  "+dirs[index],12,y);y+=30;
-        }
-        if(FeatureManager.find("Keystrokes").map(f->f.isEnabled()).orElse(false)){
-            String keys=(mc.options.forwardKey.isPressed()?"W":"·")+" "+(mc.options.leftKey.isPressed()?"A":"·")+" "+(mc.options.backKey.isPressed()?"S":"·")+" "+(mc.options.rightKey.isPressed()?"D":"·")+"   "+(mc.options.jumpKey.isPressed()?"JUMP":"—");
-            drawUtility(c,mc,"KEYS  "+keys,12,y);
-        }
-    }
-    private static void drawUtility(DrawContext c,MinecraftClient mc,String value,int x,int y){
-        int w=mc.textRenderer.getWidth(value)+18;
-        UiDraw.rounded(c,x,y,w,24,7,0xD9271740);
-        UiDraw.outline(c,x,y,w,24,0x557B59B3);
-        c.drawText(mc.textRenderer,NexoraText.of(value),x+9,y+8,0xFFF0E9FF,false);
-    }
     private static int alpha(int color,float opacity){return (Math.max(0,Math.min(255,Math.round(((color>>>24)&255)*opacity)))<<24)|(color&0xFFFFFF);}
     private static void panel(DrawContext c,int x,int y,int w,int h,float opacity){
         UiDraw.rounded(c,x,y,w,h,Math.min(10,h/2),alpha(0xE9271740,opacity));
