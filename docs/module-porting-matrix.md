@@ -28,7 +28,7 @@ Status legend:
 |---|---|
 | Ambience | Pending |
 | Animations | Existing foundation — animation synchronization exists; parity pending |
-| ArmorDurabilityTag | Existing foundation — item durability HUD exists; parity pending |
+| ArmorDurabilityTag | Implemented in NEXRA — armor piece and durability HUD |
 | ArmorNotifier | Pending |
 | AspectRatio | Pending |
 | BlockOverlay | Pending |
@@ -43,7 +43,7 @@ Status legend:
 | CustomHitBox | Pending |
 | CustomModels | Pending |
 | CustomWorld | Existing foundation — world tweaks and local weather |
-| EffectRemind | Pending |
+| EffectRemind | Implemented in NEXRA — active potion-effect count HUD |
 | Emotions | Pending |
 | Firefly | Pending |
 | FogBlur | Existing foundation — fog and post-processing controls; parity pending |
@@ -131,6 +131,6 @@ Status legend:
 | TotemTracker | Existing foundation — totem count HUD exists; parity pending |
 | Xeaklt | Pending — behavior requires review before any implementation |
 
-## Current implementation note
+### Newly implemented HUD modules\n\n- Armor Status: equipped armor count and average remaining durability.\n- Potion Status: active status-effect count.\n- Direction HUD: cardinal heading derived from player yaw.\n- Keystrokes: live WASD and jump key state display.\n\n## Current implementation note
 
 The branch currently includes previously documented NEXRA systems plus a functional Auto Sprint module. The inventory intentionally distinguishes a working foundation from complete parity. A row is not considered complete merely because a similarly named toggle exists in the GUI. Each pending item must receive an actual implementation or be explicitly documented as incompatible, unsafe, or dependent on unavailable/unauthorized services.
