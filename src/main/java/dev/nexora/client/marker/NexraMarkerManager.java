@@ -54,7 +54,7 @@ public final class NexraMarkerManager {
         if (clean.isEmpty()) return 0;
         String dimension = client.world.getRegistryKey().getValue().toString();
         MARKERS.removeIf(marker -> marker.name.equalsIgnoreCase(clean) && marker.dimension.equals(dimension));
-        Vec3d pos = client.player.getPos();
+        Vec3d pos = new Vec3d(client.player.getX(), client.player.getY(), client.player.getZ());
         MARKERS.add(new Marker(clean, dimension, pos.x, pos.y, pos.z));
         save();
         source.sendFeedback(Text.literal("NEXRA: marker saved — " + clean));
@@ -94,9 +94,10 @@ public final class NexraMarkerManager {
         if (client.player == null || client.world == null || client.options.hudHidden) return;
         if (!FeatureManager.find("Nexra Markers").map(feature -> feature.isEnabled()).orElse(false)) return;
         String dimension = client.world.getRegistryKey().getValue().toString();
+        Vec3d playerPos = new Vec3d(client.player.getX(), client.player.getY(), client.player.getZ());
         List<Marker> visible = MARKERS.stream()
                 .filter(marker -> marker.dimension.equals(dimension))
-                .sorted(Comparator.comparingDouble(marker -> client.player.getPos().squaredDistanceTo(new Vec3d(marker.x, marker.y, marker.z))))
+                .sorted(Comparator.comparingDouble(marker -> playerPos.squaredDistanceTo(new Vec3d(marker.x, marker.y, marker.z))))
                 .limit(5).toList();
         if (visible.isEmpty()) return;
 
@@ -109,7 +110,7 @@ public final class NexraMarkerManager {
         context.drawText(client.textRenderer, Text.literal("NEXRA  ·  МЕТКИ"), x + 10, y + 8, 0xFFDCCBFF, false);
         int rowY = y + 25;
         for (Marker marker : visible) {
-            double distance = client.player.getPos().distanceTo(new Vec3d(marker.x, marker.y, marker.z));
+            double distance = playerPos.distanceTo(new Vec3d(marker.x, marker.y, marker.z));
             String label = marker.name.length() > 17 ? marker.name.substring(0, 16) + "…" : marker.name;
             context.drawText(client.textRenderer, Text.literal(label), x + 10, rowY, 0xFFF1E8FF, false);
             String value = Math.round(distance) + " m";
