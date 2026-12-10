@@ -86,6 +86,8 @@ public final class FeatureManager {
   FEATURES.add(new CustomHitBoxFeature());
   FEATURES.add(new HatsFeature());
   FEATURES.add(new CustomModelsFeature());
+  FEATURES.add(new HaloFeature());
+  FEATURES.add(new OrbitalsFeature());
   FEATURES.add(new PredictionFeature());
   FEATURES.add(new EmotionsFeature());
   FEATURES.add(new ItemPhysicFeature());
