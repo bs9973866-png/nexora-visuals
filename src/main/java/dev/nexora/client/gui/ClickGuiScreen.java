@@ -22,7 +22,7 @@ import net.minecraft.text.Text;
 /** Responsive NEXORA control center. Mouse wheel changes and persists UI scale. */
 public final class ClickGuiScreen extends Screen {
     private static final int W=620, H=410;
-    private FeatureCategory selected=FeatureCategory.COMBAT;
+    private FeatureCategory selected=FeatureCategory.VISUALS;
     private int featureStartY;
     private int moduleScroll;
     private boolean enabledOnly;
