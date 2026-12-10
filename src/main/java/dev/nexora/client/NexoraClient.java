@@ -7,6 +7,7 @@ import dev.nexora.client.gui.HudEditorScreen;
 import dev.nexora.client.gui.AppearanceScreen;
 import dev.nexora.client.render.NexoraOverlayModules;
 import dev.nexora.client.hud.NexoraHud;
+import dev.nexora.client.hud.NexoraToast;
 import dev.nexora.client.render.WorldEspRenderer;
 import dev.nexora.client.render.NexoraParticleSystem;
 import net.fabricmc.api.ClientModInitializer;
@@ -46,6 +47,7 @@ public final class NexoraClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             FeatureManager.tick();
             NexoraParticleSystem.tick();
+            NexoraToast.tick();
             while (openAppearanceKey.wasPressed()) {
                 if (client.currentScreen == null) client.setScreen(new AppearanceScreen());
             }
