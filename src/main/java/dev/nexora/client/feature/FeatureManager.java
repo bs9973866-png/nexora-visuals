@@ -52,6 +52,7 @@ public final class FeatureManager {
   FEATURES.add(new NoFluidsFeature());
   FEATURES.add(new HitColorFeature());
   FEATURES.add(new BlockOverlayFeature());
+  FEATURES.add(new FreeFpsFeature());
   initialized=true;
   ClientConfig.restoreFeatureStates();
  }
@@ -67,6 +68,7 @@ public final class FeatureManager {
   find("Gamma").filter(GammaFeature.class::isInstance).map(GammaFeature.class::cast).filter(Feature::isEnabled).ifPresent(GammaFeature::tick);
   find("Zoom").filter(ZoomFeature.class::isInstance).map(ZoomFeature.class::cast).filter(Feature::isEnabled).ifPresent(ZoomFeature::tick);
   find("Armor Notifier").filter(ArmorNotifierFeature.class::isInstance).map(ArmorNotifierFeature.class::cast).filter(Feature::isEnabled).ifPresent(ArmorNotifierFeature::tick);
+  find("Free FPS").filter(FreeFpsFeature.class::isInstance).map(FreeFpsFeature.class::cast).filter(Feature::isEnabled).ifPresent(FreeFpsFeature::tick);
   find("Effect Remind").filter(EffectRemindFeature.class::isInstance).map(EffectRemindFeature.class::cast).filter(Feature::isEnabled).ifPresent(EffectRemindFeature::tick);
   find("Quick Respawn").filter(QuickRespawnFeature.class::isInstance).map(QuickRespawnFeature.class::cast).filter(Feature::isEnabled).ifPresent(QuickRespawnFeature::tick);
   find("Auto Eat").filter(AutoEatFeature.class::isInstance).map(AutoEatFeature.class::cast).filter(Feature::isEnabled).ifPresent(AutoEatFeature::tick);

@@ -113,7 +113,7 @@ Status legend:
 | Events | Pending — NEXRA events dashboard and authorized data providers |
 | FakePlayer | Pending — local-only behavior to be assessed |
 | FastLabel | Pending |
-| FreeFPS | Pending |
+| FreeFPS | Implemented in NEXRA — raises the local FPS cap and restores the previous setting |
 | Freelook | Pending |
 | FTHelper | Pending — server-specific integration must use authorized public interfaces |
 | Globals | Pending |
