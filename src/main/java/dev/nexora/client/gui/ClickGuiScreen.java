@@ -119,7 +119,7 @@ public final class ClickGuiScreen extends Screen {
                     0x332E3540, 0xFFAEB7C4);
         }
         UiDraw.glass(c, 180, H - 57, W - 202, 34, 9, 0.62f, false);
-        c.drawText(textRenderer, NexoraText.of("LMB  TOGGLE     RMB  MODULE SETTINGS"),
+        c.drawText(textRenderer, NexoraText.of("LMB  TOGGLE     ⚙  SETTINGS     RMB  PRESET"),
                 194, H - 45, 0xFF9CA6B3, false);
         c.drawText(textRenderer, NexoraText.of("F8  HUD STUDIO"), W - 162, H - 45,
                 0xFFE0E4EA, false);
@@ -149,6 +149,20 @@ public final class ClickGuiScreen extends Screen {
             int col = row % 2, line = row / 2, cx = 181 + col * 254, cy = contentTop + line * 81;
             if (cy + 72 > H - 68) break;
             if (mx >= cx && mx <= cx + 244 && my >= cy && my <= cy + 72) {
+                boolean gearClick = button == 0 && mx >= cx + 195 && my >= cy + 43;
+                if (gearClick && feature instanceof ViewModelFeature) {
+                    MinecraftClient.getInstance().setScreen(new ViewModelSettingsScreen());
+                    return true;
+                }
+                if (gearClick && selected != FeatureCategory.VISUALS
+                        && !(feature instanceof FogFeature)
+                        && !(feature instanceof SwingAnimationFeature)
+                        && !(feature instanceof WeatherFeature)
+                        && !(feature instanceof WorldTweaksFeature)
+                        && !feature.getName().equals("Weather HUD")) {
+                    MinecraftClient.getInstance().setScreen(new ModuleSettingsScreen(this, feature));
+                    return true;
+                }
                 if (button == 0) {
                     feature.toggle();
                     NexoraToast.show("NEXORA  /  " + russianName(feature.getName()),
