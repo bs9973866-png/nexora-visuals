@@ -37,6 +37,12 @@ public final class NexraFriendManager {
                                                 .executes(ctx -> remove(ctx.getSource(), com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "name")))))
                                 .then(ClientCommandManager.literal("list").executes(ctx -> list(ctx.getSource())))
                                 .then(ClientCommandManager.literal("clear").executes(ctx -> clear(ctx.getSource()))))));
+        ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> dispatcher.register(
+                ClientCommandManager.literal("nexra").then(ClientCommandManager.literal("friend")
+                        .then(ClientCommandManager.literal("screen").executes(ctx -> {
+                            MinecraftClient.getInstance().setScreen(new NexraFriendsScreen(MinecraftClient.getInstance().currentScreen));
+                            return 1;
+                        })))));
         WorldRenderEvents.AFTER_ENTITIES.register(context -> renderFriendLines());
     }
 
