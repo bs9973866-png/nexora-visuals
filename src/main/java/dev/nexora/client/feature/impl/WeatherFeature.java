@@ -4,14 +4,14 @@ import dev.nexora.client.config.ClientConfig;
 import dev.nexora.client.feature.Feature;
 import dev.nexora.client.feature.FeatureCategory;
 
-/** Weather is a local NEXORA simulation; vanilla world weather is never changed. */
+/** Weather is a local NEXRA simulation; vanilla world weather is never changed. */
 public final class WeatherFeature extends Feature {
     public enum Weather { CLEAR, RAIN, SNOW, STORM, BLIZZARD }
     public enum Quality { PERFORMANCE, BALANCED, CINEMATIC }
     private static Weather weather = Weather.CLEAR;
 
     public WeatherFeature() {
-        super("Weather", "NEXORA rain, snowfall, storm and blizzard simulation",
+        super("Weather", "NEXRA rain, snowfall, storm and blizzard simulation",
                 FeatureCategory.VISUALS, ClientConfig.weatherEnabled);
     }
 
