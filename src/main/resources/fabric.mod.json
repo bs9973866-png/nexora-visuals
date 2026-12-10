@@ -21,5 +21,6 @@
   },
   "mixins": [
     "nexora.client.mixins.json"
-  ]
+  ],
+  "icon": "assets/nexra/icon.png"
 }
