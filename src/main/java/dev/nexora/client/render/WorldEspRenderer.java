@@ -34,7 +34,10 @@ public final class WorldEspRenderer {
   if((!isEnabled()&&!enabled("Tracers")&&!enabled("Entity Distance"))||client.world==null||client.player==null){CACHED_ENTITIES.clear();ticksUntilRefresh=0;return;}
   int refreshInterval=dev.nexora.client.config.ClientConfig.espOptimizer?9:dev.nexora.client.config.ClientConfig.fpsBoost?7:REFRESH_INTERVAL_TICKS;
   if(++ticksUntilRefresh<refreshInterval)return;ticksUntilRefresh=0;CACHED_ENTITIES.clear();
-  var player=client.player;double searchRadius=ClientConfig.targetEspRange;\n  if(ClientConfig.espOptimizer)searchRadius=Math.min(searchRadius,14.0);\n  var box=player.getBoundingBox().expand(searchRadius);\n  double searchRadiusSquared=searchRadius*searchRadius;
+  var player=client.player;double searchRadius=ClientConfig.targetEspRange;
+  if(ClientConfig.espOptimizer)searchRadius=Math.min(searchRadius,14.0);
+  var box=player.getBoundingBox().expand(searchRadius);
+  double searchRadiusSquared=searchRadius*searchRadius;
   int entityBudget=dev.nexora.client.config.ClientConfig.espOptimizer?8:dev.nexora.client.config.ClientConfig.fpsBoost?14:MAX_TARGETS;
   if(dev.nexora.client.config.ClientConfig.espOptimizer)box=player.getBoundingBox().expand(14);
   for(var entity:client.world.getOtherEntities(player,box,e->e instanceof LivingEntity l&&l.isAlive())){
@@ -47,7 +50,8 @@ public final class WorldEspRenderer {
   if(client.world==null||client.player==null||CACHED_ENTITIES.isEmpty())return;
   boolean esp=isEnabled(),tracers=enabled("Tracers"),highlight=enabled("Target Highlight");
   if(!esp&&!tracers)return;
-  Vec3d eye=client.player.getEyePos();\n  DrawStyle boxStyle=DrawStyle.stroked(0xEFFFFFFF,ClientConfig.targetEspThickness);
+  Vec3d eye=client.player.getEyePos();
+  DrawStyle boxStyle=DrawStyle.stroked(0xEFFFFFFF,ClientConfig.targetEspThickness);
   var hit=client.crosshairTarget instanceof EntityHitResult entityHit?entityHit.getEntity():null;
   for(LivingEntity living:CACHED_ENTITIES){
    if(!living.isAlive())continue;
