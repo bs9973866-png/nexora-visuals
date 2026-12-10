@@ -13,20 +13,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Adds the local accumulated snow to the normal entity collision solver. */
+/** Adds local snow slabs to both client and integrated-server collision solving. */
 @Mixin(Entity.class)
 public abstract class EntityCollisionMixin {
     @Inject(method = "findCollisions", at = @At("RETURN"), cancellable = true)
     private static void nexora$addSnowCollision(Entity entity, World world, Box box,
                                                 CallbackInfoReturnable<List<VoxelShape>> cir) {
-        if (world.isClient() && !cir.getReturnValue().isEmpty()) {
-            List<VoxelShape> shapes = new ArrayList<>(cir.getReturnValue());
-            NexoraParticleSystem.appendSnowCollisions(world, box, shapes);
-            cir.setReturnValue(shapes);
-        } else if (world.isClient()) {
-            List<VoxelShape> shapes = new ArrayList<>();
-            NexoraParticleSystem.appendSnowCollisions(world, box, shapes);
-            if (!shapes.isEmpty()) cir.setReturnValue(shapes);
-        }
+        List<VoxelShape> shapes = new ArrayList<>(cir.getReturnValue());
+        int originalSize = shapes.size();
+        NexoraParticleSystem.appendSnowCollisions(world, box, shapes);
+        if (shapes.size() != originalSize) cir.setReturnValue(shapes);
     }
 }

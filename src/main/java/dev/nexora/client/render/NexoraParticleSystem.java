@@ -20,13 +20,14 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 /** NEXORA-owned particle simulation: jump FX, rain, snow, splashes and local snow cover. */
 public final class NexoraParticleSystem {
     private static final List<WorldParticle> PARTICLES = new ArrayList<>();
     private static final List<JumpRing> JUMP_RINGS = new ArrayList<>();
     private static final List<RainRipple> RAIN_RIPPLES = new ArrayList<>();
-    private static final Map<SnowCell, Float> SNOW_COVER = new HashMap<>();
+    private static final Map<SnowCell, Float> SNOW_COVER = new ConcurrentHashMap<>();
     private static final DrawStyle[] ACCENT_STYLES = {
             DrawStyle.stroked(0xEFB7A5FF, 1.15f),
             DrawStyle.stroked(0xEFFFFFFF, 0.8f),
@@ -247,7 +248,7 @@ public final class NexoraParticleSystem {
     /** Adds client-only snow slabs to vanilla's movement collision list. */
     public static void appendSnowCollisions(World world, Box sweptBox, List<VoxelShape> shapes) {
         MinecraftClient mc = MinecraftClient.getInstance();
-        if (world != mc.world || mc.player == null || !FeatureWeatherEnabled()) return;
+        if (mc.world == null || !world.getRegistryKey().equals(mc.world.getRegistryKey()) || !FeatureWeatherEnabled()) return;
         WeatherFeature.Weather weather = WeatherFeature.getWeather();
         if (weather != WeatherFeature.Weather.SNOW && weather != WeatherFeature.Weather.BLIZZARD) return;
         int minX = (int)Math.floor(sweptBox.minX * 2.0) - 1;
