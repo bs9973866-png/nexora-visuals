@@ -9,7 +9,8 @@ import dev.nexora.client.feature.impl.WeatherFeature;
 import dev.nexora.client.feature.impl.WorldTweaksFeature;
 import dev.nexora.client.render.UiDraw;
 import dev.nexora.client.render.NexoraText;
-import net.minecraft.client.gui.DrawContext;\nimport net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
@@ -88,7 +89,8 @@ public final class ClickGuiScreen extends Screen {
 
     @Override
     public boolean mouseClicked(Click click, boolean doubled) {
-        double mouseX = click.x(), mouseY = click.y();\n        MinecraftClient client = MinecraftClient.getInstance();
+        double mouseX = click.x(), mouseY = click.y();
+        MinecraftClient client = MinecraftClient.getInstance();
         int button = click.button();
         if (button != 0 && button != 1) return super.mouseClicked(click, doubled);
 
