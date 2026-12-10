@@ -13,7 +13,7 @@ Status legend:
 |---|---|
 | AutoEat | Implemented in NEXRA — eats held main/offhand food at low hunger; no automatic inventory swapping |
 | AutoSprint | Implemented in NEXRA — Auto Sprint |
-| AutoSwap | Pending |
+| AutoSwap | Implemented in NEXRA — selects the fastest hotbar tool while mining a targeted block |
 | FastExp | Pending |
 | HealHelper | Pending |
 | ItemScroller | Pending |

@@ -40,6 +40,7 @@ public final class FeatureManager {
   FEATURES.add(new ArmorNotifierFeature());
   FEATURES.add(new QuickRespawnFeature());
   FEATURES.add(new AutoEatFeature());
+  FEATURES.add(new AutoSwapFeature());
   initialized=true;
   ClientConfig.restoreFeatureStates();
  }
@@ -57,5 +58,6 @@ public final class FeatureManager {
   find("Armor Notifier").filter(ArmorNotifierFeature.class::isInstance).map(ArmorNotifierFeature.class::cast).filter(Feature::isEnabled).ifPresent(ArmorNotifierFeature::tick);
   find("Quick Respawn").filter(QuickRespawnFeature.class::isInstance).map(QuickRespawnFeature.class::cast).filter(Feature::isEnabled).ifPresent(QuickRespawnFeature::tick);
   find("Auto Eat").filter(AutoEatFeature.class::isInstance).map(AutoEatFeature.class::cast).filter(Feature::isEnabled).ifPresent(AutoEatFeature::tick);
+  find("Auto Swap").filter(AutoSwapFeature.class::isInstance).map(AutoSwapFeature.class::cast).filter(Feature::isEnabled).ifPresent(AutoSwapFeature::tick);
  }
 }
