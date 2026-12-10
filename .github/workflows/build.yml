@@ -24,3 +24,11 @@ jobs:
           gradle-version: '9.9.3'
       - name: Build mod
         run: gradle build --no-daemon
+
+      - name: Upload mod JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexora-visuals-1.0.0
+          path: build/libs/*.jar
+          if-no-files-found: error
+          retention-days: 14
