@@ -39,7 +39,7 @@ public final class ClientConfig {
             hudScale=clamp(d.hudScale,.65f,1.6f);hudOpacity=clamp(d.hudOpacity,.15f,1f);hudX=d.hudX;hudY=d.hudY;
             copy(d.watermark,watermark);copy(d.island,island);copy(d.targetInfo,targetInfo);copy(d.coordinates,coordinates);
             ViewModelFeature.setCustom(d.vmX,d.vmY,d.vmZ,d.vmScale,d.vmRotX,d.vmRotY,d.vmRotZ);
-        }catch(IOException|JsonParseException e){System.err.println("[NEXORA] Config load failed: "+e.getMessage());}
+        }catch(IOException|JsonParseException e){System.err.println("[NEXRA] Config load failed: "+e.getMessage());}
     }
     public static void save(){
         Data d=new Data();d.hudEnabled=hudEnabled;d.clickGuiBlur=clickGuiBlur;d.showFps=showFps;d.showCoordinates=showCoordinates;
@@ -50,7 +50,7 @@ public final class ClientConfig {
         d.vmX=ViewModelFeature.offsetX;d.vmY=ViewModelFeature.offsetY;d.vmZ=ViewModelFeature.offsetZ;d.vmScale=ViewModelFeature.scale;
         d.vmRotX=ViewModelFeature.rotationX;d.vmRotY=ViewModelFeature.rotationY;d.vmRotZ=ViewModelFeature.rotationZ;
         try{Files.createDirectories(FILE.getParent());Files.writeString(FILE,GSON.toJson(d));}
-        catch(IOException e){System.err.println("[NEXORA] Config save failed: "+e.getMessage());}
+        catch(IOException e){System.err.println("[NEXRA] Config save failed: "+e.getMessage());}
     }
     private static void copy(Element a,Element b){if(a==null)return;b.x=a.x;b.y=a.y;b.scale=clamp(a.scale,.5f,2f);b.opacity=clamp(a.opacity,.1f,1f);b.color=a.color;b.visible=a.visible;b.widthScale=clamp(a.widthScale,.65f,1.8f);b.heightScale=clamp(a.heightScale,.65f,1.8f);}
     public static float clamp(float v,float min,float max){return Math.max(min,Math.min(max,v));}
