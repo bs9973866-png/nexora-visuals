@@ -47,6 +47,7 @@ public final class FeatureManager {
   FEATURES.add(new PotionHighlightFeature());
   FEATURES.add(new ArmorDurabilityTagFeature());
   FEATURES.add(new EffectRemindFeature());
+  FEATURES.add(new CooldownsFeature());
   initialized=true;
   ClientConfig.restoreFeatureStates();
  }

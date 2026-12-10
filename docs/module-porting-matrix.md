@@ -35,7 +35,7 @@ Status legend:
 | Cape | Implemented in NEXRA — original NEXRA cape |
 | ChangeHand | Pending |
 | ClickGui | Existing foundation — NEXRA Click GUI |
-| Cooldowns | Pending |
+| Cooldowns | Implemented in NEXRA — live attack cooldown percentage HUD |
 | Cosmetics | Existing foundation — NEXRA cape and name tags; catalogue pending |
 | Crosshair | Existing foundation — NEXRA custom crosshair |
 | Cubes | Pending |
