@@ -14,7 +14,7 @@ import org.lwjgl.glfw.GLFW;
 public final class HudEditorScreen extends Screen {
  private static final String[] NAMES={"WATERMARK","DYNAMIC ISLAND","TARGET INFO","COORDINATES"};
  private static final Element[] ELEMENTS={ClientConfig.watermark,ClientConfig.island,ClientConfig.targetInfo,ClientConfig.coordinates};
- private static final int[] COLORS={0xFFFFFFFF,0xFFB7A5FF,0xFF7DE2D1,0xFFFFB36B,0xFFFF6F91,0xFF8BB8FF};
+ private static final int[] COLORS={0xFFFFFFFF,0xFFE6E8ED,0xFFB8BDC8,0xFF8D94A1};
  private int selected;private boolean dragging;private double lastX,lastY;
  public HudEditorScreen(){super(Text.literal("NEXORA HUD STUDIO"));}
  private Element current(){return ELEMENTS[selected];}
