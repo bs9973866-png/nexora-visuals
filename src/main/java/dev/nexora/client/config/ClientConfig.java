@@ -14,7 +14,9 @@ public final class ClientConfig {
     private static final Path FILE=FabricLoader.getInstance().getConfigDir().resolve("nexora.json");
     public static boolean hudEnabled=true,clickGuiBlur=true,showFps=true,showCoordinates=false;
     public static float clickGuiScale=1.0f;
-    public static int clickGuiAccent=0xFFB7A5FF;\n    public static int appearanceRoundness=12,particleDensity=100;\n    public static boolean customParticles=true;
+    public static int clickGuiAccent=0xFFB7A5FF;
+    public static int appearanceRoundness=12,particleDensity=100;
+    public static boolean customParticles=true;
     public static boolean watermarkEnabled=true,islandEnabled=true,targetInfoEnabled=true;
     public static boolean targetEspEnabled=true,weatherEnabled=false;
     public static int hudAccent=0xFFB7A5FF;
