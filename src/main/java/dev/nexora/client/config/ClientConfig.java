@@ -39,7 +39,7 @@ public final class ClientConfig {
             Data d=GSON.fromJson(Files.readString(FILE),Data.class); if(d==null)return;
             hudEnabled=d.hudEnabled;clickGuiBlur=d.clickGuiBlur;showFps=d.showFps;showCoordinates=d.showCoordinates;
             watermarkEnabled=d.watermarkEnabled;islandEnabled=d.islandEnabled;targetInfoEnabled=d.targetInfoEnabled;
-            targetEspEnabled=d.targetEspEnabled;weatherEnabled=d.weatherEnabled;fpsBoost=d.fpsBoost;particleOptimizer=d.particleOptimizer;espOptimizer=d.espOptimizer;premiumWeather=d.premiumWeather;weatherLite=d.weatherLite;hudMotionReduction=d.hudMotionReduction;hudAccent=d.hudAccent;clickGuiScale=clamp(d.clickGuiScale,.75f,1.35f);clickGuiAccent=d.clickGuiAccent;appearanceRoundness=Math.max(2,Math.min(22,d.appearanceRoundness));particleDensity=Math.max(20,Math.min(200,d.particleDensity));customParticles=d.customParticles;
+            targetEspEnabled=d.targetEspEnabled;weatherEnabled=d.weatherEnabled;fpsBoost=d.fpsBoost;particleOptimizer=d.particleOptimizer;espOptimizer=d.espOptimizer;premiumWeather=d.premiumWeather;weatherLite=d.weatherLite;hudMotionReduction=d.hudMotionReduction;hudAccent=normalizeAccent(d.hudAccent);clickGuiScale=clamp(d.clickGuiScale,.75f,1.35f);clickGuiAccent=normalizeAccent(d.clickGuiAccent);appearanceRoundness=Math.max(2,Math.min(22,d.appearanceRoundness));particleDensity=Math.max(20,Math.min(200,d.particleDensity));customParticles=d.customParticles;
             hudScale=clamp(d.hudScale,.65f,1.6f);hudOpacity=clamp(d.hudOpacity,.15f,1f);hudX=d.hudX;hudY=d.hudY;
             copy(d.watermark,watermark);copy(d.island,island);copy(d.targetInfo,targetInfo);copy(d.coordinates,coordinates);
             ViewModelFeature.setCustom(d.vmX,d.vmY,d.vmZ,d.vmScale,d.vmRotX,d.vmRotY,d.vmRotZ);
@@ -64,8 +64,13 @@ public final class ClientConfig {
         try{Files.createDirectories(FILE.getParent());Files.writeString(FILE,GSON.toJson(d));}
         catch(IOException e){System.err.println("[NEXORA] Config save failed: "+e.getMessage());}
     }
-    private static void copy(Element a,Element b){if(a==null)return;b.x=a.x;b.y=a.y;b.scale=clamp(a.scale,.5f,2f);b.opacity=clamp(a.opacity,.1f,1f);b.color=a.color;b.visible=a.visible;b.widthScale=clamp(a.widthScale,.65f,1.8f);b.heightScale=clamp(a.heightScale,.65f,1.8f);}
+    private static void copy(Element a,Element b){if(a==null)return;b.x=a.x;b.y=a.y;b.scale=clamp(a.scale,.5f,2f);b.opacity=clamp(a.opacity,.1f,1f);b.color=normalizeAccent(a.color);b.visible=a.visible;b.widthScale=clamp(a.widthScale,.65f,1.8f);b.heightScale=clamp(a.heightScale,.65f,1.8f);}
     public static float clamp(float v,float min,float max){return Math.max(min,Math.min(max,v));}
+    private static int normalizeAccent(int color) {
+        int r=(color>>>16)&255, g=(color>>>8)&255, b=color&255;
+        int gray=(int)Math.round(r*0.2126+g*0.7152+b*0.0722);
+        return (color&0xFF000000)|(gray<<16)|(gray<<8)|gray;
+    }
     public static final class Element{
         public int x,y,color;public float scale,opacity,widthScale=1f,heightScale=1f;public boolean visible;
         public Element(int x,int y,float scale,float opacity,int color,boolean visible){this.x=x;this.y=y;this.scale=scale;this.opacity=opacity;this.color=color;this.visible=visible;}
