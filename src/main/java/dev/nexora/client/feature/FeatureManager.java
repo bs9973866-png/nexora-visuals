@@ -5,6 +5,7 @@ import dev.nexora.client.feature.impl.CoordinatesFeature;
 import dev.nexora.client.feature.impl.DynamicIslandFeature;
 import dev.nexora.client.feature.impl.FpsFeature;
 import dev.nexora.client.feature.impl.HudFeature;
+import dev.nexora.client.feature.impl.PostFxFeature;
 import dev.nexora.client.feature.impl.SyncAnimationsFeature;
 import dev.nexora.client.feature.impl.TargetEspFeature;
 import dev.nexora.client.feature.impl.TargetInfoFeature;
@@ -36,6 +37,7 @@ public final class FeatureManager {
         FEATURES.add(new WeatherFeature());
         FEATURES.add(new WorldTweaksFeature());
         FEATURES.add(new ViewModelFeature());
+        FEATURES.add(new PostFxFeature());
         FEATURES.add(new SyncAnimationsFeature());
         initialized = true;
     }

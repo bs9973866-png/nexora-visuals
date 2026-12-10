@@ -1,23 +1,22 @@
-#version 150
+#version 330
+#extension GL_ARB_separate_shader_objects : require
 
 uniform sampler2D InSampler;
-uniform vec2 OutSize;
-uniform float Radius;
+layout(std140) uniform SamplerInfo { vec2 OutSize; vec2 InSize; };
+layout(std140) uniform BlurConfig { vec2 BlurDir; float Radius; };
 in vec2 texCoord;
 out vec4 fragColor;
 
 void main() {
-    vec2 px = 1.0 / max(OutSize, vec2(1.0));
-    float r = clamp(Radius, 0.5, 12.0);
+    vec2 stepSize = BlurDir / max(InSize, vec2(1.0));
+    float radius = clamp(Radius, 1.0, 8.0);
     vec4 sum = vec4(0.0);
-    float weight = 0.0;
-    for (int x = -6; x <= 6; ++x) {
-        for (int y = -6; y <= 6; ++y) {
-            vec2 offset = vec2(x, y) * px * r;
-            float w = exp(-float(x*x + y*y) / 18.0);
-            sum += texture(InSampler, texCoord + offset) * w;
-            weight += w;
-        }
+    float total = 0.0;
+    for (float i = -8.0; i <= 8.0; i += 1.0) {
+        if (abs(i) > radius) continue;
+        float weight = exp(-(i * i) / max(2.0 * radius * radius * 0.35, 0.001));
+        sum += texture(InSampler, texCoord + stepSize * i) * weight;
+        total += weight;
     }
-    fragColor = sum / max(weight, 0.0001);
+    fragColor = sum / max(total, 0.0001);
 }

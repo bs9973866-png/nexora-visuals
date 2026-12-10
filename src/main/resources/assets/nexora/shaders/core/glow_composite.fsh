@@ -1,8 +1,14 @@
-#version 150
+#version 330
+#extension GL_ARB_separate_shader_objects : require
 
 uniform sampler2D SceneSampler;
 uniform sampler2D BloomSampler;
-uniform float Intensity;
+layout(std140) uniform SamplerInfo {
+    vec2 OutSize;
+    vec2 SceneSamplerSize;
+    vec2 BloomSamplerSize;
+};
+layout(std140) uniform GlowConfig { float Intensity; };
 in vec2 texCoord;
 out vec4 fragColor;
 
