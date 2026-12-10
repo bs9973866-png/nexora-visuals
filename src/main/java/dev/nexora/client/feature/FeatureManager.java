@@ -83,6 +83,9 @@ public final class FeatureManager {
   FEATURES.add(new AmbienceFeature());
   FEATURES.add(new ShulkerPreviewFeature());
   FEATURES.add(new ProtectFeature());
+  FEATURES.add(new CustomHitBoxFeature());
+  FEATURES.add(new HatsFeature());
+  FEATURES.add(new CustomModelsFeature());
   FEATURES.add(new WorldLinesFeature());
   FEATURES.add(new KillEffectFeature());
   FEATURES.add(new TrailsFeature());
@@ -94,8 +97,6 @@ public final class FeatureManager {
   FEATURES.add(new FastExpFeature());
   FEATURES.add(new AspectRatioFeature());
   FEATURES.add(new SeeInvisibleFeature());
-  FEATURES.add(new NoCapsLockFeature());
-  FEATURES.add(new GlobalsFeature());
   initialized=true;
   ClientConfig.restoreFeatureStates();
  }

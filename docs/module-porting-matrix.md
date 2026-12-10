@@ -40,8 +40,8 @@ Status legend:
 | Crosshair | Existing foundation — NEXRA custom crosshair |
 | Cubes | Implemented in NEXRA — floating 3D accent cubes around the local player |
 | CustomHand | Existing foundation — view-model controls; parity pending |
-| CustomHitBox | Pending |
-| CustomModels | Pending |
+| CustomHitBox | Implemented in NEXRA — visual-only entity hitbox outlines; collision and reach are unchanged |
+| CustomModels | Implemented in NEXRA — original wireframe NEXRA monogram cosmetic above the local player |
 | CustomWorld | Existing foundation — world tweaks and local weather |
 | EffectRemind | Implemented in NEXRA — active potion-effect count HUD |
 | Emotions | Pending |
@@ -54,7 +54,7 @@ Status legend:
 | Gamma | Implemented in NEXRA — temporary client-side maximum brightness with restoration |
 | GuiCustomized | Existing foundation — NEXRA theme and appearance settings |
 | Hands | Existing foundation — view-model controls |
-| Hats | Pending |
+| Hats | Implemented in NEXRA — original violet 3D top-hat cosmetic above the local player |
 | HitBubbles | Implemented in NEXRA — small violet burst at player-initiated entity attacks |
 | HitColor | Implemented in NEXRA — changes the custom crosshair accent when targeting an entity |
 | HitCounter | Implemented in NEXRA — local counter for player-initiated entity attacks |
@@ -116,13 +116,13 @@ Status legend:
 | FreeFPS | Implemented in NEXRA — raises the local FPS cap and restores the previous setting |
 | Freelook | Pending |
 | FTHelper | Pending — server-specific integration must use authorized public interfaces |
-| Globals | Implemented in NEXRA — local dimension, coordinates, biome and player-count HUD |
+| Globals | Pending |
 | HWHelper | Pending — server-specific integration must use authorized public interfaces |
 | InventoryManager | Pending |
 | Joiner | Pending |
 | Macros | Pending — user-configurable actions only |
 | Mines | Pending — server-specific integration must use authorized public interfaces |
-| NoCapsLock | Implemented in NEXRA — normalizes uppercase characters to lowercase in chat while enabled |
+| NoCapsLock | Pending |
 | PickUpLogger | Implemented in NEXRA — local pickup toast with item name and amount |
 | Protect | Implemented in NEXRA — health, armor and totem status panel with low-health warning |
 | PvPSafe | Implemented in NEXRA — low-health warning when other players are nearby |
