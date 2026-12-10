@@ -18,21 +18,21 @@ public final class NexoraHud {
         MinecraftClient mc=MinecraftClient.getInstance();
         if(!ClientConfig.hudEnabled||mc.options.hudHidden||mc.player==null)return;
         if(ClientConfig.watermarkEnabled&&ClientConfig.watermark.visible) {
-            Element e=ClientConfig.watermark;c.getMatrices().pushMatrix();c.getMatrices().translate(12+e.x,12+e.y);c.getMatrices().scale(e.scale,e.scale);
+            Element e=ClientConfig.watermark;c.getMatrices().pushMatrix();c.getMatrices().translate(12+e.x,12+e.y);c.getMatrices().scale(e.scale*e.widthScale,e.scale*e.heightScale);
             panel(c,0,0,112,27,e.opacity);c.drawText(mc.textRenderer,NexoraText.of("NEXORA"),10,9,e.color,false);
             c.fill(79,10,81,17,alpha(ClientConfig.hudAccent,e.opacity));c.getMatrices().popMatrix();
         }
         if(ClientConfig.islandEnabled&&ClientConfig.island.visible) {
             Element e=ClientConfig.island;String status=ClientConfig.showFps?mc.getCurrentFps()+" FPS":"VISUAL CLIENT";
             int w=mc.textRenderer.getWidth(status)+24,center=c.getScaledWindowWidth()/2;
-            c.getMatrices().pushMatrix();c.getMatrices().translate(center-w/2+e.x,12+e.y);c.getMatrices().scale(e.scale,e.scale);
+            c.getMatrices().pushMatrix();c.getMatrices().translate(center-w/2+e.x,12+e.y);c.getMatrices().scale(e.scale*e.widthScale,e.scale*e.heightScale);
             panel(c,0,0,w,27,e.opacity);c.fill(12,23,16,27,alpha(ClientConfig.hudAccent,e.opacity));
             c.drawText(mc.textRenderer,NexoraText.of(status),21,9,e.color,false);c.getMatrices().popMatrix();
         }
         if(ClientConfig.targetInfoEnabled&&ClientConfig.targetInfo.visible&&mc.crosshairTarget instanceof EntityHitResult hit&&hit.getEntity() instanceof LivingEntity target&&target.isAlive()){
             Element e=ClientConfig.targetInfo;String name=target.getName().getString(),health=String.format(java.util.Locale.ROOT,"%.1f / %.1f HP",target.getHealth(),target.getMaxHealth());
             int w=Math.max(mc.textRenderer.getWidth(name),mc.textRenderer.getWidth(health))+24;
-            c.getMatrices().pushMatrix();c.getMatrices().translate(12+e.x,c.getScaledWindowHeight()-58+e.y);c.getMatrices().scale(e.scale,e.scale);
+            c.getMatrices().pushMatrix();c.getMatrices().translate(12+e.x,c.getScaledWindowHeight()-58+e.y);c.getMatrices().scale(e.scale*e.widthScale,e.scale*e.heightScale);
             panel(c,0,0,w,46,e.opacity);c.drawText(mc.textRenderer,NexoraText.of(name),10,8,e.color,false);
             c.drawText(mc.textRenderer,NexoraText.of(health),10,23,alpha(0xFFB8B8BE,e.opacity),false);
             float ratio=target.getMaxHealth()<=0?0:target.getHealth()/target.getMaxHealth();int bw=w-20;
@@ -41,7 +41,7 @@ public final class NexoraHud {
         if(ClientConfig.coordinates.visible&&ClientConfig.showCoordinates){
             Element e=ClientConfig.coordinates;String s=MathHelper.floor(mc.player.getX())+"  "+MathHelper.floor(mc.player.getY())+"  "+MathHelper.floor(mc.player.getZ());
             int w=mc.textRenderer.getWidth(s)+18,right=c.getScaledWindowWidth()-w-12;
-            c.getMatrices().pushMatrix();c.getMatrices().translate(right+e.x,12+e.y);c.getMatrices().scale(e.scale,e.scale);
+            c.getMatrices().pushMatrix();c.getMatrices().translate(right+e.x,12+e.y);c.getMatrices().scale(e.scale*e.widthScale,e.scale*e.heightScale);
             panel(c,0,0,w,27,e.opacity);c.drawText(mc.textRenderer,NexoraText.of(s),9,9,e.color,false);c.getMatrices().popMatrix();
         }
     }
