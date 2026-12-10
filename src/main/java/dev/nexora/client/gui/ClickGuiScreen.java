@@ -20,7 +20,7 @@ import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
 
-/** Responsive NEXORA control center. Mouse wheel changes and persists UI scale. */
+/** Responsive NEXRA control center. Mouse wheel changes and persists UI scale. */
 public final class ClickGuiScreen extends Screen {
     private static final int W=620, H=410;
     private FeatureCategory selected=FeatureCategory.COMBAT;
@@ -78,9 +78,8 @@ public final class ClickGuiScreen extends Screen {
         }
 
         int contentX=185;
-        c.drawText(textRenderer,NexoraText.of(selected.title().toUpperCase()),contentX,82,0xFFF7F0FF,false);
         int enabledInCategory=(int)FeatureManager.byCategory(selected).stream().filter(Feature::isEnabled).count();
-        c.drawText(textRenderer,NexoraText.of("МОДУЛИ  /  "+enabledInCategory+" ВКЛЮЧЕНО"),contentX,82,0xFFF7F0FF,false);
+        c.drawText(textRenderer,NexoraText.of(selected.title().toUpperCase()+"  /  "+enabledInCategory+" ВКЛЮЧЕНО"),contentX,82,0xFFF7F0FF,false);
         c.drawText(textRenderer,NexoraText.of("Персональная панель визуальных эффектов"),contentX,100,0xFFBCA8D8,false);
         UiDraw.rounded(c,W-238,91,105,23,7,enabledOnly?0xFF54377D:0xFF302047);
         c.drawText(textRenderer,NexoraText.of(enabledOnly?"● ВКЛЮЧЁННЫЕ":"ВСЕ МОДУЛИ"),W-230,99,enabledOnly?ClientConfig.clickGuiAccent:0xFFE1D2F5,false);
