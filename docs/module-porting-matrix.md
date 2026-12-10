@@ -11,7 +11,7 @@ Status legend:
 
 | Source feature | NEXRA status |
 |---|---|
-| AutoEat | Pending |
+| AutoEat | Implemented in NEXRA — eats held main/offhand food at low hunger; no automatic inventory swapping |
 | AutoSprint | Implemented in NEXRA — Auto Sprint |
 | AutoSwap | Pending |
 | FastExp | Pending |
