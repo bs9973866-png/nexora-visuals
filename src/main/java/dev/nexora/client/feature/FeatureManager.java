@@ -93,6 +93,7 @@ public final class FeatureManager {
   FEATURES.add(new ChatHelperFeature());
   FEATURES.add(new FreelookFeature());
   FEATURES.add(new MacrosFeature());
+  FEATURES.add(new SpeechBubblesFeature());
   FEATURES.add(new WorldLinesFeature());
   FEATURES.add(new KillEffectFeature());
   FEATURES.add(new TrailsFeature());

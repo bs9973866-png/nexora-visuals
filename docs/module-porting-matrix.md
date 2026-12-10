@@ -80,7 +80,7 @@ Status legend:
 | Scoreboard | Implemented in NEXRA — custom player/world/position/FPS/ping status board |
 | SeeInvisible | Implemented in NEXRA — renders invisible entities to the local player only |
 | ShulkerPreview | Implemented in NEXRA — held container contents preview with item names and counts |
-| SpeechBubbles | Pending |
+| SpeechBubbles | Implemented in NEXRA — local timed speech bubble command and HUD panel |
 | Split | Pending |
 | SwingAnimation | Existing foundation — swing animation controls |
 | TargetESP | Existing foundation — NEXRA target ESP |
