@@ -3,12 +3,12 @@ package dev.nexora.client.feature.impl;
 import dev.nexora.client.feature.Feature;
 import dev.nexora.client.feature.FeatureCategory;
 
-/** Local NEXORA mist layers; does not alter server or vanilla weather. */
+/** Local NEXRA mist layers; does not alter server or vanilla weather. */
 public final class FogFeature extends Feature {
     public enum Preset { SOFT, DENSE, COLD, DREAM }
     private static Preset preset = Preset.SOFT;
     public FogFeature() {
-        super("Fog", "Custom layered NEXORA world mist", FeatureCategory.RENDER, false);
+        super("Fog", "Custom layered NEXRA world mist", FeatureCategory.RENDER, false);
     }
     public static Preset getPreset() { return preset; }
     public static void cyclePreset() { preset = Preset.values()[(preset.ordinal()+1)%Preset.values().length]; }
