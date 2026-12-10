@@ -16,6 +16,7 @@ import java.nio.file.Path;
 public final class ClientConfig {
     private static final Gson GSON=new GsonBuilder().setPrettyPrinting().create();
     private static final Path FILE=FabricLoader.getInstance().getConfigDir().resolve("nexra.json");
+    private static final Path LEGACY_FILE=FabricLoader.getInstance().getConfigDir().resolve("nexora.json");
     private static final Map<String, Boolean> SAVED_FEATURE_STATES = new LinkedHashMap<>();
     public static boolean hudEnabled=true,clickGuiBlur=true,showFps=true,showCoordinates=false;
     public static float clickGuiScale=1.0f;
@@ -35,9 +36,10 @@ public final class ClientConfig {
 
     private ClientConfig(){}
     public static void load(){
-        if(!Files.exists(FILE)){save();return;}
+        Path source = Files.exists(FILE) ? FILE : LEGACY_FILE;
+        if(!Files.exists(source)){save();return;}
         try{
-            Data d=GSON.fromJson(Files.readString(FILE),Data.class); if(d==null)return;
+            Data d=GSON.fromJson(Files.readString(source),Data.class); if(d==null)return;
             SAVED_FEATURE_STATES.clear();
             if(d.featureStates!=null) SAVED_FEATURE_STATES.putAll(d.featureStates);
             hudEnabled=d.hudEnabled;clickGuiBlur=d.clickGuiBlur;showFps=d.showFps;showCoordinates=d.showCoordinates;
@@ -46,6 +48,7 @@ public final class ClientConfig {
             hudScale=clamp(d.hudScale,.65f,1.6f);hudOpacity=clamp(d.hudOpacity,.15f,1f);hudX=d.hudX;hudY=d.hudY;
             copy(d.watermark,watermark);copy(d.island,island);copy(d.targetInfo,targetInfo);copy(d.coordinates,coordinates);
             ViewModelFeature.setCustom(d.vmX,d.vmY,d.vmZ,d.vmScale,d.vmRotX,d.vmRotY,d.vmRotZ);
+            if(source.equals(LEGACY_FILE)) save();
         }catch(IOException|JsonParseException e){System.err.println("[NEXRA] Config load failed: "+e.getMessage());}
     }
     public static void restoreFeatureStates(){
