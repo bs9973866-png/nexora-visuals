@@ -21,11 +21,11 @@ public final class FeatureManager {
   FEATURES.add(new UtilityFeature("Totem Counter","Count totems in inventory",FeatureCategory.HUD));
   FEATURES.add(new UtilityFeature("Item Durability","Held item durability percentage",FeatureCategory.HUD));
   FEATURES.add(new UtilityFeature("Low Health Alert","Screen-edge warning at critical health",FeatureCategory.HUD));
-  FEATURES.add(new UtilityFeature("Weather HUD","NEXORA weather mode indicator",FeatureCategory.HUD));
+  FEATURES.add(new UtilityFeature("Weather HUD","NEXRA weather mode indicator",FeatureCategory.HUD));
   FEATURES.add(new UtilityFeature("Tracers","Depth-aware lines to nearby living entities",FeatureCategory.RENDER));
   FEATURES.add(new UtilityFeature("Entity Distance","Distance labels for nearby entities",FeatureCategory.RENDER));
   FEATURES.add(new UtilityFeature("Target Highlight","Emphasize entity under crosshair",FeatureCategory.COMBAT));
-  FEATURES.add(new OptimizationFeature("FPS Boost","Снижает внутреннюю нагрузку NEXORA и частоту тяжёлых обновлений",OptimizationFeature.Mode.FPS));
+  FEATURES.add(new OptimizationFeature("FPS Boost","Снижает внутреннюю нагрузку NEXRA и частоту тяжёлых обновлений",OptimizationFeature.Mode.FPS));
   FEATURES.add(new OptimizationFeature("Particle Optimizer","Адаптивный лимит погоды, снега и визуальных частиц",OptimizationFeature.Mode.PARTICLES));
   FEATURES.add(new OptimizationFeature("ESP Optimizer","Кэширование и уменьшение радиуса ESP для стабильного FPS",OptimizationFeature.Mode.ESP));
   FEATURES.add(new OptimizationFeature("Weather Lite","Снижает плотность осадков и детализацию снежного покрова",OptimizationFeature.Mode.WEATHER));
