@@ -74,6 +74,8 @@ public final class FeatureManager {
   FEATURES.add(new ChangeHandFeature());
   FEATURES.add(new TrailsFeature());
   FEATURES.add(new FireflyFeature());
+  FEATURES.add(new CubesFeature());
+  FEATURES.add(new WaveFeature());
   initialized=true;
   ClientConfig.restoreFeatureStates();
  }
@@ -97,6 +99,8 @@ public final class FeatureManager {
   find("Change Hand").filter(ChangeHandFeature.class::isInstance).map(ChangeHandFeature.class::cast).filter(Feature::isEnabled).ifPresent(ChangeHandFeature::tick);
   find("Trails").filter(TrailsFeature.class::isInstance).map(TrailsFeature.class::cast).filter(Feature::isEnabled).ifPresent(TrailsFeature::tick);
   find("Firefly").filter(FireflyFeature.class::isInstance).map(FireflyFeature.class::cast).filter(Feature::isEnabled).ifPresent(FireflyFeature::tick);
+  find("Cubes").filter(CubesFeature.class::isInstance).map(CubesFeature.class::cast).filter(Feature::isEnabled).ifPresent(CubesFeature::tick);
+  find("Wave").filter(WaveFeature.class::isInstance).map(WaveFeature.class::cast).filter(Feature::isEnabled).ifPresent(WaveFeature::tick);
   find("Effect Remind").filter(EffectRemindFeature.class::isInstance).map(EffectRemindFeature.class::cast).filter(Feature::isEnabled).ifPresent(EffectRemindFeature::tick);
   find("Quick Respawn").filter(QuickRespawnFeature.class::isInstance).map(QuickRespawnFeature.class::cast).filter(Feature::isEnabled).ifPresent(QuickRespawnFeature::tick);
   find("Auto Eat").filter(AutoEatFeature.class::isInstance).map(AutoEatFeature.class::cast).filter(Feature::isEnabled).ifPresent(AutoEatFeature::tick);

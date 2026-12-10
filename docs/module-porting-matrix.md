@@ -38,7 +38,7 @@ Status legend:
 | Cooldowns | Implemented in NEXRA — live attack cooldown percentage HUD |
 | Cosmetics | Existing foundation — NEXRA cape and name tags; catalogue pending |
 | Crosshair | Existing foundation — NEXRA custom crosshair |
-| Cubes | Pending |
+| Cubes | Implemented in NEXRA — floating 3D accent cubes around the local player |
 | CustomHand | Existing foundation — view-model controls; parity pending |
 | CustomHitBox | Pending |
 | CustomModels | Pending |
@@ -89,7 +89,7 @@ Status legend:
 | Trails | Implemented in NEXRA — local movement trail with bounded history and render-time lines |
 | TrapTimer | Pending |
 | ViewModel | Existing foundation — NEXRA view-model controls |
-| Wave | Pending |
+| Wave | Implemented in NEXRA — periodic expanding ground wave rings |
 | WorldLines | Pending |
 | WorldLyrics | Pending |
 | Zoom | Implemented in NEXRA — reversible client FOV zoom with restoration |

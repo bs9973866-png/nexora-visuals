@@ -164,6 +164,25 @@ public final class NexoraParticleSystem {
                 (int)(random() * ACCENT_STYLES.length), Kind.ACCENT));
     }
 
+    public static void cubePulse() {
+        MinecraftClient mc = MinecraftClient.getInstance();
+        if (mc.player == null || mc.world == null) return;
+        double angle = random() * Math.PI * 2.0;
+        double radius = 0.8 + random() * 1.6;
+        Vec3d position = mc.player.getPos().add(Math.cos(angle) * radius, 0.25 + random() * 1.9, Math.sin(angle) * radius);
+        Vec3d velocity = new Vec3d(-Math.sin(angle) * 0.006, 0.002 + random() * 0.004, Math.cos(angle) * 0.006);
+        add(new WorldParticle(position, velocity, 90 + (int)(random() * 35), 0.055 + random() * 0.045,
+                (int)(random() * ACCENT_STYLES.length), Kind.ACCENT));
+    }
+
+    public static void ambientWave() {
+        MinecraftClient mc = MinecraftClient.getInstance();
+        if (mc.player == null || mc.world == null) return;
+        Vec3d origin = mc.player.getPos().add(0, 0.055, 0);
+        JUMP_RINGS.add(new JumpRing(origin, 0.16, 0, 30));
+        if (JUMP_RINGS.size() > 48) JUMP_RINGS.remove(0);
+    }
+
     public static void ambientAccent() {
         MinecraftClient mc = MinecraftClient.getInstance();
         if (mc.player == null || mc.world == null || !ClientConfig.customParticles) return;
