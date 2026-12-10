@@ -113,7 +113,7 @@ Status legend:
 | ClanInvest | Pending — requires independent design and server-policy review |
 | CustomSword | Existing foundation — ViewModel and Swing Animation cover sword presentation; custom sword model pending |
 | Events | Pending — NEXRA events dashboard and authorized data providers |
-| FakePlayer | Pending — local-only behavior to be assessed |
+| FakePlayer | Implemented in NEXRA — local-only dummy player entity for visual testing; no server packets |
 | FastLabel | Existing foundation — NEXRA name tags and Friend Labels; optimized label modes pending |
 | FreeFPS | Implemented in NEXRA — raises the local FPS cap and restores the previous setting |
 | Freelook | Implemented in NEXRA — independent camera yaw/pitch while player rotation stays fixed |
