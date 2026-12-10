@@ -67,6 +67,7 @@ public final class FeatureManager {
   FEATURES.add(new NoBossBarFeature());
   FEATURES.add(new NoScoreboardFeature());
   FEATURES.add(new NoPortalOverlayFeature());
+  FEATURES.add(new NoPlayerListFeature());
   initialized=true;
   ClientConfig.restoreFeatureStates();
  }

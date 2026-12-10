@@ -22,7 +22,8 @@
     "NoInWallOverlayMixin",
     "NoBossBarMixin",
     "NoScoreboardMixin",
-    "NoPortalOverlayMixin"
+    "NoPortalOverlayMixin",
+    "NoPlayerListMixin"
   ],
   "injectors": {
     "defaultRequire": 1
