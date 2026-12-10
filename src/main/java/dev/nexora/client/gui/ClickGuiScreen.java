@@ -45,7 +45,7 @@ public final class ClickGuiScreen extends Screen {
         c.drawText(textRenderer,NexoraText.of("N"),28,24,0xFF101116,false);
         c.drawText(textRenderer,NexoraText.of("NEXORA"),58,18,0xFFF5F6FA,false);
         c.drawText(textRenderer,NexoraText.of("VISUAL CONTROL CENTER"),58,34,0xFF888E9D,false);
-        c.drawText(textRenderer,NexoraText.of("CLIENT  /  1.1"),W-125,25,0xFF9CA2B1,false);
+        c.drawText(textRenderer,NexoraText.of("APPEARANCE  ↗"),W-175,25,ClientConfig.clickGuiAccent,false);
 
         UiDraw.rounded(c,18,76,145,H-98,12,0xFF12151C);
         int i=0;
@@ -92,6 +92,7 @@ public final class ClickGuiScreen extends Screen {
     @Override public boolean mouseClicked(Click click,boolean doubled){
         double mx=logicalX(click.x()),my=logicalY(click.y());
         int button=click.button();
+        if(button==0&&mx>=W-190&&mx<=W-15&&my>=12&&my<=52){MinecraftClient.getInstance().setScreen(new AppearanceScreen());return true;}
         if(button!=0&&button!=1)return super.mouseClicked(click,doubled);
         if(button==0&&mx>=15&&mx<=52&&my>=12&&my<=52){
             int[] accents={0xFFB7A5FF,0xFF71D6C2,0xFF78A9FF,0xFFFFA86B,0xFFFF7EAA,0xFFE6D879};
