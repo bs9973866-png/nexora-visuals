@@ -34,7 +34,7 @@ public final class ClientConfig {
             Data d=GSON.fromJson(Files.readString(FILE),Data.class); if(d==null)return;
             hudEnabled=d.hudEnabled;clickGuiBlur=d.clickGuiBlur;showFps=d.showFps;showCoordinates=d.showCoordinates;
             watermarkEnabled=d.watermarkEnabled;islandEnabled=d.islandEnabled;targetInfoEnabled=d.targetInfoEnabled;
-            targetEspEnabled=d.targetEspEnabled;weatherEnabled=d.weatherEnabled;hudAccent=d.hudAccent;clickGuiScale=clamp(d.clickGuiScale,.75f,1.35f);clickGuiAccent=d.clickGuiAccent;appearanceRoundness=d.appearanceRoundness;particleDensity=d.particleDensity;customParticles=d.customParticles;
+            targetEspEnabled=d.targetEspEnabled;weatherEnabled=d.weatherEnabled;hudAccent=d.hudAccent;clickGuiScale=clamp(d.clickGuiScale,.75f,1.35f);clickGuiAccent=d.clickGuiAccent;appearanceRoundness=Math.max(2,Math.min(22,d.appearanceRoundness));particleDensity=Math.max(20,Math.min(200,d.particleDensity));customParticles=d.customParticles;
             hudScale=clamp(d.hudScale,.65f,1.6f);hudOpacity=clamp(d.hudOpacity,.15f,1f);hudX=d.hudX;hudY=d.hudY;
             copy(d.watermark,watermark);copy(d.island,island);copy(d.targetInfo,targetInfo);copy(d.coordinates,coordinates);
             ViewModelFeature.setCustom(d.vmX,d.vmY,d.vmZ,d.vmScale,d.vmRotX,d.vmRotY,d.vmRotZ);
