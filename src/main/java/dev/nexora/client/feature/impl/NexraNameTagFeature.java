@@ -6,6 +6,6 @@ import dev.nexora.client.feature.FeatureCategory;
 /** Adds the NEXRA monogram to player name tags. */
 public final class NexraNameTagFeature extends Feature {
     public NexraNameTagFeature() {
-        super("Nexra Name Tags", "Show the NEXRA monogram beside player names", FeatureCategory.RENDER, true);
+        super("Nexra Name Tags", "Show the NEXRA monogram beside player names", FeatureCategory.COSMETICS, true);
     }
 }
