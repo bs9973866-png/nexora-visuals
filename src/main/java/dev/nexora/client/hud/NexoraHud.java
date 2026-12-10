@@ -36,7 +36,7 @@ public final class NexoraHud {
         if (ClientConfig.watermarkEnabled) {
             panel(context, x, y, 112, 27);
             context.drawText(client.textRenderer, Text.literal("NEXORA").styled(style -> style.withFont(new StyleSpriteSource.Font(Identifier.of("nexora", "display")))), x + 10, y + 9, 0xFFFFFFFF, false);
-            context.fill(x + 79, y + 10, x + 81, y + 17, 0xFFFFFFFF);
+            context.fill(x + 79, y + 10, x + 81, y + 17, ClientConfig.hudAccent);
         }
 
         if (ClientConfig.islandEnabled) {
@@ -48,7 +48,7 @@ public final class NexoraHud {
             int dotSize = 3 + Math.round(pulse * 2.0f);
             int dotX = center - width / 2 + 12;
             int dotY = 25;
-            context.fill(dotX, dotY - dotSize / 2, dotX + dotSize, dotY + (dotSize + 1) / 2, 0xFFFFFFFF);
+            context.fill(dotX, dotY - dotSize / 2, dotX + dotSize, dotY + (dotSize + 1) / 2, ClientConfig.hudAccent);
             context.drawText(client.textRenderer, status, center - width / 2 + 21, 21, 0xFFECECEF, false);
         }
 
