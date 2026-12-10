@@ -125,7 +125,7 @@ Status legend:
 | NoCapsLock | Pending |
 | PickUpLogger | Pending |
 | Protect | Pending |
-| PvPSafe | Pending |
+| PvPSafe | Implemented in NEXRA — low-health warning when other players are nearby |
 | ServerPackUnlocker | Pending — requires compatibility and server-policy review |
 | StreamerMode | Pending |
 | TotemTracker | Existing foundation — totem count HUD exists; parity pending |

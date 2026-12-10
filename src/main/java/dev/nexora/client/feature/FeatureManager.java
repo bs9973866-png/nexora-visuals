@@ -68,6 +68,7 @@ public final class FeatureManager {
   FEATURES.add(new NoScoreboardFeature());
   FEATURES.add(new NoPortalOverlayFeature());
   FEATURES.add(new NoPlayerListFeature());
+  FEATURES.add(new PvPSafeFeature());
   initialized=true;
   ClientConfig.restoreFeatureStates();
  }
