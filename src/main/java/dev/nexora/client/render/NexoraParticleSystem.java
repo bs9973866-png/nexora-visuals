@@ -231,6 +231,19 @@ public final class NexoraParticleSystem {
         }
     }
 
+    private static void fadeSnow() {
+        SNOW_COVER.replaceAll((cell, amount) -> Math.max(0.0f, amount - 0.0025f));
+        SNOW_COVER.entrySet().removeIf(entry -> entry.getValue() <= 0.001f);
+    }
+
+    private static void trimSnowCover(int playerX, int playerZ) {
+        SNOW_COVER.keySet().removeIf(cell -> {
+            int dx = cell.x / 2 - playerX;
+            int dz = cell.z / 2 - playerZ;
+            return dx * dx + dz * dz > 64 * 64;
+        });
+    }
+
     /** Adds client-only snow slabs to vanilla's movement collision list. */
     public static void appendSnowCollisions(World world, Box sweptBox, List<VoxelShape> shapes) {
         MinecraftClient mc = MinecraftClient.getInstance();
