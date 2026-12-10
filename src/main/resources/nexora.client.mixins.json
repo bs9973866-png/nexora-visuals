@@ -12,7 +12,8 @@
     "NexraNametagMixin",
     "TitleScreenNexraBrandMixin",
     "GameMenuScreenNexraBrandMixin",
-    "MinecraftWindowTitleMixin"
+    "MinecraftWindowTitleMixin",
+    "FluidRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

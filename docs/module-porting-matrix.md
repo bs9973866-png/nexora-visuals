@@ -69,7 +69,7 @@ Status legend:
 | Markers | Implemented in NEXRA — persistent local waypoints |
 | MeteorFly | Pending |
 | NameTag | Implemented in NEXRA — NEXRA name tags |
-| NoFluids | Pending |
+| NoFluids | Implemented in NEXRA — cancels local fluid surface rendering when enabled |
 | NoRender | Pending |
 | Optimization | Existing foundation — NEXRA performance controls |
 | Particles | Existing foundation — NEXRA particle system |
