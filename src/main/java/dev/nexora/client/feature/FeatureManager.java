@@ -53,6 +53,7 @@ public final class FeatureManager {
   FEATURES.add(new HitColorFeature());
   FEATURES.add(new BlockOverlayFeature());
   FEATURES.add(new FreeFpsFeature());
+  FEATURES.add(new FrameEspFeature());
   initialized=true;
   ClientConfig.restoreFeatureStates();
  }

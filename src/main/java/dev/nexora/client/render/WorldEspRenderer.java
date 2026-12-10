@@ -23,6 +23,8 @@ public final class WorldEspRenderer {
  private static final DrawStyle BOX_STYLE=DrawStyle.stroked(0xEFFFFFFF,1.35f);
  private static final DrawStyle TARGET_STYLE=DrawStyle.stroked(0xFFFF7D9B,1.8f);
  private static final List<LivingEntity> CACHED_ENTITIES=new ArrayList<>(MAX_TARGETS);
+ private static final List<net.minecraft.entity.decoration.ItemFrameEntity> CACHED_FRAMES=new ArrayList<>();
+ private static final DrawStyle FRAME_STYLE=DrawStyle.stroked(0xFF79C9FF,1.35f);
  private static ClientWorld cachedWorld;
  private static int ticksUntilRefresh;
  private WorldEspRenderer(){}
@@ -31,9 +33,9 @@ public final class WorldEspRenderer {
  private static boolean isEnabled(){return FeatureManager.find("Target ESP").map(Feature::isEnabled).orElse(ClientConfig.targetEspEnabled);}
  private static void refreshCache(MinecraftClient client){
   if(client.world!=cachedWorld){cachedWorld=client.world;CACHED_ENTITIES.clear();ticksUntilRefresh=0;}
-  if((!isEnabled()&&!enabled("Tracers")&&!enabled("Entity Distance"))||client.world==null||client.player==null){CACHED_ENTITIES.clear();ticksUntilRefresh=0;return;}
+  if((!isEnabled()&&!enabled("Tracers")&&!enabled("Entity Distance")&&!enabled("Frame ESP"))||client.world==null||client.player==null){CACHED_ENTITIES.clear();CACHED_FRAMES.clear();ticksUntilRefresh=0;return;}
   int refreshInterval=dev.nexora.client.config.ClientConfig.espOptimizer?9:dev.nexora.client.config.ClientConfig.fpsBoost?7:REFRESH_INTERVAL_TICKS;
-  if(++ticksUntilRefresh<refreshInterval)return;ticksUntilRefresh=0;CACHED_ENTITIES.clear();
+  if(++ticksUntilRefresh<refreshInterval)return;ticksUntilRefresh=0;CACHED_ENTITIES.clear();CACHED_FRAMES.clear();
   var player=client.player;var box=player.getBoundingBox().expand(SEARCH_RADIUS);
   int entityBudget=dev.nexora.client.config.ClientConfig.espOptimizer?8:dev.nexora.client.config.ClientConfig.fpsBoost?14:MAX_TARGETS;
   if(dev.nexora.client.config.ClientConfig.espOptimizer)box=player.getBoundingBox().expand(14);
@@ -46,10 +48,10 @@ public final class WorldEspRenderer {
   MinecraftClient client=MinecraftClient.getInstance();
   if(client.world==null||client.player==null||CACHED_ENTITIES.isEmpty())return;
   boolean esp=isEnabled(),tracers=enabled("Tracers"),highlight=enabled("Target Highlight");
-  if(!esp&&!tracers)return;
+  boolean frames=enabled("Frame ESP");\n  if(!esp&&!tracers&&!frames)return;
   Vec3d eye=client.player.getEyePos();
   var hit=client.crosshairTarget instanceof EntityHitResult entityHit?entityHit.getEntity():null;
-  for(LivingEntity living:CACHED_ENTITIES){
+  if(frames){for(var frame:CACHED_FRAMES)if(frame.isAlive())GizmoDrawing.box(frame.getBoundingBox().expand(0.035),FRAME_STYLE);}\n  for(LivingEntity living:CACHED_ENTITIES){
    if(!living.isAlive())continue;
    boolean target=living==hit;
    if(esp)GizmoDrawing.box(living.getBoundingBox().expand(0.025),target&&highlight?TARGET_STYLE:BOX_STYLE);

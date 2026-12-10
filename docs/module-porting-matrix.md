@@ -47,7 +47,7 @@ Status legend:
 | Emotions | Pending |
 | Firefly | Pending |
 | FogBlur | Existing foundation — fog and post-processing controls; parity pending |
-| FrameESP | Pending |
+| FrameESP | Implemented in NEXRA — cached item-frame outline ESP |
 | FriendLabels | Pending |
 | FriendMarkers | Pending |
 | FriendScreen | Pending |
