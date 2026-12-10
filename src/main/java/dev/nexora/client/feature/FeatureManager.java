@@ -64,6 +64,8 @@ public final class FeatureManager {
   FEATURES.add(new NoNauseaFeature());
   FEATURES.add(new NoDarknessFeature());
   FEATURES.add(new NoFovEffectFeature());
+  FEATURES.add(new NoBossBarFeature());
+  FEATURES.add(new NoScoreboardFeature());
   initialized=true;
   ClientConfig.restoreFeatureStates();
  }

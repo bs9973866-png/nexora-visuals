@@ -19,7 +19,9 @@
     "NoBobMixin",
     "NoFireOverlayMixin",
     "NoUnderwaterOverlayMixin",
-    "NoInWallOverlayMixin"
+    "NoInWallOverlayMixin",
+    "NoBossBarMixin",
+    "NoScoreboardMixin"
   ],
   "injectors": {
     "defaultRequire": 1
