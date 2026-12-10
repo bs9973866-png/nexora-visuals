@@ -54,7 +54,7 @@ public final class NexoraParticleSystem {
  private static double random(){seed^=seed<<13;seed^=seed>>>7;seed^=seed<<17;return(seed>>>11)*0x1.0p-53;}
  private static void render(){
   MinecraftClient mc=MinecraftClient.getInstance();if(mc.world==null||mc.player==null||mc.world!=activeWorld||!ClientConfig.customParticles)return;
-  Vec3d eye=mc.gameRenderer.getCamera().getCameraPos();
+  Vec3d eye=mc.player.getPos().add(0,mc.player.getStandingEyeHeight(),0);
   for(WorldParticle p:PARTICLES){
    if(p.position.squaredDistanceTo(eye)>32*32)continue;
    double s=p.size;Box box=new Box(p.position.x-s,p.position.y-s,p.position.z-s,p.position.x+s,p.position.y+s,p.position.z+s);
