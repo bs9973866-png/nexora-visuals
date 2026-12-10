@@ -10,7 +10,7 @@ public final class JumpCirclesFeature extends Feature {
     private boolean wasOnGround = true;
     private int cooldown;
     public JumpCirclesFeature() {
-        super("Jump Circles", "Layered NEXORA take-off shockwave", FeatureCategory.VISUALS, false);
+        super("Jump Circles", "Layered NEXRA take-off shockwave", FeatureCategory.VISUALS, false);
     }
     public void tick() {
         MinecraftClient client = MinecraftClient.getInstance();
