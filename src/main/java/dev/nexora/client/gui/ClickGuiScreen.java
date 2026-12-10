@@ -35,7 +35,8 @@ public final class ClickGuiScreen extends Screen {
 
     @Override public void render(DrawContext c,int mouseX,int mouseY,float delta){
         scale=ClientConfig.clickGuiScale;
-        c.fill(0,0,width,height,ClientConfig.clickGuiBlur?0xA9000000:0x70000000);
+        double hoverX=logicalX(mouseX),hoverY=logicalY(mouseY);
+        c.fill(0,0,width,height,ClientConfig.clickGuiBlur?0xB8000000:0x78000000);
         c.getMatrices().pushMatrix();
         c.getMatrices().translate(width/2f,height/2f);
         c.getMatrices().scale((float)scale,(float)scale);
@@ -63,7 +64,8 @@ public final class ClickGuiScreen extends Screen {
         for(FeatureCategory category:FeatureCategory.values()){
             int iy=91+i*39;
             boolean active=category==selected;
-            if(active)UiDraw.rounded(c,26,iy-5,129,31,8,0xFF292E3B);
+            boolean hovered=hoverX>=26&&hoverX<=155&&hoverY>=iy-5&&hoverY<=iy+26;
+            if(active||hovered)UiDraw.rounded(c,26,iy-5,129,31,8,active?0xFF292E3B:0xFF202530);
             if(active)c.fill(26,iy+2,28,iy+20,ClientConfig.clickGuiAccent);
             c.drawText(textRenderer,NexoraText.of(category.title()),38,iy+5,
                     active?0xFFF5F6FA:0xFF9298A7,false);
@@ -95,8 +97,10 @@ public final class ClickGuiScreen extends Screen {
             int cardX=contentX+col*207, cardY=featureStartY+line*75;
             if(cardY+65>H-48)break;
             int cardW=196;
-            UiDraw.rounded(c,cardX,cardY,cardW,65,11, f.isEnabled()?0xFF242A38:0xFF171B24);
-            UiDraw.outline(c,cardX,cardY,cardW,65,f.isEnabled()?0x554F4B6B:0x20FFFFFF);
+            boolean hovered=hoverX>=cardX&&hoverX<=cardX+cardW&&hoverY>=cardY&&hoverY<=cardY+65;
+            int cardColor=f.isEnabled()?(hovered?0xFF30384A:0xFF242A38):(hovered?0xFF222936:0xFF171B24);
+            UiDraw.rounded(c,cardX,cardY,cardW,65,11,cardColor);
+            UiDraw.outline(c,cardX,cardY,cardW,65,f.isEnabled()?0x664F5B7B:hovered?0x44FFFFFF:0x20FFFFFF);
             if(f.isEnabled())UiDraw.rounded(c,cardX+10,cardY+10,3,44,2,ClientConfig.clickGuiAccent);
             c.drawText(textRenderer,NexoraText.of(russianName(f.getName())),cardX+20,cardY+10,0xFFF1F3F8,false);
             String detail=russianDescription(f.getName());
