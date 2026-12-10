@@ -18,7 +18,7 @@ public final class NexoraOverlayModules {
  private static void render(DrawContext c){
   MinecraftClient mc=MinecraftClient.getInstance();if(mc.player==null||mc.world==null||mc.options.hudHidden)return;
   int sw=c.getScaledWindowWidth(),sh=c.getScaledWindowHeight();
-  if(on("Custom Crosshair")){int x=sw/2,y=sh/2,col=0xFFE7DFFF;c.fill(x-7,y-1,x-3,y+1,col);c.fill(x+3,y-1,x+7,y+1,col);c.fill(x-1,y-7,x+1,y-3,col);c.fill(x-1,y+3,x+1,y+7,col);}
+  if(on("Custom Crosshair")){int x=sw/2,y=sh/2,col=on("Hit Color")&&mc.crosshairTarget instanceof net.minecraft.util.hit.EntityHitResult?0xFFFF6B8D:0xFFE7DFFF;c.fill(x-7,y-1,x-3,y+1,col);c.fill(x+3,y-1,x+7,y+1,col);c.fill(x-1,y-7,x+1,y-3,col);c.fill(x-1,y+3,x+1,y+7,col);}
   int y=sh-112;
   if(on("Keystrokes")){int x=sw/2-38;key(c,"W",x+26,y,mc.options.forwardKey.isPressed());key(c,"A",x,y+27,mc.options.leftKey.isPressed());key(c,"S",x+26,y+27,mc.options.backKey.isPressed());key(c,"D",x+52,y+27,mc.options.rightKey.isPressed());key(c,"JUMP",x,y+54,mc.options.jumpKey.isPressed(),78);}
   if(on("Armor Status"))panel(c,12,sh-37,"ARMOR  "+mc.player.getArmor());

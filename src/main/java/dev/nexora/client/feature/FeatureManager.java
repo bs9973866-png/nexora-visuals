@@ -50,6 +50,7 @@ public final class FeatureManager {
   FEATURES.add(new CooldownsFeature());
   FEATURES.add(new HitCounterFeature());
   FEATURES.add(new NoFluidsFeature());
+  FEATURES.add(new HitColorFeature());
   initialized=true;
   ClientConfig.restoreFeatureStates();
  }

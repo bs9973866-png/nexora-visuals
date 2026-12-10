@@ -56,7 +56,7 @@ Status legend:
 | Hands | Existing foundation — view-model controls |
 | Hats | Pending |
 | HitBubbles | Pending |
-| HitColor | Pending |
+| HitColor | Implemented in NEXRA — changes the custom crosshair accent when targeting an entity |
 | HitCounter | Implemented in NEXRA — local counter for player-initiated entity attacks |
 | HitRange | Implemented in NEXRA — live crosshair hit-distance HUD |
 | Hud | Existing foundation — NEXRA HUD and editor |
