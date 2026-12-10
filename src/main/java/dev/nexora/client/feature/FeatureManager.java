@@ -5,6 +5,8 @@ import dev.nexora.client.feature.impl.CoordinatesFeature;
 import dev.nexora.client.feature.impl.DynamicIslandFeature;
 import dev.nexora.client.feature.impl.FpsFeature;
 import dev.nexora.client.feature.impl.HudFeature;
+import dev.nexora.client.feature.impl.JumpCirclesFeature;
+import dev.nexora.client.feature.impl.SwingAnimationFeature;
 import dev.nexora.client.feature.impl.PostFxFeature;
 import dev.nexora.client.feature.impl.SyncAnimationsFeature;
 import dev.nexora.client.feature.impl.TargetEspFeature;
@@ -34,6 +36,8 @@ public final class FeatureManager {
         FEATURES.add(new WatermarkFeature());
         FEATURES.add(new DynamicIslandFeature());
         FEATURES.add(new ChamParticlesFeature());
+        FEATURES.add(new JumpCirclesFeature());
+        FEATURES.add(new SwingAnimationFeature());
         FEATURES.add(new WeatherFeature());
         FEATURES.add(new WorldTweaksFeature());
         FEATURES.add(new ViewModelFeature());
@@ -55,6 +59,8 @@ public final class FeatureManager {
     public static void tick() {
         find("ChamParticles").filter(ChamParticlesFeature.class::isInstance)
                 .map(ChamParticlesFeature.class::cast).ifPresent(ChamParticlesFeature::tick);
+        find("Jump Circles").filter(JumpCirclesFeature.class::isInstance)
+                .map(JumpCirclesFeature.class::cast).ifPresent(JumpCirclesFeature::tick);
         find("Weather").filter(WeatherFeature.class::isInstance)
                 .map(WeatherFeature.class::cast).ifPresent(WeatherFeature::tick);
         if (find("World Tweaks").map(Feature::isEnabled).orElse(false)) {
