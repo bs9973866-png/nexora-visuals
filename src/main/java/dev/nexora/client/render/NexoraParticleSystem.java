@@ -273,13 +273,27 @@ public final class NexoraParticleSystem {
             int baseY = mc.world.getTopY(Heightmap.Type.MOTION_BLOCKING, (int)Math.floor(x), (int)Math.floor(z));
             double y = baseY + 0.018;
             double inset = 0.025 + (1.0 - wet) * 0.07;
-            Vec3d a = new Vec3d(x + inset, y, z + inset);
-            Vec3d b = new Vec3d(x + 0.5 - inset, y, z + inset);
-            Vec3d c = new Vec3d(x + 0.5 - inset, y, z + 0.5 - inset);
-            Vec3d d = new Vec3d(x + inset, y, z + 0.5 - inset);
+            float north = WET_COVER.getOrDefault(new SnowCell(gx, gz - 1), 0f);
+            float south = WET_COVER.getOrDefault(new SnowCell(gx, gz + 1), 0f);
+            float west = WET_COVER.getOrDefault(new SnowCell(gx - 1, gz), 0f);
+            float east = WET_COVER.getOrDefault(new SnowCell(gx + 1, gz), 0f);
+            double nInset = inset + Math.max(0, 0.12 - north * 0.12);
+            double sInset = inset + Math.max(0, 0.12 - south * 0.12);
+            double wInset = inset + Math.max(0, 0.12 - west * 0.12);
+            double eInset = inset + Math.max(0, 0.12 - east * 0.12);
+            Vec3d a = new Vec3d(x + wInset, y, z + nInset);
+            Vec3d b = new Vec3d(x + 0.5 - eInset, y, z + nInset);
+            Vec3d c = new Vec3d(x + 0.5 - eInset, y, z + 0.5 - sInset);
+            Vec3d d = new Vec3d(x + wInset, y, z + 0.5 - sInset);
             int alpha = (int)(28 + wet * 74);
             DrawStyle glass = DrawStyle.filledAndStroked((alpha << 24) | 0x003C7892, 0.0f, 0x00FFFFFF);
             GizmoDrawing.quad(a, b, c, d, glass);
+            // Layered, low-amplitude highlights make the wet film read as a reflective surface.
+            double wave = Math.sin((weatherClock * 0.08) + gx * 0.71 + gz * 0.39) * 0.012;
+            Vec3d waveA = new Vec3d(x + 0.08, y + 0.003, z + 0.18 + wave);
+            Vec3d waveB = new Vec3d(x + 0.42, y + 0.003, z + 0.18 - wave);
+            int waveAlpha = (int)(wet * 90);
+            if (waveAlpha > 8) GizmoDrawing.line(waveA, waveB, (waveAlpha << 24) | 0x00C9F4FF, 0.8f);
             // Sparse moving specular streaks suggest a glossy water film without expensive shaders.
             long hash = (long)gx * 0x9E3779B97F4A7C15L ^ (long)gz * 0xC2B2AE3D27D4EB4FL;
             if ((hash & 3L) == 0L && wet > 0.16f) {
@@ -402,9 +416,10 @@ public final class NexoraParticleSystem {
                             p.position.x+s,p.position.y+s,p.position.z+s), ACCENT_STYLES[p.style]);
                 }
                 case RAIN -> {
-                    Vec3d tail = p.position.add(p.velocity.multiply(-0.92));
-                    GizmoDrawing.line(p.position, tail, 0xD7E8F7FF, 1.8f);
-                    GizmoDrawing.line(p.position.add(0.009,0,0), tail.add(0.009,0,0), 0x80FFFFFF, 0.7f);
+                    Vec3d tail = p.position.add(p.velocity.multiply(-1.35));
+                    GizmoDrawing.line(p.position, tail, 0xEAF4FFFF, 2.2f);
+                    GizmoDrawing.line(p.position.add(0.012,0,0), tail.add(0.012,0,0), 0xA6D9F2FF, 1.0f);
+                    GizmoDrawing.line(p.position.add(-0.010,0,0.004), tail.add(-0.010,0,0.004), 0x55FFFFFF, 0.65f);
                     double r = 0.009;
                     GizmoDrawing.box(new Box(p.position.x-r,p.position.y-r,p.position.z-r,
                             p.position.x+r,p.position.y+r,p.position.z+r), DrawStyle.filledAndStroked(0xDFFFFFFF,0.0f,0x00FFFFFF));
@@ -446,7 +461,18 @@ public final class NexoraParticleSystem {
             Vec3d b = new Vec3d(x0 + 0.5, y10, z0);
             Vec3d c = new Vec3d(x0 + 0.5, y11, z0 + 0.5);
             Vec3d d = new Vec3d(x0, y01, z0 + 0.5);
-            GizmoDrawing.quad(a, b, c, d, SNOW_STYLE);
+            double crown = Math.min(0.14, depth * 0.24);
+            long moundSeed = (long)gx * 0x9E3779B97F4A7C15L ^ (long)gz * 0xC2B2AE3D27D4EB4FL;
+            crown *= 0.72 + ((moundSeed >>> 12) & 255) / 455.0;
+            Vec3d center = new Vec3d(x0 + 0.25, (y00 + y10 + y11 + y01) * 0.25 + crown, z0 + 0.25);
+            Vec3d ab = new Vec3d(x0 + 0.25, (y00 + y10) * 0.5 + crown * 0.42, z0);
+            Vec3d bc = new Vec3d(x0 + 0.5, (y10 + y11) * 0.5 + crown * 0.42, z0 + 0.25);
+            Vec3d cd = new Vec3d(x0 + 0.25, (y01 + y11) * 0.5 + crown * 0.42, z0 + 0.5);
+            Vec3d da = new Vec3d(x0, (y00 + y01) * 0.5 + crown * 0.42, z0 + 0.25);
+            GizmoDrawing.quad(a, ab, center, da, SNOW_STYLE);
+            GizmoDrawing.quad(ab, b, bc, center, SNOW_STYLE);
+            GizmoDrawing.quad(center, bc, c, cd, SNOW_STYLE);
+            GizmoDrawing.quad(da, center, cd, d, SNOW_STYLE);
             // Fine crystalline ridges break up the otherwise uniform snow surface.
             long grain = (long)gx * 0x9E3779B97F4A7C15L ^ (long)gz * 0xC2B2AE3D27D4EB4FL;
             if ((grain & 7L) == 0L) {
