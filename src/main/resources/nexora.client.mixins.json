@@ -25,7 +25,8 @@
     "NoPortalOverlayMixin",
     "NoPlayerListMixin",
     "LockSlotMixin",
-    "PickupLoggerMixin"
+    "PickupLoggerMixin",
+    "KillEffectMixin"
   ],
   "injectors": {
     "defaultRequire": 1

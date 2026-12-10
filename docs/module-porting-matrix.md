@@ -64,7 +64,7 @@ Status legend:
 | ItemPhysic | Pending |
 | JumpCircle | Existing foundation — jump circles |
 | Karaoke | Pending |
-| KillEffect | Pending |
+| KillEffect | Implemented in NEXRA — violet particle burst on client-observed entity death |
 | MainMenu | Existing foundation — NEXRA branded main menu overlay; full redesign pending |
 | Markers | Implemented in NEXRA — persistent local waypoints |
 | MeteorFly | Pending |
