@@ -29,12 +29,18 @@ A monochrome visual client for Minecraft 1.21.11, built on Fabric and Java 21. N
 - Weather quality presets that adjust particle density and optimization budgets.
 - 3D Target ESP using world-space entity bounding boxes through the 1.21.11 gizmo collector.
 - Client-side Weather presets: Clear, Rain, Snow, Storm and Blizzard.
-- Rain surface effects with wet patches, animated highlights, impact splashes and ripple rings.
-- Snow drift accumulation with overlapping deposits, softened banks and client-side collision support.
+- Translucent tapered rain ribbons, ballistic impact droplets, expanding ripple rings and connected organic wet-ground pools with moving specular highlights. Puddles dry gradually after showers.
+- Broad Gaussian snow-drift deposits with smoothed, near-white continuous mounds and pressure compression. Snow collision is limited to singleplayer; multiplayer remains visual-only to avoid client/server movement disagreement.
 - World Tweaks time presets and View Model first-person transforms.
 - Shared animation clock and cosmetic particle features.
 - Custom post-effect pipeline: bright-area extraction, horizontal/vertical blur, glow compositing and final blit. Enable **Bloom + Glow** in Render.
 - Persistent settings in `config/nexora.json`, including enabled module states.
+
+## Multiplayer compatibility and limitations
+
+NEXORA's weather, wet-ground sheen, snowfall and other visual effects are rendered locally and do not send gameplay changes, packets or world edits to a server. Snow collision is deliberately disabled in multiplayer so it cannot desynchronize movement or affect server-authoritative gameplay. Cosmetic client mods are still subject to each server's own rules; no client can guarantee that every server permits every mod.
+
+The wet-ground effect is a stylized reflective sheen with animated highlights, not a physically accurate screen-space reflection shader. A true reflection pass requires a dedicated render pipeline and GPU/backend testing.
 
 ## Important limitations
 
