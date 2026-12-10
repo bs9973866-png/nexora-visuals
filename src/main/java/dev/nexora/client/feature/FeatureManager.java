@@ -37,6 +37,7 @@ public final class FeatureManager {
   FEATURES.add(new AutoSprintFeature());
   FEATURES.add(new GammaFeature());
   FEATURES.add(new ZoomFeature());
+  FEATURES.add(new ArmorNotifierFeature());
   initialized=true;
   ClientConfig.restoreFeatureStates();
  }
@@ -51,5 +52,6 @@ public final class FeatureManager {
   if(find("World Tweaks").map(Feature::isEnabled).orElse(false))WorldTweaksFeature.apply();
   find("Gamma").filter(GammaFeature.class::isInstance).map(GammaFeature.class::cast).filter(Feature::isEnabled).ifPresent(GammaFeature::tick);
   find("Zoom").filter(ZoomFeature.class::isInstance).map(ZoomFeature.class::cast).filter(Feature::isEnabled).ifPresent(ZoomFeature::tick);
+  find("Armor Notifier").filter(ArmorNotifierFeature.class::isInstance).map(ArmorNotifierFeature.class::cast).filter(Feature::isEnabled).ifPresent(ArmorNotifierFeature::tick);
  }
 }
