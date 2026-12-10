@@ -83,6 +83,19 @@ public final class NexoraHud {
         }
     }
 
+    private static void drawCornerBox(DrawContext context, int x, int y, int width, int height, int color) {
+        int corner = Math.max(5, Math.min(12, Math.min(width, height) / 4));
+        int thickness = 2;
+        context.fill(x, y, x + corner, y + thickness, color);
+        context.fill(x, y, x + thickness, y + corner, color);
+        context.fill(x + width - corner, y, x + width, y + thickness, color);
+        context.fill(x + width - thickness, y, x + width, y + corner, color);
+        context.fill(x, y + height - thickness, x + corner, y + height, color);
+        context.fill(x, y + height - corner, x + thickness, y + height, color);
+        context.fill(x + width - corner, y + height - thickness, x + width, y + height, color);
+        context.fill(x + width - thickness, y + height - corner, x + width, y + height, color);
+    }
+
     private static void panel(DrawContext context, int x, int y, int width, int height) {
         // Two-pass surface: dark translucent body and a subtle top highlight.
         context.fill(x, y, x + width, y + height, 0xD90B0B0D);
