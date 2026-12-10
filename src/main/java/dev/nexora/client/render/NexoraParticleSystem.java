@@ -20,6 +20,7 @@ import java.util.Map;
 /** NEXORA-owned particle simulation: jump FX, rain, snow, splashes and local snow cover. */
 public final class NexoraParticleSystem {
     private static final List<WorldParticle> PARTICLES = new ArrayList<>();
+    private static final List<JumpRing> JUMP_RINGS = new ArrayList<>();
     private static final Map<SnowCell, Float> SNOW_COVER = new HashMap<>();
     private static final DrawStyle[] ACCENT_STYLES = {
             DrawStyle.stroked(0xEFB7A5FF, 1.15f),
@@ -38,10 +39,19 @@ public final class NexoraParticleSystem {
         MinecraftClient mc = MinecraftClient.getInstance();
         if (mc.world != activeWorld) {
             PARTICLES.clear();
+            JUMP_RINGS.clear();
             SNOW_COVER.clear();
             activeWorld = mc.world;
         }
         if (mc.world == null || mc.player == null) return;
+
+        Iterator<JumpRing> rings = JUMP_RINGS.iterator();
+        while (rings.hasNext()) {
+            JumpRing ring = rings.next();
+            ring.age++;
+            ring.radius += 0.105;
+            if (ring.age >= ring.maxAge) rings.remove();
+        }
 
         Iterator<WorldParticle> it = PARTICLES.iterator();
         while (it.hasNext()) {
@@ -89,10 +99,11 @@ public final class NexoraParticleSystem {
 
     public static void jumpBurst() {
         MinecraftClient mc = MinecraftClient.getInstance();
-        if (mc.player == null || mc.world == null || !ClientConfig.customParticles) return;
+        if (mc.player == null || mc.world == null) return;
         PlayerEntity player = mc.player;
-        Vec3d origin = new Vec3d(player.getX(), player.getY(), player.getZ()).add(0, 0.08, 0);
-        int count = Math.max(12, ClientConfig.particleDensity * 48 / 100);
+        Vec3d origin = new Vec3d(player.getX(), player.getY(), player.getZ()).add(0, 0.055, 0);
+        JUMP_RINGS.add(new JumpRing(origin, 0.22, 0, 16));
+        int count = ClientConfig.customParticles ? Math.max(12, ClientConfig.particleDensity * 32 / 100) : 0;
         for (int i = 0; i < count; i++) {
             double angle = Math.PI * 2.0 * i / count;
             double speed = 0.045 + random() * 0.055;
@@ -176,6 +187,19 @@ public final class NexoraParticleSystem {
         MinecraftClient mc = MinecraftClient.getInstance();
         if (mc.world == null || mc.player == null || mc.world != activeWorld) return;
         Vec3d eye = new Vec3d(mc.player.getX(), mc.player.getY() + mc.player.getStandingEyeHeight(), mc.player.getZ());
+        for (JumpRing ring : JUMP_RINGS) {
+            double fade = 1.0 - (double) ring.age / ring.maxAge;
+            int alpha = (int)(235 * Math.max(0.0, fade));
+            int color = (alpha << 24) | 0x00B7A5FF;
+            int segments = 48;
+            for (int i = 0; i < segments; i++) {
+                double a0 = Math.PI * 2.0 * i / segments;
+                double a1 = Math.PI * 2.0 * (i + 1) / segments;
+                Vec3d p0 = ring.center.add(Math.cos(a0) * ring.radius, 0, Math.sin(a0) * ring.radius);
+                Vec3d p1 = ring.center.add(Math.cos(a1) * ring.radius, 0, Math.sin(a1) * ring.radius);
+                GizmoDrawing.line(p0, p1, color, 1.7f);
+            }
+        }
         for (WorldParticle p : PARTICLES) {
             if (p.position.squaredDistanceTo(eye) > 34 * 34) continue;
             switch (p.kind) {
@@ -212,6 +236,10 @@ public final class NexoraParticleSystem {
         }
     }
 
+    private static final class JumpRing {
+        final Vec3d center; final int maxAge; double radius; int age;
+        JumpRing(Vec3d center, double radius, int age, int maxAge) { this.center=center; this.radius=radius; this.age=age; this.maxAge=maxAge; }
+    }
     private enum Kind { ACCENT, RAIN, SNOW, SPLASH }
     private record SnowCell(int x, int z) {}
     private static final class WorldParticle {
