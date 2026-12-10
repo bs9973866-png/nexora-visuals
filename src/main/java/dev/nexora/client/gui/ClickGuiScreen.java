@@ -23,6 +23,7 @@ public final class ClickGuiScreen extends Screen {
 
  @Override public void render(DrawContext context,int mouseX,int mouseY,float delta){
   renderBackground(context,mouseX,mouseY,delta);
+  if(ClientConfig.clickGuiBlur) context.applyBlur();
   panelLeft=(width-PANEL_WIDTH)/2;panelTop=(height-PANEL_HEIGHT)/2;
   int x=panelLeft,y=panelTop;
   UiDraw.rounded(context,x,y,PANEL_WIDTH,PANEL_HEIGHT,13,0xF20A0A0D);
