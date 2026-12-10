@@ -57,7 +57,7 @@ Status legend:
 | Hats | Pending |
 | HitBubbles | Pending |
 | HitColor | Pending |
-| HitCounter | Pending |
+| HitCounter | Implemented in NEXRA — local counter for player-initiated entity attacks |
 | HitRange | Implemented in NEXRA — live crosshair hit-distance HUD |
 | Hud | Existing foundation — NEXRA HUD and editor |
 | ItemHelper | Pending |

@@ -48,6 +48,7 @@ public final class FeatureManager {
   FEATURES.add(new ArmorDurabilityTagFeature());
   FEATURES.add(new EffectRemindFeature());
   FEATURES.add(new CooldownsFeature());
+  FEATURES.add(new HitCounterFeature());
   initialized=true;
   ClientConfig.restoreFeatureStates();
  }

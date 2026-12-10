@@ -9,6 +9,7 @@ import dev.nexora.client.render.NexoraOverlayModules;
 import dev.nexora.client.hud.NexoraHud;
 import dev.nexora.client.hud.NexoraToast;
 import dev.nexora.client.feature.impl.WeatherFeature;
+import dev.nexora.client.feature.impl.HitCounterFeature;
 import dev.nexora.client.render.WorldEspRenderer;
 import dev.nexora.client.render.NexoraParticleSystem;
 import dev.nexora.client.marker.NexraMarkerManager;
@@ -32,6 +33,7 @@ public final class NexoraClient implements ClientModInitializer {
     public void onInitializeClient() {
         ClientConfig.load();
         FeatureManager.initialize();
+        HitCounterFeature.register();
         NexoraParticleSystem.register();
 
         openAppearanceKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
