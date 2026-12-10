@@ -25,13 +25,13 @@ public final class ClickGuiScreen extends Screen {
 
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-        // renderBackground already performs Minecraft's frame blur on 1.21.11.
-        // Calling context.applyBlur() here as well causes "Can only blur once per frame".
-        if (ClientConfig.clickGuiBlur) {
-            renderBackground(context, mouseX, mouseY, delta);
-        } else {
-            context.fill(0, 0, width, height, 0x99000000);
-        }
+        // Do not call renderBackground() here: on 1.21.11 it requests the
+        // vanilla blur pass, which can already have run earlier in this frame.
+        // A second request crashes with "Can only blur once per frame".
+        // Use a lightweight translucent overlay instead; the GUI remains usable
+        // and never invokes Minecraft's frame-limited blur pipeline.
+        context.fill(0, 0, width, height,
+                ClientConfig.clickGuiBlur ? 0xB8101015 : 0x99000000);
 
         panelLeft = (width - PANEL_WIDTH) / 2;
         panelTop = (height - PANEL_HEIGHT) / 2;
