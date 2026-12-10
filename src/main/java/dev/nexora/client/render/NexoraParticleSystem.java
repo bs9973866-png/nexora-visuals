@@ -60,6 +60,8 @@ public final class NexoraParticleSystem {
         while (it.hasNext()) {
             WorldParticle p = it.next();
             p.position = p.position.add(p.velocity);
+            if (p.kind == Kind.SPLASH) p.velocity = p.velocity.add(0, -0.0065, 0);
+            if (p.kind == Kind.SNOW) p.velocity = p.velocity.add(Math.sin((weatherClock + p.life) * 0.075) * 0.0008, 0, Math.cos((weatherClock + p.life) * 0.061) * 0.0008);
             p.life--;
 
             if (p.kind == Kind.RAIN) {
@@ -107,7 +109,9 @@ public final class NexoraParticleSystem {
         if (mc.player == null || mc.world == null) return;
         PlayerEntity player = mc.player;
         Vec3d origin = new Vec3d(player.getX(), player.getY(), player.getZ()).add(0, 0.055, 0);
-        JUMP_RINGS.add(new JumpRing(origin, 0.22, 0, 16));
+        JUMP_RINGS.add(new JumpRing(origin, 0.20, 0, 19));
+        JUMP_RINGS.add(new JumpRing(origin.add(0, 0.012, 0), 0.34, 4, 16));
+        JUMP_RINGS.add(new JumpRing(origin.add(0, 0.022, 0), 0.48, 8, 13));
         int count = ClientConfig.customParticles ? Math.max(12, ClientConfig.particleDensity * 32 / 100) : 0;
         for (int i = 0; i < count; i++) {
             double angle = Math.PI * 2.0 * i / count;
@@ -147,21 +151,23 @@ public final class NexoraParticleSystem {
     }
 
     private static void splash(Vec3d at) {
-        for (int i = 0; i < 3; i++) {
-            double a = random() * Math.PI * 2;
-            Vec3d v = new Vec3d(Math.cos(a) * 0.045, 0.025 + random() * 0.035, Math.sin(a) * 0.045);
-            add(new WorldParticle(at, v, 5 + (int)(random() * 4), 0, 0, Kind.SPLASH));
+        for (int i = 0; i < 8; i++) {
+            double a = Math.PI * 2.0 * i / 8.0 + random() * 0.22;
+            double speed = 0.035 + random() * 0.045;
+            Vec3d v = new Vec3d(Math.cos(a) * speed, 0.035 + random() * 0.055, Math.sin(a) * speed);
+            add(new WorldParticle(at, v, 8 + (int)(random() * 5), 0.018 + random() * 0.018, 0, Kind.SPLASH));
         }
     }
 
     private static void accumulateSnow() {
         MinecraftClient mc = MinecraftClient.getInstance();
         int px = mc.player.getBlockX(), pz = mc.player.getBlockZ();
-        for (int i = 0; i < 5; i++) {
+        for (int i = 0; i < 22; i++) {
             int x = px + (int)(random() * 25) - 12;
             int z = pz + (int)(random() * 25) - 12;
             SnowCell cell = new SnowCell(x, z);
-            SNOW_COVER.put(cell, Math.min(0.24f, SNOW_COVER.getOrDefault(cell, 0f) + 0.012f));
+            float growth = 0.0035f + (float)random() * 0.003f;
+            SNOW_COVER.put(cell, Math.min(0.34f, SNOW_COVER.getOrDefault(cell, 0f) + growth));
         }
     }
 
@@ -202,7 +208,11 @@ public final class NexoraParticleSystem {
                 double a1 = Math.PI * 2.0 * (i + 1) / segments;
                 Vec3d p0 = ring.center.add(Math.cos(a0) * ring.radius, 0, Math.sin(a0) * ring.radius);
                 Vec3d p1 = ring.center.add(Math.cos(a1) * ring.radius, 0, Math.sin(a1) * ring.radius);
-                GizmoDrawing.line(p0, p1, color, 1.7f);
+                GizmoDrawing.line(p0, p1, color, 2.2f);
+                if (ring.age < 7) {
+                    int glint = (int)(Math.max(0, 190 * (1.0 - ring.age / 7.0))) << 24 | 0x00FFFFFF;
+                    if (i % 6 == 0) GizmoDrawing.line(p0.add(0,0.018,0), p1.add(0,0.018,0), glint, 0.8f);
+                }
             }
         }
         for (WorldParticle p : PARTICLES) {
@@ -213,9 +223,21 @@ public final class NexoraParticleSystem {
                     GizmoDrawing.box(new Box(p.position.x-s,p.position.y-s,p.position.z-s,
                             p.position.x+s,p.position.y+s,p.position.z+s), ACCENT_STYLES[p.style]);
                 }
-                case RAIN -> GizmoDrawing.line(p.position, p.position.add(p.velocity.multiply(-0.8)), 0xB8CDEEFF, 1.25f);
-                case SNOW -> GizmoDrawing.point(p.position, 0xDDEFFFFF, (float)(0.035 + p.size));
-                case SPLASH -> GizmoDrawing.line(p.position, p.position.add(p.velocity.multiply(2.0)), 0xB8CDEEFF, 0.9f);
+                case RAIN -> {
+                    Vec3d tail = p.position.add(p.velocity.multiply(-0.92));
+                    GizmoDrawing.line(p.position, tail, 0xC9D8F5FF, 1.45f);
+                    GizmoDrawing.line(p.position.add(0.012,0,0), tail.add(0.012,0,0), 0x65FFFFFF, 0.55f);
+                }
+                case SNOW -> {
+                    double r = 0.025 + p.size;
+                    GizmoDrawing.line(p.position.add(-r,0,0), p.position.add(r,0,0), 0xDDEFFFFF, 1.0f);
+                    GizmoDrawing.line(p.position.add(0,0,-r), p.position.add(0,0,r), 0xBFFFFFFF, 0.8f);
+                }
+                case SPLASH -> {
+                    Vec3d tip = p.position.add(p.velocity.multiply(1.65));
+                    GizmoDrawing.line(p.position, tip, 0xDFFFFFFF, 1.15f);
+                    GizmoDrawing.line(p.position.add(0.006,0,0), tip.add(0.006,0,0), 0x8BCDEEFF, 0.55f);
+                }
             }
         }
         WeatherFeature.Weather weather = WeatherFeature.getWeather();
@@ -229,15 +251,12 @@ public final class NexoraParticleSystem {
             if (mc.player.squaredDistanceTo(cell.x + 0.5, mc.player.getY(), cell.z + 0.5) > 28 * 28) continue;
             int y = mc.world.getTopY(Heightmap.Type.MOTION_BLOCKING, cell.x, cell.z);
             double h = entry.getValue();
-            Vec3d center = new Vec3d(cell.x + 0.5, y + h, cell.z + 0.5);
-            Vec3d n = new Vec3d(cell.x + 0.5, y + 0.015, cell.z + 0.05);
-            Vec3d e = new Vec3d(cell.x + 0.95, y + 0.015, cell.z + 0.5);
-            Vec3d s = new Vec3d(cell.x + 0.5, y + 0.015, cell.z + 0.95);
-            Vec3d w = new Vec3d(cell.x + 0.05, y + 0.015, cell.z + 0.5);
-            GizmoDrawing.quad(n, e, center, center, SNOW_STYLE);
-            GizmoDrawing.quad(e, s, center, center, SNOW_STYLE);
-            GizmoDrawing.quad(s, w, center, center, SNOW_STYLE);
-            GizmoDrawing.quad(w, n, center, center, SNOW_STYLE);
+            double yTop = y + 0.018 + h;
+            Vec3d a = new Vec3d(cell.x + 0.025, yTop, cell.z + 0.025);
+            Vec3d b = new Vec3d(cell.x + 0.975, yTop, cell.z + 0.025);
+            Vec3d c = new Vec3d(cell.x + 0.975, yTop, cell.z + 0.975);
+            Vec3d d = new Vec3d(cell.x + 0.025, yTop, cell.z + 0.975);
+            GizmoDrawing.quad(a, b, c, d, SNOW_STYLE);
         }
     }
 
