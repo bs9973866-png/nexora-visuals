@@ -18,10 +18,9 @@ import java.util.List;
 /** Cached world-space ESP and tracers, updated outside the render loop. */
 public final class WorldEspRenderer {
  private static final int MAX_TARGETS=32;
- private static final double SEARCH_RADIUS=28.0,SEARCH_RADIUS_SQUARED=SEARCH_RADIUS*SEARCH_RADIUS;
+ 
  private static final int REFRESH_INTERVAL_TICKS=5;
- private static final DrawStyle BOX_STYLE=DrawStyle.stroked(0xEFFFFFFF,1.35f);
- private static final DrawStyle TARGET_STYLE=DrawStyle.stroked(0xFFFF7D9B,1.8f);
+ private static final DrawStyle TARGET_STYLE=DrawStyle.stroked(0xFFE6E8ED,2.0f);
  private static final List<LivingEntity> CACHED_ENTITIES=new ArrayList<>(MAX_TARGETS);
  private static ClientWorld cachedWorld;
  private static int ticksUntilRefresh;
@@ -34,11 +33,14 @@ public final class WorldEspRenderer {
   if((!isEnabled()&&!enabled("Tracers")&&!enabled("Entity Distance"))||client.world==null||client.player==null){CACHED_ENTITIES.clear();ticksUntilRefresh=0;return;}
   int refreshInterval=dev.nexora.client.config.ClientConfig.espOptimizer?9:dev.nexora.client.config.ClientConfig.fpsBoost?7:REFRESH_INTERVAL_TICKS;
   if(++ticksUntilRefresh<refreshInterval)return;ticksUntilRefresh=0;CACHED_ENTITIES.clear();
-  var player=client.player;var box=player.getBoundingBox().expand(SEARCH_RADIUS);
+  var player=client.player;double searchRadius=ClientConfig.targetEspRange;
+  if(ClientConfig.espOptimizer)searchRadius=Math.min(searchRadius,14.0);
+  var box=player.getBoundingBox().expand(searchRadius);
+  double searchRadiusSquared=searchRadius*searchRadius;
   int entityBudget=dev.nexora.client.config.ClientConfig.espOptimizer?8:dev.nexora.client.config.ClientConfig.fpsBoost?14:MAX_TARGETS;
   if(dev.nexora.client.config.ClientConfig.espOptimizer)box=player.getBoundingBox().expand(14);
   for(var entity:client.world.getOtherEntities(player,box,e->e instanceof LivingEntity l&&l.isAlive())){
-   if(!(entity instanceof LivingEntity living)||living.squaredDistanceTo(player)>SEARCH_RADIUS_SQUARED)continue;
+   if(!(entity instanceof LivingEntity living)||living.squaredDistanceTo(player)>searchRadiusSquared)continue;
    CACHED_ENTITIES.add(living);if(CACHED_ENTITIES.size()>=entityBudget)break;
   }
  }
@@ -48,12 +50,13 @@ public final class WorldEspRenderer {
   boolean esp=isEnabled(),tracers=enabled("Tracers"),highlight=enabled("Target Highlight");
   if(!esp&&!tracers)return;
   Vec3d eye=client.player.getEyePos();
+  DrawStyle boxStyle=DrawStyle.stroked(0xEFFFFFFF,ClientConfig.targetEspThickness);
   var hit=client.crosshairTarget instanceof EntityHitResult entityHit?entityHit.getEntity():null;
   for(LivingEntity living:CACHED_ENTITIES){
    if(!living.isAlive())continue;
    boolean target=living==hit;
-   if(esp)GizmoDrawing.box(living.getBoundingBox().expand(0.025),target&&highlight?TARGET_STYLE:BOX_STYLE);
-   if(tracers)GizmoDrawing.line(eye,living.getBoundingBox().getCenter(),target?0xFFFF7D9B:0xAAB7A5FF,target?1.65f:1.0f);
+   if(esp)GizmoDrawing.box(living.getBoundingBox().expand(0.025),target&&highlight?TARGET_STYLE:boxStyle);
+   if(tracers)GizmoDrawing.line(eye,living.getBoundingBox().getCenter(),target?0xFFE6E8ED:0x99E6E8ED,target?ClientConfig.targetEspThickness+0.3f:ClientConfig.targetEspThickness);
   }
  }
 }

@@ -7,6 +7,7 @@ import dev.nexora.client.feature.FeatureCategory;
 /** Weather is a local NEXORA simulation; vanilla world weather is never changed. */
 public final class WeatherFeature extends Feature {
     public enum Weather { CLEAR, RAIN, SNOW, STORM, BLIZZARD }
+    public enum Quality { PERFORMANCE, BALANCED, CINEMATIC }
     private static Weather weather = Weather.CLEAR;
 
     public WeatherFeature() {
@@ -22,6 +23,46 @@ public final class WeatherFeature extends Feature {
 
     public static void setWeather(Weather next) {
         weather = next == null ? Weather.CLEAR : next;
+    }
+
+    public static Quality getQuality() {
+        if (ClientConfig.weatherLite && ClientConfig.particleOptimizer && ClientConfig.fpsBoost)
+            return Quality.PERFORMANCE;
+        if (!ClientConfig.weatherLite && !ClientConfig.particleOptimizer && !ClientConfig.fpsBoost
+                && ClientConfig.particleDensity >= 120) return Quality.CINEMATIC;
+        return Quality.BALANCED;
+    }
+
+    public static void cycleQuality() {
+        Quality next = switch (getQuality()) {
+            case PERFORMANCE -> Quality.BALANCED;
+            case BALANCED -> Quality.CINEMATIC;
+            case CINEMATIC -> Quality.PERFORMANCE;
+        };
+        switch (next) {
+            case PERFORMANCE -> {
+                ClientConfig.fpsBoost = true;
+                ClientConfig.particleOptimizer = true;
+                ClientConfig.weatherLite = true;
+                ClientConfig.particleDensity = 45;
+                ClientConfig.customParticles = false;
+            }
+            case BALANCED -> {
+                ClientConfig.fpsBoost = false;
+                ClientConfig.particleOptimizer = false;
+                ClientConfig.weatherLite = true;
+                ClientConfig.particleDensity = 85;
+                ClientConfig.customParticles = true;
+            }
+            case CINEMATIC -> {
+                ClientConfig.fpsBoost = false;
+                ClientConfig.particleOptimizer = false;
+                ClientConfig.weatherLite = false;
+                ClientConfig.particleDensity = 150;
+                ClientConfig.customParticles = true;
+            }
+        }
+        ClientConfig.save();
     }
 
     @Override protected void onEnable() {

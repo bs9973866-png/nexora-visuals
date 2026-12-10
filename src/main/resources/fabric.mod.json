@@ -3,7 +3,7 @@
   "id": "nexora",
   "version": "${version}",
   "name": "NEXORA VISUALS",
-  "description": "A monochrome visual client with a custom HUD and glass-inspired interface.",
+  "description": "A client-side monochrome visual client with custom HUD, atmospheric weather and cosmetic effects.",
   "authors": [
     "NEXORA"
   ],

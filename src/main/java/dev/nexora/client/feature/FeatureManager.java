@@ -16,7 +16,7 @@ public final class FeatureManager {
   FEATURES.add(new DirectionFeature());FEATURES.add(new CustomCrosshairFeature());
   FEATURES.add(new UtilityFeature("Ping HUD","Live server latency display",FeatureCategory.HUD));
   FEATURES.add(new UtilityFeature("FPS Graph","Rolling frame-rate history graph",FeatureCategory.HUD));
-  FEATURES.add(new UtilityFeature("Clock HUD","In-game time and day counter",FeatureCategory.HUD));
+  FEATURES.add(new UtilityFeature("Clock HUD","In-game time and day counter",FeatureCategory.HUD,true));
   FEATURES.add(new UtilityFeature("Biome HUD","Current biome name",FeatureCategory.HUD));
   FEATURES.add(new UtilityFeature("Totem Counter","Count totems in inventory",FeatureCategory.HUD));
   FEATURES.add(new UtilityFeature("Item Durability","Held item durability percentage",FeatureCategory.HUD));

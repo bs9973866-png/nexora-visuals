@@ -7,6 +7,8 @@ import dev.nexora.client.gui.HudEditorScreen;
 import dev.nexora.client.gui.AppearanceScreen;
 import dev.nexora.client.render.NexoraOverlayModules;
 import dev.nexora.client.hud.NexoraHud;
+import dev.nexora.client.hud.NexoraToast;
+import dev.nexora.client.feature.impl.WeatherFeature;
 import dev.nexora.client.render.WorldEspRenderer;
 import dev.nexora.client.render.NexoraParticleSystem;
 import net.fabricmc.api.ClientModInitializer;
@@ -22,12 +24,13 @@ public final class NexoraClient implements ClientModInitializer {
     private static KeyBinding openGuiKey;
     private static KeyBinding openHudEditorKey;
     private static KeyBinding openAppearanceKey;
+    private static KeyBinding weatherQualityKey;
     private static final KeyBinding.Category CATEGORY = KeyBinding.Category.create(Identifier.of(MOD_ID, "general"));
 
     @Override
     public void onInitializeClient() {
-        ClientConfig.load();
         FeatureManager.initialize();
+        ClientConfig.load();
         NexoraParticleSystem.register();
 
         openAppearanceKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
@@ -43,9 +46,22 @@ public final class NexoraClient implements ClientModInitializer {
                 CATEGORY
         ));
 
+        weatherQualityKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.nexora.weather_quality", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_F10, CATEGORY));
+
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             FeatureManager.tick();
             NexoraParticleSystem.tick();
+            NexoraToast.tick();
+            while (weatherQualityKey.wasPressed()) {
+                WeatherFeature.cycleQuality();
+                String quality = switch (WeatherFeature.getQuality()) {
+                    case PERFORMANCE -> "Производительность";
+                    case BALANCED -> "Баланс";
+                    case CINEMATIC -> "Кинематографично";
+                };
+                NexoraToast.show("NEXORA · ПОГОДА", "Качество: " + quality);
+            }
             while (openAppearanceKey.wasPressed()) {
                 if (client.currentScreen == null) client.setScreen(new AppearanceScreen());
             }

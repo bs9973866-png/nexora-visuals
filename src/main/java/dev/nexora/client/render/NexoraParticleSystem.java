@@ -30,12 +30,12 @@ public final class NexoraParticleSystem {
     private static final Map<SnowCell, Float> SNOW_COVER = new ConcurrentHashMap<>();
     private static final Map<SnowCell, Float> WET_COVER = new ConcurrentHashMap<>();
     private static final DrawStyle[] ACCENT_STYLES = {
-            DrawStyle.stroked(0xEFB7A5FF, 1.15f),
+            DrawStyle.stroked(0xDDE6E8ED, 1.0f),
             DrawStyle.stroked(0xEFFFFFFF, 0.8f),
-            DrawStyle.stroked(0xE971D6C2, 1.0f)
+            DrawStyle.stroked(0xDDB8BDC8, 0.9f)
     };
-    private static final DrawStyle SNOW_STYLE = DrawStyle.filledAndStroked(0xDDEFFFFF, 0.35f, 0xB8FFFFFF);
-    private static final DrawStyle SNOW_SIDE_STYLE = DrawStyle.filledAndStroked(0xB8DDEBFA, 0.0f, 0x00FFFFFF);
+    private static final DrawStyle SNOW_STYLE = DrawStyle.filledAndStroked(0xFFFDFEFF, 0.0f, 0xFFFDFEFF);
+    private static final DrawStyle SNOW_SIDE_STYLE = DrawStyle.filledAndStroked(0xFFF7FAFF, 0.0f, 0xFFF7FAFF);
     private static long seed = 0x4E45584F52414CL;
     private static net.minecraft.client.world.ClientWorld activeWorld;
     private static int weatherClock;
@@ -103,6 +103,7 @@ public final class NexoraParticleSystem {
         }
         compactSnowUnderPlayer(mc);
         if (weatherClock % 24 == 0) decayWetness();
+        trimWetness(mc.player.getBlockX(), mc.player.getBlockZ());
 
         WeatherFeature.Weather weather = FeatureWeatherEnabled()
                 ? WeatherFeature.getWeather() : WeatherFeature.Weather.CLEAR;
@@ -199,26 +200,32 @@ public final class NexoraParticleSystem {
     private static void accumulateSnow() {
         MinecraftClient mc = MinecraftClient.getInstance();
         int px = mc.player.getBlockX(), pz = mc.player.getBlockZ();
-        // Half-block snow cells create a continuous, gently sloped blanket.
-        for (int i = 0; i < 72; i++) {
-            double wx = px + (random() - 0.5) * 16.0;
-            double wz = pz + (random() - 0.5) * 16.0;
-            int gx = (int)Math.floor(wx * 2.0);
-            int gz = (int)Math.floor(wz * 2.0);
-            int bx = (int)Math.floor(gx * 0.5), bz = (int)Math.floor(gz * 0.5);
-            int top = mc.world.getTopY(Heightmap.Type.MOTION_BLOCKING, bx, bz);
-            BlockPos support = new BlockPos(bx, top - 1, bz);
-            var state = mc.world.getBlockState(support);
-            if (state.isAir() || !state.getFluidState().isEmpty()
-                    || state.getCollisionShape(mc.world, support).isEmpty()) continue;
-            SnowCell cell = new SnowCell(gx, gz);
-            float growth = 0.035f + (float)random() * 0.028f;
-            SNOW_COVER.put(cell, Math.min(0.82f, SNOW_COVER.getOrDefault(cell, 0f) + growth));
-            // Snow drifts softly into adjacent cells, creating connected banks rather than isolated tiles.
-            if (random() < 0.24) {
-                int dx = random() < 0.5 ? -1 : 1;
-                SnowCell drift = new SnowCell(gx + dx, gz);
-                SNOW_COVER.merge(drift, 0.008f + (float)random() * 0.012f, (oldDepth, add) -> Math.min(0.82f, oldDepth + add));
+
+        // Deposit compact drifting banks instead of unrelated half-block decals.
+        // Overlapping radial deposits blend into one continuous, softly rolling blanket.
+        int clusters = ClientConfig.weatherLite ? 3 : 6;
+        for (int cluster = 0; cluster < clusters; cluster++) {
+            int centerX = (int)Math.floor((px + (random() - 0.5) * 13.0) * 2.0);
+            int centerZ = (int)Math.floor((pz + (random() - 0.5) * 13.0) * 2.0);
+            float intensity = 0.012f + (float)random() * 0.009f;
+            int reach = 4 + (int)(random() * 3.0);
+            for (int dx = -reach; dx <= reach; dx++) {
+                for (int dz = -reach; dz <= reach; dz++) {
+                    double distance = Math.sqrt(dx * dx + dz * dz);
+                    if (distance > reach + 0.25) continue;
+                    int gx = centerX + dx, gz = centerZ + dz;
+                    int bx = Math.floorDiv(gx, 2), bz = Math.floorDiv(gz, 2);
+                    int top = mc.world.getTopY(Heightmap.Type.MOTION_BLOCKING, bx, bz);
+                    BlockPos support = new BlockPos(bx, top - 1, bz);
+                    var state = mc.world.getBlockState(support);
+                    if (state.isAir() || !state.getFluidState().isEmpty()
+                            || state.getCollisionShape(mc.world, support).isEmpty()) continue;
+                    float falloff = (float)Math.exp(-(distance * distance) / (reach * reach * 0.42));
+                    float growth = intensity * falloff * (0.92f + (float)random() * 0.16f);
+                    SnowCell cell = new SnowCell(gx, gz);
+                    SNOW_COVER.merge(cell, growth,
+                            (oldDepth, add) -> Math.min(0.72f, oldDepth + add));
+                }
             }
         }
     }
@@ -263,46 +270,66 @@ public final class NexoraParticleSystem {
         WET_COVER.entrySet().removeIf(entry -> entry.getValue() <= 0.015f);
     }
 
+    private static void trimWetness(int playerX, int playerZ) {
+        WET_COVER.keySet().removeIf(cell -> {
+            int dx = Math.floorDiv(cell.x, 2) - playerX;
+            int dz = Math.floorDiv(cell.z, 2) - playerZ;
+            return dx * dx + dz * dz > 64 * 64;
+        });
+    }
+
     private static void renderWetGround(MinecraftClient mc) {
         int px = mc.player.getBlockX(), pz = mc.player.getBlockZ();
-        int minX = (px - 24) * 2, maxX = (px + 24) * 2;
-        int minZ = (pz - 24) * 2, maxZ = (pz + 24) * 2;
-        for (int gx = minX; gx <= maxX; gx++) for (int gz = minZ; gz <= maxZ; gz++) {
-            Float wet = WET_COVER.get(new SnowCell(gx, gz));
-            if (wet == null || wet < 0.035f) continue;
-            double x = gx * 0.5, z = gz * 0.5;
-            int baseY = mc.world.getTopY(Heightmap.Type.MOTION_BLOCKING, (int)Math.floor(x), (int)Math.floor(z));
-            double y = baseY + 0.018;
-            double inset = 0.025 + (1.0 - wet) * 0.07;
-            float north = WET_COVER.getOrDefault(new SnowCell(gx, gz - 1), 0f);
-            float south = WET_COVER.getOrDefault(new SnowCell(gx, gz + 1), 0f);
-            float west = WET_COVER.getOrDefault(new SnowCell(gx - 1, gz), 0f);
-            float east = WET_COVER.getOrDefault(new SnowCell(gx + 1, gz), 0f);
-            double nInset = inset + Math.max(0, 0.12 - north * 0.12);
-            double sInset = inset + Math.max(0, 0.12 - south * 0.12);
-            double wInset = inset + Math.max(0, 0.12 - west * 0.12);
-            double eInset = inset + Math.max(0, 0.12 - east * 0.12);
-            Vec3d a = new Vec3d(x + wInset, y, z + nInset);
-            Vec3d b = new Vec3d(x + 0.5 - eInset, y, z + nInset);
-            Vec3d c = new Vec3d(x + 0.5 - eInset, y, z + 0.5 - sInset);
-            Vec3d d = new Vec3d(x + wInset, y, z + 0.5 - sInset);
-            int alpha = (int)(28 + wet * 74);
-            DrawStyle glass = DrawStyle.filledAndStroked((alpha << 24) | 0x003C7892, 0.0f, 0x00FFFFFF);
-            GizmoDrawing.quad(a, b, c, d, glass);
-            // Layered, low-amplitude highlights make the wet film read as a reflective surface.
-            double wave = Math.sin((weatherClock * 0.08) + gx * 0.71 + gz * 0.39) * 0.012;
-            Vec3d waveA = new Vec3d(x + 0.08, y + 0.003, z + 0.18 + wave);
-            Vec3d waveB = new Vec3d(x + 0.42, y + 0.003, z + 0.18 - wave);
-            int waveAlpha = (int)(wet * 90);
-            if (waveAlpha > 8) GizmoDrawing.line(waveA, waveB, (waveAlpha << 24) | 0x00C9F4FF, 0.8f);
-            // Sparse moving specular streaks suggest a glossy water film without expensive shaders.
-            long hash = (long)gx * 0x9E3779B97F4A7C15L ^ (long)gz * 0xC2B2AE3D27D4EB4FL;
-            if ((hash & 3L) == 0L && wet > 0.16f) {
+        // Iterate only wet cells; never scan a large empty square every rendered frame.
+        for (var entry : WET_COVER.entrySet()) {
+            SnowCell cell = entry.getKey();
+            int bx = Math.floorDiv(cell.x, 2), bz = Math.floorDiv(cell.z, 2);
+            if (Math.abs(bx - px) > 24 || Math.abs(bz - pz) > 24) continue;
+            float wet = entry.getValue();
+            if (wet < 0.035f) continue;
+            double x = cell.x * 0.5, z = cell.z * 0.5;
+            int baseY = mc.world.getTopY(Heightmap.Type.MOTION_BLOCKING,
+                    (int)Math.floor(x), (int)Math.floor(z));
+            double y = baseY + 0.024;
+            float north = WET_COVER.getOrDefault(new SnowCell(cell.x, cell.z - 1), 0f);
+            float south = WET_COVER.getOrDefault(new SnowCell(cell.x, cell.z + 1), 0f);
+            float west = WET_COVER.getOrDefault(new SnowCell(cell.x - 1, cell.z), 0f);
+            float east = WET_COVER.getOrDefault(new SnowCell(cell.x + 1, cell.z), 0f);
+            double inset = 0.012 + (1.0 - wet) * 0.035;
+            double rx = Math.max(0.10, 0.25 - inset - Math.max(0, 0.10 - Math.min(north, south) * 0.10));
+            double rz = Math.max(0.10, 0.25 - inset - Math.max(0, 0.10 - Math.min(west, east) * 0.10));
+            double cx = x + 0.25, cz = z + 0.25;
+            Vec3d center = new Vec3d(cx, y, cz);
+            Vec3d[] rim = new Vec3d[12];
+            for (int i = 0; i < rim.length; i++) {
+                double angle = Math.PI * 2.0 * i / rim.length;
+                double organic = 0.94 + 0.06 * Math.sin(angle * 3.0 + cell.x * 0.37 + cell.z * 0.19);
+                rim[i] = new Vec3d(cx + Math.cos(angle) * rx * organic, y,
+                        cz + Math.sin(angle) * rz * organic);
+            }
+            int alpha = (int)(34 + wet * 96);
+            DrawStyle water = DrawStyle.filledAndStroked((alpha << 24) | 0x002B5268, 0.0f, 0x00FFFFFF);
+            for (int i = 0; i < rim.length; i++) {
+                GizmoDrawing.quad(center, rim[i], rim[(i + 1) % rim.length], center, water);
+            }
+
+            // Broken, moving specular glints read as reflections without a costly full-screen pass.
+            double phase = weatherClock * 0.045 + cell.x * 0.31 + cell.z * 0.23;
+            double wave = Math.sin(phase) * 0.008;
+            Vec3d glintA = new Vec3d(x + 0.07, y + 0.003, z + 0.18 + wave);
+            Vec3d glintB = new Vec3d(x + 0.43, y + 0.003, z + 0.18 - wave);
+            int glintAlpha = (int)(wet * 90);
+            if (glintAlpha > 8)
+                GizmoDrawing.line(glintA, glintB, (glintAlpha << 24) | 0x00DDF7FF, 0.75f);
+            long hash = (long)cell.x * 0x9E3779B97F4A7C15L
+                    ^ (long)cell.z * 0xC2B2AE3D27D4EB4FL;
+            if ((hash & 1L) == 0L && wet > 0.12f) {
                 double u = ((hash >>> 8) & 255) / 255.0;
                 double v = ((hash >>> 16) & 255) / 255.0;
-                Vec3d p0 = new Vec3d(x + 0.06 + u * 0.20, y + 0.002, z + 0.08 + v * 0.24);
+                Vec3d p0 = new Vec3d(x + 0.06 + u * 0.20, y + 0.002,
+                        z + 0.08 + v * 0.24);
                 Vec3d p1 = p0.add(0.12 + wet * 0.08, 0.0, 0.012);
-                int shine = (int)(45 + wet * 115) << 24 | 0x00E9FAFF;
+                int shine = (int)(55 + wet * 130) << 24 | 0x00F4FCFF;
                 GizmoDrawing.line(p0, p1, shine, 1.1f);
             }
         }
@@ -324,7 +351,7 @@ public final class NexoraParticleSystem {
     /** Adds client-only snow slabs to vanilla's movement collision list. */
     public static void appendSnowCollisions(World world, Box sweptBox, List<VoxelShape> shapes) {
         MinecraftClient mc = MinecraftClient.getInstance();
-        if (mc.world == null || !world.getRegistryKey().equals(mc.world.getRegistryKey()) || !FeatureWeatherEnabled()) return;
+        if (mc.world == null || !mc.isInSingleplayer() || !world.getRegistryKey().equals(mc.world.getRegistryKey()) || !FeatureWeatherEnabled()) return;
         WeatherFeature.Weather weather = WeatherFeature.getWeather();
         if (weather != WeatherFeature.Weather.SNOW && weather != WeatherFeature.Weather.BLIZZARD) return;
         int minX = (int)Math.floor(sweptBox.minX * 2.0) - 1;
@@ -337,7 +364,12 @@ public final class NexoraParticleSystem {
             double x = gx * 0.5, z = gz * 0.5;
             int baseY = world.getTopY(Heightmap.Type.MOTION_BLOCKING,
                     (int)Math.floor(x), (int)Math.floor(z));
-            Box snowBox = new Box(x, baseY, z, x + 0.5, baseY + depth, z + 0.5);
+            double surface = (smoothedSnowCorner(mc, gx, gz)
+                    + smoothedSnowCorner(mc, gx + 1, gz)
+                    + smoothedSnowCorner(mc, gx + 1, gz + 1)
+                    + smoothedSnowCorner(mc, gx, gz + 1)) * 0.25;
+            double collisionHeight = Math.max(0.012, surface - baseY);
+            Box snowBox = new Box(x, baseY, z, x + 0.5, baseY + collisionHeight, z + 0.5);
             if (sweptBox.intersects(snowBox)) shapes.add(VoxelShapes.cuboid(snowBox));
         }
     }
@@ -354,8 +386,38 @@ public final class NexoraParticleSystem {
     }
 
     private static double smoothedSnowCorner(MinecraftClient mc, int gx, int gz) {
-        return (snowTopY(mc, gx - 1, gz - 1) + snowTopY(mc, gx, gz - 1)
-                + snowTopY(mc, gx - 1, gz) + snowTopY(mc, gx, gz)) * 0.25;
+        // Smooth only across the same support surface; never interpolate snow through cliffs.
+        double x = gx * 0.5, z = gz * 0.5;
+        int base = mc.world.getTopY(Heightmap.Type.MOTION_BLOCKING,
+                (int)Math.floor(x), (int)Math.floor(z));
+        double center = snowDepth(gx, gz) * 4.0;
+        double cardinal = 0.0, diagonal = 0.0;
+        int cardinalWeight = 0, diagonalWeight = 0;
+        int[][] cardinals = {{-1,0},{1,0},{0,-1},{0,1}};
+        for (int[] offset : cardinals) {
+            int nx = gx + offset[0], nz = gz + offset[1];
+            int neighborBase = mc.world.getTopY(Heightmap.Type.MOTION_BLOCKING,
+                    Math.floorDiv(nx, 2), Math.floorDiv(nz, 2));
+            if (neighborBase == base) {
+                cardinal += snowDepth(nx, nz);
+                cardinalWeight++;
+            }
+        }
+        int[][] diagonals = {{-1,-1},{1,-1},{-1,1},{1,1}};
+        for (int[] offset : diagonals) {
+            int nx = gx + offset[0], nz = gz + offset[1];
+            int neighborBase = mc.world.getTopY(Heightmap.Type.MOTION_BLOCKING,
+                    Math.floorDiv(nx, 2), Math.floorDiv(nz, 2));
+            if (neighborBase == base) {
+                diagonal += snowDepth(nx, nz);
+                diagonalWeight++;
+            }
+        }
+        double weighted = center;
+        double weights = 4.0;
+        if (cardinalWeight > 0) { weighted += cardinal * (2.0 / cardinalWeight); weights += 2.0; }
+        if (diagonalWeight > 0) { weighted += diagonal * (1.0 / diagonalWeight); weights += 1.0; }
+        return base + weighted / weights;
     }
 
     private static void add(WorldParticle p) {
@@ -378,7 +440,7 @@ public final class NexoraParticleSystem {
         for (JumpRing ring : JUMP_RINGS) {
             double fade = 1.0 - (double) ring.age / ring.maxAge;
             int alpha = (int)(235 * Math.max(0.0, fade));
-            int color = (alpha << 24) | 0x00B7A5FF;
+            int color = (alpha << 24) | 0x00E6E8ED;
             int segments = 48;
             for (int i = 0; i < segments; i++) {
                 double a0 = Math.PI * 2.0 * i / segments;
@@ -416,15 +478,7 @@ public final class NexoraParticleSystem {
                     GizmoDrawing.box(new Box(p.position.x-s,p.position.y-s,p.position.z-s,
                             p.position.x+s,p.position.y+s,p.position.z+s), ACCENT_STYLES[p.style]);
                 }
-                case RAIN -> {
-                    Vec3d tail = p.position.add(p.velocity.multiply(-1.35));
-                    GizmoDrawing.line(p.position, tail, 0xEAF4FFFF, 2.2f);
-                    GizmoDrawing.line(p.position.add(0.012,0,0), tail.add(0.012,0,0), 0xA6D9F2FF, 1.0f);
-                    GizmoDrawing.line(p.position.add(-0.010,0,0.004), tail.add(-0.010,0,0.004), 0x55FFFFFF, 0.65f);
-                    double r = 0.009;
-                    GizmoDrawing.box(new Box(p.position.x-r,p.position.y-r,p.position.z-r,
-                            p.position.x+r,p.position.y+r,p.position.z+r), DrawStyle.filledAndStroked(0xDFFFFFFF,0.0f,0x00FFFFFF));
-                }
+                case RAIN -> renderRainDrop(p, eye);
                 case SNOW -> {
                     double r = 0.025 + p.size;
                     GizmoDrawing.line(p.position.add(-r,0,0), p.position.add(r,0,0), 0xDDEFFFFF, 1.0f);
@@ -437,21 +491,41 @@ public final class NexoraParticleSystem {
                 }
             }
         }
-        WeatherFeature.Weather weather = WeatherFeature.getWeather();
-        if (FeatureWeatherEnabled() && (weather == WeatherFeature.Weather.RAIN
-                || weather == WeatherFeature.Weather.STORM)) renderWetGround(mc);
-        if (FeatureWeatherEnabled() && (weather == WeatherFeature.Weather.SNOW
-                || weather == WeatherFeature.Weather.BLIZZARD)) renderSnowCover(mc);
+        // Wet ground remains visible after the rain stops and dries gradually.
+        if (!WET_COVER.isEmpty()) renderWetGround(mc);
+        if (!SNOW_COVER.isEmpty()) renderSnowCover(mc);
+    }
+
+    /** Draws rain as a translucent tapered water ribbon rather than a bright line particle. */
+    private static void renderRainDrop(WorldParticle particle, Vec3d eye) {
+        Vec3d fall = particle.velocity.normalize();
+        Vec3d view = eye.subtract(particle.position).normalize();
+        Vec3d side = fall.crossProduct(view);
+        if (side.lengthSquared() < 1.0E-7) side = new Vec3d(1, 0, 0);
+        side = side.normalize().multiply(0.0038);
+        Vec3d tail = particle.position.subtract(fall.multiply(0.19));
+        Vec3d head = particle.position.add(fall.multiply(0.018));
+        Vec3d a = tail.subtract(side);
+        Vec3d b = tail.add(side);
+        Vec3d c = head.add(side.multiply(0.52));
+        Vec3d d = head.subtract(side.multiply(0.52));
+        DrawStyle water = DrawStyle.filledAndStroked(0x789BD9EC, 0.0f, 0x00FFFFFF);
+        GizmoDrawing.quad(a, b, c, d, water);
+        GizmoDrawing.line(head, tail.add(side.multiply(0.18)), 0x9EDDF7FF, 0.65f);
     }
 
     private static void renderSnowCover(MinecraftClient mc) {
         int px = mc.player.getBlockX(), pz = mc.player.getBlockZ();
         int radius = ClientConfig.weatherLite ? 18 : 28;
-        int minX = (px - radius) * 2, maxX = (px + radius) * 2;
-        int minZ = (pz - radius) * 2, maxZ = (pz + radius) * 2;
-        for (int gx = minX; gx <= maxX; gx++) for (int gz = minZ; gz <= maxZ; gz++) {
-            Float depth = SNOW_COVER.get(new SnowCell(gx, gz));
-            if (depth == null || depth < 0.008f) continue;
+        // Visit actual deposits only. A square scan here used to perform thousands of
+        // empty lookups and repeated heightmap queries every rendered frame.
+        for (var entry : SNOW_COVER.entrySet()) {
+            SnowCell cell = entry.getKey();
+            int gx = cell.x, gz = cell.z;
+            if (Math.abs(Math.floorDiv(gx, 2) - px) > radius
+                    || Math.abs(Math.floorDiv(gz, 2) - pz) > radius) continue;
+            float depth = entry.getValue();
+            if (depth < 0.008f) continue;
             double x0 = gx * 0.5, z0 = gz * 0.5;
             int baseY = mc.world.getTopY(Heightmap.Type.MOTION_BLOCKING,
                     (int)Math.floor(x0), (int)Math.floor(z0));
@@ -463,10 +537,12 @@ public final class NexoraParticleSystem {
             Vec3d b = new Vec3d(x0 + 0.5, y10, z0);
             Vec3d c = new Vec3d(x0 + 0.5, y11, z0 + 0.5);
             Vec3d d = new Vec3d(x0, y01, z0 + 0.5);
-            double crown = Math.min(0.14, depth * 0.24);
-            long moundSeed = (long)gx * 0x9E3779B97F4A7C15L ^ (long)gz * 0xC2B2AE3D27D4EB4FL;
-            crown *= 0.72 + ((moundSeed >>> 12) & 255) / 455.0;
-            Vec3d center = new Vec3d(x0 + 0.25, (y00 + y10 + y11 + y01) * 0.25 + crown, z0 + 0.25);
+            double crown = Math.min(0.075, depth * 0.12);
+            long moundSeed = (long)gx * 0x9E3779B97F4A7C15L
+                    ^ (long)gz * 0xC2B2AE3D27D4EB4FL;
+            crown *= 0.88 + ((moundSeed >>> 12) & 255) / 637.5;
+            Vec3d center = new Vec3d(x0 + 0.25,
+                    (y00 + y10 + y11 + y01) * 0.25 + crown, z0 + 0.25);
             Vec3d ab = new Vec3d(x0 + 0.25, (y00 + y10) * 0.5 + crown * 0.42, z0);
             Vec3d bc = new Vec3d(x0 + 0.5, (y10 + y11) * 0.5 + crown * 0.42, z0 + 0.25);
             Vec3d cd = new Vec3d(x0 + 0.25, (y01 + y11) * 0.5 + crown * 0.42, z0 + 0.5);
@@ -475,21 +551,21 @@ public final class NexoraParticleSystem {
             GizmoDrawing.quad(ab, b, bc, center, SNOW_STYLE);
             GizmoDrawing.quad(center, bc, c, cd, SNOW_STYLE);
             GizmoDrawing.quad(da, center, cd, d, SNOW_STYLE);
-            // Fine crystalline ridges break up the otherwise uniform snow surface.
-            long grain = (long)gx * 0x9E3779B97F4A7C15L ^ (long)gz * 0xC2B2AE3D27D4EB4FL;
-            if ((grain & 7L) == 0L) {
-                double fx = ((grain >>> 9) & 255) / 255.0;
-                double fz = ((grain >>> 17) & 255) / 255.0;
-                Vec3d glint = new Vec3d(x0 + 0.08 + fx * 0.25, (y00 + y10 + y11 + y01) * 0.25 + 0.006, z0 + 0.08 + fz * 0.25);
-                GizmoDrawing.line(glint, glint.add(0.035, 0.002, 0.018), 0x66FFFFFF, 0.55f);
+            // Soft, sparse crystalline highlights add volume without a tiled checkerboard.
+            if ((moundSeed & 15L) == 0L) {
+                double fx = ((moundSeed >>> 9) & 255) / 255.0;
+                double fz = ((moundSeed >>> 17) & 255) / 255.0;
+                Vec3d glint = new Vec3d(x0 + 0.08 + fx * 0.25,
+                        (y00 + y10 + y11 + y01) * 0.25 + crown * 0.72, z0 + 0.08 + fz * 0.25);
+                GizmoDrawing.line(glint, glint.add(0.035, 0.002, 0.018), 0x44FFFFFF, 0.45f);
             }
-            if (snowDepth(gx - 1, gz) + 0.015f < depth)
+            if (snowDepth(gx - 1, gz) < 0.008f)
                 GizmoDrawing.quad(new Vec3d(x0, baseY, z0), new Vec3d(x0, baseY, z0 + 0.5), d, a, SNOW_SIDE_STYLE);
-            if (snowDepth(gx + 1, gz) + 0.015f < depth)
+            if (snowDepth(gx + 1, gz) < 0.008f)
                 GizmoDrawing.quad(new Vec3d(x0 + 0.5, baseY, z0 + 0.5), new Vec3d(x0 + 0.5, baseY, z0), b, c, SNOW_SIDE_STYLE);
-            if (snowDepth(gx, gz - 1) + 0.015f < depth)
+            if (snowDepth(gx, gz - 1) < 0.008f)
                 GizmoDrawing.quad(new Vec3d(x0, baseY, z0), new Vec3d(x0 + 0.5, baseY, z0), b, a, SNOW_SIDE_STYLE);
-            if (snowDepth(gx, gz + 1) + 0.015f < depth)
+            if (snowDepth(gx, gz + 1) < 0.008f)
                 GizmoDrawing.quad(new Vec3d(x0 + 0.5, baseY, z0 + 0.5), new Vec3d(x0, baseY, z0 + 0.5), d, c, SNOW_SIDE_STYLE);
         }
     }
