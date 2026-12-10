@@ -32,7 +32,7 @@ public final class WorldEspRenderer {
  private static boolean enabled(String name){return FeatureManager.find(name).map(Feature::isEnabled).orElse(false);}
  private static boolean isEnabled(){return FeatureManager.find("Target ESP").map(Feature::isEnabled).orElse(ClientConfig.targetEspEnabled);}
  private static void refreshCache(MinecraftClient client){
-  if(client.world!=cachedWorld){cachedWorld=client.world;CACHED_ENTITIES.clear();ticksUntilRefresh=0;}
+  if(client.world!=cachedWorld){cachedWorld=client.world;CACHED_ENTITIES.clear();CACHED_FRAMES.clear();ticksUntilRefresh=0;}
   if((!isEnabled()&&!enabled("Tracers")&&!enabled("Entity Distance")&&!enabled("Frame ESP"))||client.world==null||client.player==null){CACHED_ENTITIES.clear();CACHED_FRAMES.clear();ticksUntilRefresh=0;return;}
   int refreshInterval=dev.nexora.client.config.ClientConfig.espOptimizer?9:dev.nexora.client.config.ClientConfig.fpsBoost?7:REFRESH_INTERVAL_TICKS;
   if(++ticksUntilRefresh<refreshInterval)return;ticksUntilRefresh=0;CACHED_ENTITIES.clear();CACHED_FRAMES.clear();
@@ -43,15 +43,22 @@ public final class WorldEspRenderer {
    if(!(entity instanceof LivingEntity living)||living.squaredDistanceTo(player)>SEARCH_RADIUS_SQUARED)continue;
    CACHED_ENTITIES.add(living);if(CACHED_ENTITIES.size()>=entityBudget)break;
   }
+  if(enabled("Frame ESP")){
+   for(var entity:client.world.getOtherEntities(player,box,e->e instanceof net.minecraft.entity.decoration.ItemFrameEntity)){
+    if(entity instanceof net.minecraft.entity.decoration.ItemFrameEntity frame){CACHED_FRAMES.add(frame);if(CACHED_FRAMES.size()>=16)break;}
+   }
+  }
  }
  private static void render(){
   MinecraftClient client=MinecraftClient.getInstance();
-  if(client.world==null||client.player==null||CACHED_ENTITIES.isEmpty())return;
+  if(client.world==null||client.player==null||(CACHED_ENTITIES.isEmpty()&&CACHED_FRAMES.isEmpty()))return;
   boolean esp=isEnabled(),tracers=enabled("Tracers"),highlight=enabled("Target Highlight");
-  boolean frames=enabled("Frame ESP");\n  if(!esp&&!tracers&&!frames)return;
+  boolean frames=enabled("Frame ESP");
+  if(!esp&&!tracers&&!frames)return;
   Vec3d eye=client.player.getEyePos();
   var hit=client.crosshairTarget instanceof EntityHitResult entityHit?entityHit.getEntity():null;
-  if(frames){for(var frame:CACHED_FRAMES)if(frame.isAlive())GizmoDrawing.box(frame.getBoundingBox().expand(0.035),FRAME_STYLE);}\n  for(LivingEntity living:CACHED_ENTITIES){
+  if(frames){for(var frame:CACHED_FRAMES)if(frame.isAlive())GizmoDrawing.box(frame.getBoundingBox().expand(0.035),FRAME_STYLE);}
+  for(LivingEntity living:CACHED_ENTITIES){
    if(!living.isAlive())continue;
    boolean target=living==hit;
    if(esp)GizmoDrawing.box(living.getBoundingBox().expand(0.025),target&&highlight?TARGET_STYLE:BOX_STYLE);
