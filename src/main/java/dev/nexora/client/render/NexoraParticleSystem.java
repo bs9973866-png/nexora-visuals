@@ -32,7 +32,7 @@ public final class NexoraParticleSystem {
     private static final DrawStyle[] ACCENT_STYLES = {
             DrawStyle.stroked(0xDDE6E8ED, 1.0f),
             DrawStyle.stroked(0xEFFFFFFF, 0.8f),
-            DrawStyle.stroked(0xB8BDC8, 0.9f)
+            DrawStyle.stroked(0xDDB8BDC8, 0.9f)
     };
     private static final DrawStyle SNOW_STYLE = DrawStyle.filledAndStroked(0xFFFDFEFF, 0.0f, 0xFFFDFEFF);
     private static final DrawStyle SNOW_SIDE_STYLE = DrawStyle.filledAndStroked(0xFFF7FAFF, 0.0f, 0xFFF7FAFF);
