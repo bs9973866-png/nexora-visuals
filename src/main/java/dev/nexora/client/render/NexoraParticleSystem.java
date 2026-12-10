@@ -2,6 +2,7 @@ package dev.nexora.client.render;
 
 import dev.nexora.client.config.ClientConfig;
 import dev.nexora.client.feature.impl.WeatherFeature;
+import dev.nexora.client.feature.impl.FogFeature;
 import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.render.DrawStyle;
@@ -27,7 +28,8 @@ public final class NexoraParticleSystem {
             DrawStyle.stroked(0xEFFFFFFF, 0.8f),
             DrawStyle.stroked(0xE971D6C2, 1.0f)
     };
-    private static final DrawStyle SNOW_STYLE = DrawStyle.filledAndStroked(0xBFFFFFFF, 0.45f, 0xA8EAF4FF);
+    private static final DrawStyle SNOW_STYLE = DrawStyle.filledAndStroked(0xDDEFFFFF, 0.35f, 0xB8FFFFFF);
+    private static final DrawStyle FOG_STYLE = DrawStyle.filledAndStroked(0x18E2EAF2, 0.0f, 0x00FFFFFF);
     private static long seed = 0x4E45584F52414CL;
     private static net.minecraft.client.world.ClientWorld activeWorld;
     private static int weatherClock;
@@ -240,6 +242,7 @@ public final class NexoraParticleSystem {
                 }
             }
         }
+        if (dev.nexora.client.feature.FeatureManager.find("Fog").map(dev.nexora.client.feature.Feature::isEnabled).orElse(false)) renderFog(mc);
         WeatherFeature.Weather weather = WeatherFeature.getWeather();
         if (FeatureWeatherEnabled() && (weather == WeatherFeature.Weather.SNOW
                 || weather == WeatherFeature.Weather.BLIZZARD)) renderSnowCover(mc);
@@ -257,6 +260,28 @@ public final class NexoraParticleSystem {
             Vec3d c = new Vec3d(cell.x + 0.975, yTop, cell.z + 0.975);
             Vec3d d = new Vec3d(cell.x + 0.025, yTop, cell.z + 0.975);
             GizmoDrawing.quad(a, b, c, d, SNOW_STYLE);
+        }
+    }
+
+    /** Soft, drifting world-space mist banks; sparse to keep iGPU cost low. */
+    private static void renderFog(MinecraftClient mc) {
+        double t = System.nanoTime() / 1_000_000_000.0;
+        float density = FogFeature.density();
+        int color = switch (FogFeature.getPreset()) {
+            case SOFT -> 0x1CE5EDF4;
+            case DENSE -> 0x28DCE5EF;
+            case COLD -> 0x22D8EFF5;
+            case DREAM -> 0x20EADFF5;
+        };
+        DrawStyle style = DrawStyle.filledAndStroked(color, 0.0f, 0x00FFFFFF);
+        double px = mc.player.getX(), py = mc.player.getY(), pz = mc.player.getZ();
+        for (int i = 0; i < 9; i++) {
+            double phase = t * (0.12 + i * 0.009) + i * 1.73;
+            double x = px + Math.cos(phase) * (5.0 + (i % 3) * 3.0);
+            double z = pz + Math.sin(phase * 0.83) * (5.0 + (i % 4) * 2.4);
+            double y = py - 1.2 + (i % 4) * 1.25 + Math.sin(phase * 0.6) * 0.32;
+            double half = (3.2 + (i % 3) * 1.1) * density;
+            GizmoDrawing.box(new Box(x-half, y-0.42, z-half, x+half, y+0.42, z+half), style);
         }
     }
 
