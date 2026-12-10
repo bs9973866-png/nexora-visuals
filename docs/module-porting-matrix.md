@@ -29,7 +29,7 @@ Status legend:
 | Ambience | Pending |
 | Animations | Existing foundation — animation synchronization exists; parity pending |
 | ArmorDurabilityTag | Implemented in NEXRA — armor piece and durability HUD |
-| ArmorNotifier | Pending |
+| ArmorNotifier | Implemented in NEXRA — threshold alerts for equipped armor durability |
 | AspectRatio | Pending |
 | BlockOverlay | Pending |
 | Cape | Implemented in NEXRA — original NEXRA cape |
