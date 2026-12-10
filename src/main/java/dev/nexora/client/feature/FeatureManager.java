@@ -24,6 +24,8 @@ public final class FeatureManager {
   FEATURES.add(new UtilityFeature("Weather HUD","NEXRA weather mode indicator",FeatureCategory.HUD));
   FEATURES.add(new UtilityFeature("Tracers","Depth-aware lines to nearby living entities",FeatureCategory.RENDER));
   FEATURES.add(new UtilityFeature("Entity Distance","Distance labels for nearby entities",FeatureCategory.RENDER));
+  FEATURES.add(new UtilityFeature("Nexra Name Tags","Adds the NEXRA monogram to player name tags",FeatureCategory.RENDER));
+  FEATURES.add(new UtilityFeature("Nexra Cape","Applies the custom violet NEXRA cape to your player",FeatureCategory.RENDER));
   FEATURES.add(new UtilityFeature("Target Highlight","Emphasize entity under crosshair",FeatureCategory.COMBAT));
   FEATURES.add(new OptimizationFeature("FPS Boost","Снижает внутреннюю нагрузку NEXRA и частоту тяжёлых обновлений",OptimizationFeature.Mode.FPS));
   FEATURES.add(new OptimizationFeature("Particle Optimizer","Адаптивный лимит погоды, снега и визуальных частиц",OptimizationFeature.Mode.PARTICLES));
