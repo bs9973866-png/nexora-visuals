@@ -4,6 +4,7 @@ import dev.nexora.client.config.ClientConfig;
 import dev.nexora.client.config.ClientConfig.Element;
 import dev.nexora.client.render.NexoraText;
 import dev.nexora.client.render.UiDraw;
+import dev.nexora.client.theme.NexraBrand;
 import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
@@ -27,7 +28,7 @@ public final class HudEditorScreen extends Screen {
   for(int x=0;x<width;x+=28)c.fill(x,0,x+1,height,0x187A58B5);
   for(int y=0;y<height;y+=28)c.fill(0,y,width,y+1,0x187A58B5);
   int left=18,top=18;UiDraw.rounded(c,left,top,190,205,12,0xF2241640);
-  c.drawText(textRenderer,NexoraText.of("HUD ELEMENTS"),left+13,top+13,0xFFFFF8FF,false);
+  NexraBrand.drawMark(c,left+13,top+12,14,ClientConfig.clickGuiAccent);c.drawText(textRenderer,NexoraText.of("NEXRA HUD ELEMENTS"),left+33,top+13,0xFFFFF8FF,false);
   for(int i=0;i<NAMES.length;i++){int yy=top+39+i*34;boolean on=i==selected;UiDraw.rounded(c,left+8,yy,174,28,7,on?0xFF58347F:0xFF392451);c.drawText(textRenderer,NexoraText.of(NAMES[i]),left+17,yy+9,on?0xFFFFFFFF:0xFFD0BDEB,false);c.fill(left+159,yy+10,left+167,yy+18,ELEMENTS[i].visible?0xFF8BE0B7:0xFF555A66);}
   Element e=current();int x=bx(selected)+e.x,y=by(selected)+e.y;
   c.getMatrices().pushMatrix();c.getMatrices().translate(x,y);c.getMatrices().scale(e.scale*e.widthScale,e.scale*e.heightScale);
