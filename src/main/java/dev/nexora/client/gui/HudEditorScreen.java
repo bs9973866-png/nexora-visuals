@@ -24,7 +24,7 @@ public final class HudEditorScreen extends Screen {
         ctx.fill(x,y+48,x+145,y+76,0xD90B0B10);
         ctx.drawText(textRenderer,"FPS  120   XYZ  0  64  0",x+9,y+58,0xFFEDEDF0,false);
         ctx.fill(12,height-35,Math.min(width-12,330),height-12,0xE6111117);
-        ctx.drawText(textRenderer,"HUD EDITOR  |  DRAG: MOVE   |   ENTER: SAVE   |   ESC: CLOSE",20,height-27,0xFFFFFFFF,false);
+        ctx.drawText(textRenderer,"DRAG: MOVE  |  WHEEL: SCALE  |  SHIFT+WHEEL: OPACITY  |  ENTER: SAVE",20,height-27,0xFFFFFFFF,false);
         super.render(ctx,mouseX,mouseY,delta);
     }
 
@@ -40,7 +40,7 @@ public final class HudEditorScreen extends Screen {
         }
         return super.mouseDragged(mouseX,mouseY,button,deltaX,deltaY);
     }
-    @Override public boolean mouseReleased(Click click) {
+    @Override public boolean mouseScrolled(double mouseX,double mouseY,double horizontalAmount,double verticalAmount) {\n        if(net.minecraft.client.gui.screen.Screen.hasShiftDown()) ClientConfig.hudOpacity=Math.max(0.15f,Math.min(1.0f,ClientConfig.hudOpacity+(float)verticalAmount*0.05f));\n        else ClientConfig.hudScale=Math.max(0.65f,Math.min(1.6f,ClientConfig.hudScale+(float)verticalAmount*0.05f));\n        ClientConfig.save(); return true;\n    }\n    @Override public boolean mouseReleased(Click click) {
         if(click.button()==0){ dragging=false; ClientConfig.save(); return true; }
         return super.mouseReleased(click);
     }
