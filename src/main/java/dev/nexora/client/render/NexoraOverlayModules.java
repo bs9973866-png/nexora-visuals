@@ -22,6 +22,7 @@ public final class NexoraOverlayModules {
   int y=sh-112;
   if(on("Keystrokes")){int x=sw/2-38;key(c,"W",x+26,y,mc.options.forwardKey.isPressed());key(c,"A",x,y+27,mc.options.leftKey.isPressed());key(c,"S",x+26,y+27,mc.options.backKey.isPressed());key(c,"D",x+52,y+27,mc.options.rightKey.isPressed());key(c,"JUMP",x,y+54,mc.options.jumpKey.isPressed(),78);}
   if(on("Armor Status"))panel(c,12,sh-37,"ARMOR  "+mc.player.getArmor());
+  if(on("Saturation")){float sat=mc.player.getHungerManager().getSaturationLevel();float food=mc.player.getHungerManager().getFoodLevel();panel(c,12,sh-133,String.format(java.util.Locale.ROOT,"SATURATION  %.1f  ·  FOOD %d",sat,(int)food));}
   if(on("Potion Status"))panel(c,12,sh-61,"EFFECTS  "+mc.player.getStatusEffects().size());
   if(on("Direction HUD")){float yaw=MathHelper.wrapDegrees(mc.player.getYaw());String dir=yaw>=-45&&yaw<45?"SOUTH":yaw>=45&&yaw<135?"WEST":yaw>=-135&&yaw< -45?"EAST":"NORTH";panel(c,sw/2-43,sh-29,dir+"  "+Math.round(yaw)+"°");}
   if(on("Ping HUD")&&mc.getNetworkHandler()!=null){var e=mc.getNetworkHandler().getPlayerListEntry(mc.player.getUuid());if(e!=null)panel(c,12,sh-85,"PING  "+e.getLatency()+" ms");}

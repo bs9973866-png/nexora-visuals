@@ -78,6 +78,7 @@ public final class FeatureManager {
   FEATURES.add(new CubesFeature());
   FEATURES.add(new WaveFeature());
   FEATURES.add(new HitBubblesFeature());
+  FEATURES.add(new SaturationFeature());
   initialized=true;
   ClientConfig.restoreFeatureStates();
  }

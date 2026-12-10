@@ -76,7 +76,7 @@ Status legend:
 | PingMarker | Pending |
 | PotionHighlight | Implemented in NEXRA — active effect names, levels and remaining time |
 | Prediction | Pending |
-| Saturation | Pending |
+| Saturation | Implemented in NEXRA — live saturation and hunger HUD |
 | Scoreboard | Pending |
 | SeeInvisible | Pending |
 | ShulkerPreview | Pending |
