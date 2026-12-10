@@ -28,6 +28,7 @@ public final class NexoraParticleSystem {
     private static final List<JumpRing> JUMP_RINGS = new ArrayList<>();
     private static final List<RainRipple> RAIN_RIPPLES = new ArrayList<>();
     private static final Map<SnowCell, Float> SNOW_COVER = new ConcurrentHashMap<>();
+    private static final Map<SnowCell, Float> WET_COVER = new ConcurrentHashMap<>();
     private static final DrawStyle[] ACCENT_STYLES = {
             DrawStyle.stroked(0xEFB7A5FF, 1.15f),
             DrawStyle.stroked(0xEFFFFFFF, 0.8f),
@@ -49,6 +50,7 @@ public final class NexoraParticleSystem {
             JUMP_RINGS.clear();
             RAIN_RIPPLES.clear();
             SNOW_COVER.clear();
+            WET_COVER.clear();
             activeWorld = mc.world;
         }
         if (mc.world == null || mc.player == null) return;
@@ -94,11 +96,13 @@ public final class NexoraParticleSystem {
             if (p.life <= 0) it.remove();
         }
         for (Vec3d impact : rainImpacts) {
+            addWetness(impact);
             splash(impact);
             RAIN_RIPPLES.add(new RainRipple(impact.add(0, 0.012, 0), 0.035, 0, 24));
             if (RAIN_RIPPLES.size() > 40) RAIN_RIPPLES.remove(0);
         }
         compactSnowUnderPlayer(mc);
+        if (weatherClock % 24 == 0) decayWetness();
 
         WeatherFeature.Weather weather = FeatureWeatherEnabled()
                 ? WeatherFeature.getWeather() : WeatherFeature.Weather.CLEAR;
@@ -205,8 +209,14 @@ public final class NexoraParticleSystem {
             if (state.isAir() || !state.getFluidState().isEmpty()
                     || state.getCollisionShape(mc.world, support).isEmpty()) continue;
             SnowCell cell = new SnowCell(gx, gz);
-            float growth = 0.024f + (float)random() * 0.020f;
-            SNOW_COVER.put(cell, Math.min(0.48f, SNOW_COVER.getOrDefault(cell, 0f) + growth));
+            float growth = 0.035f + (float)random() * 0.028f;
+            SNOW_COVER.put(cell, Math.min(0.82f, SNOW_COVER.getOrDefault(cell, 0f) + growth));
+            // Snow drifts softly into adjacent cells, creating connected banks rather than isolated tiles.
+            if (random() < 0.24) {
+                int dx = random() < 0.5 ? -1 : 1;
+                SnowCell drift = new SnowCell(gx + dx, gz);
+                SNOW_COVER.merge(drift, 0.008f + (float)random() * 0.012f, (oldDepth, add) -> Math.min(0.82f, oldDepth + add));
+            }
         }
     }
 
@@ -229,6 +239,55 @@ public final class NexoraParticleSystem {
             Float h = SNOW_COVER.get(neighbor);
             if (h != null && h > compressed + 0.035f)
                 SNOW_COVER.put(neighbor, Math.max(compressed + 0.02f, h - 0.0025f));
+        }
+    }
+
+    private static void addWetness(Vec3d impact) {
+        int gx = (int)Math.floor(impact.x * 2.0);
+        int gz = (int)Math.floor(impact.z * 2.0);
+        SnowCell cell = new SnowCell(gx, gz);
+        WET_COVER.merge(cell, 0.22f, (oldValue, add) -> Math.min(1.0f, oldValue + add));
+        // Water spreads into nearby low spots, giving impacts a connected wet sheen.
+        for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) {
+            if (dx == 0 && dz == 0) continue;
+            SnowCell neighbor = new SnowCell(gx + dx, gz + dz);
+            WET_COVER.merge(neighbor, 0.035f, (oldValue, add) -> Math.min(0.72f, oldValue + add));
+        }
+    }
+
+    private static void decayWetness() {
+        WET_COVER.replaceAll((cell, amount) -> Math.max(0.0f, amount - 0.0035f));
+        WET_COVER.entrySet().removeIf(entry -> entry.getValue() <= 0.015f);
+    }
+
+    private static void renderWetGround(MinecraftClient mc) {
+        int px = mc.player.getBlockX(), pz = mc.player.getBlockZ();
+        int minX = (px - 24) * 2, maxX = (px + 24) * 2;
+        int minZ = (pz - 24) * 2, maxZ = (pz + 24) * 2;
+        for (int gx = minX; gx <= maxX; gx++) for (int gz = minZ; gz <= maxZ; gz++) {
+            Float wet = WET_COVER.get(new SnowCell(gx, gz));
+            if (wet == null || wet < 0.035f) continue;
+            double x = gx * 0.5, z = gz * 0.5;
+            int baseY = mc.world.getTopY(Heightmap.Type.MOTION_BLOCKING, (int)Math.floor(x), (int)Math.floor(z));
+            double y = baseY + 0.018;
+            double inset = 0.025 + (1.0 - wet) * 0.07;
+            Vec3d a = new Vec3d(x + inset, y, z + inset);
+            Vec3d b = new Vec3d(x + 0.5 - inset, y, z + inset);
+            Vec3d c = new Vec3d(x + 0.5 - inset, y, z + 0.5 - inset);
+            Vec3d d = new Vec3d(x + inset, y, z + 0.5 - inset);
+            int alpha = (int)(28 + wet * 74);
+            DrawStyle glass = DrawStyle.filledAndStroked((alpha << 24) | 0x003C7892, 0.0f, 0x00FFFFFF);
+            GizmoDrawing.quad(a, b, c, d, glass);
+            // Sparse moving specular streaks suggest a glossy water film without expensive shaders.
+            long hash = (long)gx * 0x9E3779B97F4A7C15L ^ (long)gz * 0xC2B2AE3D27D4EB4FL;
+            if ((hash & 3L) == 0L && wet > 0.16f) {
+                double u = ((hash >>> 8) & 255) / 255.0;
+                double v = ((hash >>> 16) & 255) / 255.0;
+                Vec3d p0 = new Vec3d(x + 0.06 + u * 0.20, y + 0.002, z + 0.08 + v * 0.24);
+                Vec3d p1 = p0.add(0.12 + wet * 0.08, 0.0, 0.012);
+                int shine = (int)(45 + wet * 115) << 24 | 0x00E9FAFF;
+                GizmoDrawing.line(p0, p1, shine, 1.1f);
+            }
         }
     }
 
@@ -359,6 +418,8 @@ public final class NexoraParticleSystem {
             }
         }
         WeatherFeature.Weather weather = WeatherFeature.getWeather();
+        if (FeatureWeatherEnabled() && (weather == WeatherFeature.Weather.RAIN
+                || weather == WeatherFeature.Weather.STORM)) renderWetGround(mc);
         if (FeatureWeatherEnabled() && (weather == WeatherFeature.Weather.SNOW
                 || weather == WeatherFeature.Weather.BLIZZARD)) renderSnowCover(mc);
     }
@@ -382,6 +443,14 @@ public final class NexoraParticleSystem {
             Vec3d c = new Vec3d(x0 + 0.5, y11, z0 + 0.5);
             Vec3d d = new Vec3d(x0, y01, z0 + 0.5);
             GizmoDrawing.quad(a, b, c, d, SNOW_STYLE);
+            // Fine crystalline ridges break up the otherwise uniform snow surface.
+            long grain = (long)gx * 0x9E3779B97F4A7C15L ^ (long)gz * 0xC2B2AE3D27D4EB4FL;
+            if ((grain & 7L) == 0L) {
+                double fx = ((grain >>> 9) & 255) / 255.0;
+                double fz = ((grain >>> 17) & 255) / 255.0;
+                Vec3d glint = new Vec3d(x0 + 0.08 + fx * 0.25, (y00 + y10 + y11 + y01) * 0.25 + 0.006, z0 + 0.08 + fz * 0.25);
+                GizmoDrawing.line(glint, glint.add(0.035, 0.002, 0.018), 0x66FFFFFF, 0.55f);
+            }
             if (snowDepth(gx - 1, gz) + 0.015f < depth)
                 GizmoDrawing.quad(new Vec3d(x0, baseY, z0), new Vec3d(x0, baseY, z0 + 0.5), d, a, SNOW_SIDE_STYLE);
             if (snowDepth(gx + 1, gz) + 0.015f < depth)
