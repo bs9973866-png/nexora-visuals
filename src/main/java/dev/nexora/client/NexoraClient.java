@@ -1,0 +1,40 @@
+package dev.nexora.client;
+
+import dev.nexora.client.config.ClientConfig;
+import dev.nexora.client.feature.FeatureManager;
+import dev.nexora.client.gui.ClickGuiScreen;
+import dev.nexora.client.hud.NexoraHud;
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.minecraft.client.option.KeyBinding;
+import net.minecraft.client.util.InputUtil;
+import org.lwjgl.glfw.GLFW;
+
+public final class NexoraClient implements ClientModInitializer {
+    public static final String MOD_ID = "nexora";
+    private static KeyBinding openGuiKey;
+
+    @Override
+    public void onInitializeClient() {
+        ClientConfig.load();
+        FeatureManager.initialize();
+
+        openGuiKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.nexora.open_gui",
+                InputUtil.Type.KEYSYM,
+                GLFW.GLFW_KEY_RIGHT_SHIFT,
+                "category.nexora"
+        ));
+
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            while (openGuiKey.wasPressed()) {
+                if (client.currentScreen == null) {
+                    client.setScreen(new ClickGuiScreen());
+                }
+            }
+        });
+
+        NexoraHud.register();
+    }
+}
