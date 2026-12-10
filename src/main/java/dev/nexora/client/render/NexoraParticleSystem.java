@@ -103,6 +103,7 @@ public final class NexoraParticleSystem {
         }
         compactSnowUnderPlayer(mc);
         if (weatherClock % 24 == 0) decayWetness();
+        trimWetness(mc.player.getBlockX(), mc.player.getBlockZ());
 
         WeatherFeature.Weather weather = FeatureWeatherEnabled()
                 ? WeatherFeature.getWeather() : WeatherFeature.Weather.CLEAR;
@@ -269,6 +270,14 @@ public final class NexoraParticleSystem {
         WET_COVER.entrySet().removeIf(entry -> entry.getValue() <= 0.015f);
     }
 
+    private static void trimWetness(int playerX, int playerZ) {
+        WET_COVER.keySet().removeIf(cell -> {
+            int dx = Math.floorDiv(cell.x, 2) - playerX;
+            int dz = Math.floorDiv(cell.z, 2) - playerZ;
+            return dx * dx + dz * dz > 64 * 64;
+        });
+    }
+
     private static void renderWetGround(MinecraftClient mc) {
         int px = mc.player.getBlockX(), pz = mc.player.getBlockZ();
         int minX = (px - 24) * 2, maxX = (px + 24) * 2;
@@ -339,7 +348,7 @@ public final class NexoraParticleSystem {
     /** Adds client-only snow slabs to vanilla's movement collision list. */
     public static void appendSnowCollisions(World world, Box sweptBox, List<VoxelShape> shapes) {
         MinecraftClient mc = MinecraftClient.getInstance();
-        if (mc.world == null || !world.getRegistryKey().equals(mc.world.getRegistryKey()) || !FeatureWeatherEnabled()) return;
+        if (mc.world == null || !mc.isInSingleplayer() || !world.getRegistryKey().equals(mc.world.getRegistryKey()) || !FeatureWeatherEnabled()) return;
         WeatherFeature.Weather weather = WeatherFeature.getWeather();
         if (weather != WeatherFeature.Weather.SNOW && weather != WeatherFeature.Weather.BLIZZARD) return;
         int minX = (int)Math.floor(sweptBox.minX * 2.0) - 1;
@@ -449,9 +458,8 @@ public final class NexoraParticleSystem {
                 }
             }
         }
-        WeatherFeature.Weather weather = WeatherFeature.getWeather();
-        if (FeatureWeatherEnabled() && (weather == WeatherFeature.Weather.RAIN
-                || weather == WeatherFeature.Weather.STORM)) renderWetGround(mc);
+        // Wet ground remains visible after the rain stops and dries gradually.
+        if (!WET_COVER.isEmpty()) renderWetGround(mc);
         if (FeatureWeatherEnabled() && (weather == WeatherFeature.Weather.SNOW
                 || weather == WeatherFeature.Weather.BLIZZARD)) renderSnowCover(mc);
     }
