@@ -89,6 +89,7 @@ public final class FeatureManager {
   FEATURES.add(new PredictionFeature());
   FEATURES.add(new EmotionsFeature());
   FEATURES.add(new ItemPhysicFeature());
+  FEATURES.add(new ItemScrollerFeature());
   FEATURES.add(new WorldLinesFeature());
   FEATURES.add(new KillEffectFeature());
   FEATURES.add(new TrailsFeature());

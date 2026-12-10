@@ -16,7 +16,7 @@ Status legend:
 | AutoSwap | Implemented in NEXRA — selects the fastest hotbar tool while mining a targeted block |
 | FastExp | Implemented in NEXRA — live XP level and progress HUD |
 | HealHelper | Implemented in NEXRA — low-health warning with golden-apple inventory count |
-| ItemScroller | Pending |
+| ItemScroller | Implemented in NEXRA — Shift + mouse wheel quick-moves the hovered inventory stack |
 | LockSlot | Implemented in NEXRA — locks the selected hotbar slot until disabled |
 | QuickRespawn | Implemented in NEXRA — one-shot respawn request on the death screen |
 | ShiftTap | Pending |

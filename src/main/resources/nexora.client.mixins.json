@@ -30,7 +30,8 @@
     "FriendLabelsMixin",
     "SeeInvisibleMixin",
     "NoCapsLockMixin",
-    "ItemPhysicMixin"
+    "ItemPhysicMixin",
+    "ItemScrollerMixin"
   ],
   "injectors": {
     "defaultRequire": 1
