@@ -9,7 +9,9 @@
     "FogRendererMixin",
     "EntityCollisionMixin",
     "NexraCapeMixin",
-    "NexraNametagMixin"
+    "NexraNametagMixin",
+    "TitleScreenNexraBrandMixin",
+    "GameMenuScreenNexraBrandMixin"
   ],
   "injectors": {
     "defaultRequire": 1
