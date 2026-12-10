@@ -49,12 +49,12 @@ public final class ClientConfig {
         try{Files.createDirectories(FILE.getParent());Files.writeString(FILE,GSON.toJson(d));}
         catch(IOException e){System.err.println("[NEXORA] Config save failed: "+e.getMessage());}
     }
-    private static void copy(Element a,Element b){if(a==null)return;b.x=a.x;b.y=a.y;b.scale=clamp(a.scale,.5f,2f);b.opacity=clamp(a.opacity,.1f,1f);b.color=a.color;b.visible=a.visible;}
+    private static void copy(Element a,Element b){if(a==null)return;b.x=a.x;b.y=a.y;b.scale=clamp(a.scale,.5f,2f);b.opacity=clamp(a.opacity,.1f,1f);b.color=a.color;b.visible=a.visible;b.widthScale=clamp(a.widthScale,.65f,1.8f);b.heightScale=clamp(a.heightScale,.65f,1.8f);}
     public static float clamp(float v,float min,float max){return Math.max(min,Math.min(max,v));}
     public static final class Element{
-        public int x,y,color;public float scale,opacity;public boolean visible;
+        public int x,y,color;public float scale,opacity,widthScale=1f,heightScale=1f;public boolean visible;
         public Element(int x,int y,float scale,float opacity,int color,boolean visible){this.x=x;this.y=y;this.scale=scale;this.opacity=opacity;this.color=color;this.visible=visible;}
-        public Element copy(){return new Element(x,y,scale,opacity,color,visible);}
+        public Element copy(){Element e=new Element(x,y,scale,opacity,color,visible);e.widthScale=widthScale;e.heightScale=heightScale;return e;}
     }
     private static final class Data{
         boolean hudEnabled=true,clickGuiBlur=true,showFps=true,showCoordinates=false,targetEspEnabled=true,weatherEnabled=false;
