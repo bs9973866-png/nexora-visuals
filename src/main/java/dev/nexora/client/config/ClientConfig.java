@@ -14,13 +14,13 @@ public final class ClientConfig {
     private static final Path FILE=FabricLoader.getInstance().getConfigDir().resolve("nexora.json");
     public static boolean hudEnabled=true,clickGuiBlur=true,showFps=true,showCoordinates=false;
     public static float clickGuiScale=1.0f;
-    public static int clickGuiAccent=0xFFB7A5FF;
+    public static int clickGuiAccent=0xFFE6E8ED;
     public static int appearanceRoundness=12,particleDensity=100;
     public static boolean customParticles=true;
     public static boolean fpsBoost=false, particleOptimizer=false, espOptimizer=false, premiumWeather=true, weatherLite=false, hudMotionReduction=false;
     public static boolean watermarkEnabled=true,islandEnabled=true,targetInfoEnabled=true;
     public static boolean targetEspEnabled=true,weatherEnabled=false;
-    public static int hudAccent=0xFFB7A5FF;
+    public static int hudAccent=0xFFE6E8ED;
     public static float hudScale=1.0f,hudOpacity=0.88f;
     public static int hudX=0,hudY=0;
     public static final Element watermark=new Element(-0,0,1,0.88f,0xFFFFFFFF,true);
@@ -63,7 +63,7 @@ public final class ClientConfig {
         boolean hudEnabled=true,clickGuiBlur=true,showFps=true,showCoordinates=false,targetEspEnabled=true,weatherEnabled=false;
         boolean fpsBoost=false,particleOptimizer=false,espOptimizer=false,premiumWeather=true,weatherLite=false,hudMotionReduction=false;
         boolean watermarkEnabled=true,islandEnabled=true,targetInfoEnabled=true;
-        int hudAccent=0xFFB7A5FF,hudX=0,hudY=0,clickGuiAccent=0xFFB7A5FF,appearanceRoundness=12,particleDensity=100;boolean customParticles=true;float clickGuiScale=1.0f,hudScale=1f,hudOpacity=.88f;
+        int hudAccent=0xFFE6E8ED,hudX=0,hudY=0,clickGuiAccent=0xFFE6E8ED,appearanceRoundness=12,particleDensity=100;boolean customParticles=true;float clickGuiScale=1.0f,hudScale=1f,hudOpacity=.88f;
         Element watermark=new Element(0,0,1,.88f,0xFFFFFFFF,true),island=new Element(0,0,1,.88f,0xFFFFFFFF,true);
         Element targetInfo=new Element(0,0,1,.88f,0xFFFFFFFF,true),coordinates=new Element(0,0,1,.88f,0xFFFFFFFF,false);
         float vmX=0,vmY=0,vmZ=0,vmScale=1,vmRotX=0,vmRotY=0,vmRotZ=0;
