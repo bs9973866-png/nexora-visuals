@@ -5,6 +5,7 @@ import dev.nexora.client.config.ClientConfig;
 import dev.nexora.client.feature.Feature;
 import dev.nexora.client.feature.FeatureCategory;
 import dev.nexora.client.feature.FeatureManager;
+import dev.nexora.client.hud.NexoraToast;
 import dev.nexora.client.feature.impl.ViewModelFeature;
 import dev.nexora.client.feature.impl.WeatherFeature;
 import dev.nexora.client.feature.impl.FogFeature;
@@ -133,12 +134,24 @@ public final class ClickGuiScreen extends Screen {
             int col=row%2,line=row/2,cardX=185+col*207,ry=featureStartY+line*75;
             if(ry+65>H-48)break;
             if(mx>=cardX&&mx<=cardX+196&&my>=ry&&my<=ry+65){
-                if(button==0)f.toggle();
-                else if(f instanceof WeatherFeature)WeatherFeature.cycleWeather();
-                else if(f instanceof FogFeature)FogFeature.cyclePreset();
-                else if(f instanceof SwingAnimationFeature)SwingAnimationFeature.cycleMode();
-                else if(f instanceof WorldTweaksFeature)WorldTweaksFeature.cyclePreset();
-                else if(f instanceof ViewModelFeature)MinecraftClient.getInstance().setScreen(new ViewModelSettingsScreen());
+                if(button==0){
+                    f.toggle();
+                    NexoraToast.show("NEXORA · "+russianName(f.getName()),f.isEnabled()?"Модуль включён":"Модуль выключен");
+                } else if(f instanceof WeatherFeature){
+                    WeatherFeature.cycleWeather();
+                    NexoraToast.show("ПОГОДА", "Режим: "+weatherName(WeatherFeature.getWeather()));
+                } else if(f instanceof FogFeature){
+                    FogFeature.cyclePreset();
+                    NexoraToast.show("АТМОСФЕРА", "Профиль тумана изменён");
+                } else if(f instanceof SwingAnimationFeature){
+                    SwingAnimationFeature.cycleMode();
+                    NexoraToast.show("АНИМАЦИИ", "Стиль взмаха изменён");
+                } else if(f instanceof WorldTweaksFeature){
+                    WorldTweaksFeature.cyclePreset();
+                    NexoraToast.show("МИР", "Профиль атмосферы изменён");
+                } else if(f instanceof ViewModelFeature){
+                    MinecraftClient.getInstance().setScreen(new ViewModelSettingsScreen());
+                }
                 ClientConfig.save();
                 return true;
             }
