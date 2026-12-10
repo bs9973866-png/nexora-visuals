@@ -33,7 +33,7 @@ public final class HudEditorScreen extends Screen {
         UiDraw.rounded(c,0,0,w,h,7,((int)(217*e.opacity)<<24)|0x000B0B10);
         c.fill(0,0,3,h,e.color);c.drawText(textRenderer,NexoraText.of(NAMES[selected]+"  /  PREVIEW"),10,9,e.color,false);c.getMatrices().pop();
         int py=height-68;UiDraw.rounded(c,18,py,width-36,50,8,0xE6101016);
-        c.drawText(textRenderer,NexoraText.of("DRAG: MOVE     WHEEL: SIZE     SHIFT+WHEEL: OPACITY     RIGHT CLICK: SHOW/HIDE"),30,py+10,0xFFFFFFFF,false);
+        c.drawText(textRenderer,NexoraText.of("DRAG: MOVE     WHEEL: SIZE     SHIFT+WHEEL: OPACITY     RIGHT CLICK: SHOW/HIDE     C: COLOR"),30,py+10,0xFFFFFFFF,false);
         c.drawText(textRenderer,NexoraText.of("SELECTED: "+NAMES[selected]+"    SCALE "+String.format(java.util.Locale.ROOT,"%.2f",e.scale)+"    OPACITY "+String.format(java.util.Locale.ROOT,"%.0f%%",e.opacity*100)),30,py+27,0xFFAAAAB2,false);
         super.render(c,mx,my,d);
     }
@@ -51,7 +51,10 @@ public final class HudEditorScreen extends Screen {
     @Override public boolean mouseScrolled(double x,double y,double h,double v){
         Element e=current();if(Screen.hasShiftDown())e.opacity=ClientConfig.clamp(e.opacity+(float)v*.05f,.1f,1f);else e.scale=ClientConfig.clamp(e.scale+(float)v*.05f,.5f,2f);ClientConfig.save();return true;
     }
-    @Override public boolean keyPressed(net.minecraft.client.input.KeyInput input){if(input.key()==256||input.key()==257){ClientConfig.save();close();return true;}return super.keyPressed(input);}
+    @Override public boolean keyPressed(net.minecraft.client.input.KeyInput input){
+        if(input.key()==67){int[] colors={0xFFFFFFFF,0xFFB7A5FF,0xFF7DE2D1,0xFFFFB36B,0xFFFF6F91,0xFF8BB8FF};int n=0;for(int i=0;i<colors.length;i++)if(colors[i]==current().color)n=(i+1)%colors.length;current().color=colors[n];ClientConfig.save();return true;}
+        if(input.key()==256||input.key()==257){ClientConfig.save();close();return true;}return super.keyPressed(input);
+    }
     @Override public boolean shouldPause(){return false;}
     @Override public void close(){ClientConfig.save();super.close();}
 }
