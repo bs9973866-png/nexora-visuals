@@ -68,8 +68,8 @@ All rights reserved unless a license is added by the repository owner.
 ## Interface refresh
 - Rebuilt ClickGUI as a compact graphite / silver liquid-glass control deck with category counts, active-state badges, compact module cards, quick toggles and scrollable module browsing.
 - Left-click toggles a module; right-click opens its settings surface. Existing weather, fog and visual-module behavior remains unchanged.
-- Added a focused module settings panel for non-weather / non-visual modules, including HUD presentation controls and direct access to the HUD Studio.
+- Added focused settings surfaces for non-weather / non-visual modules: HUD scale/opacity and editor access, configurable combat ESP range/line weight, and independent crosshair size.
 - Recomposed the main HUD with matching glass panels, silver status badges, a compact dynamic island, target health bar and coordinate chip.
 - Unified Keystrokes and utility HUD panels with the same glass treatment.
 - Updated HUD Studio and Appearance Studio to share the same visual language.
-- HUD module presentation exposes global size / opacity and the existing per-element position, scale, visibility and color controls in HUD Studio.
+- HUD module presentation exposes global size / opacity and the existing per-element position, scale, visibility and color controls in HUD Studio. ESP range, ESP line weight and crosshair size are persisted in the client config.
