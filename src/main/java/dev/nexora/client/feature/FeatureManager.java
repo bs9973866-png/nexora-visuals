@@ -57,6 +57,7 @@ public final class FeatureManager {
   FEATURES.add(new NoParticlesFeature());
   FEATURES.add(new NoHurtCamFeature());
   FEATURES.add(new NoBobFeature());
+  FEATURES.add(new NoFireOverlayFeature());
   initialized=true;
   ClientConfig.restoreFeatureStates();
  }

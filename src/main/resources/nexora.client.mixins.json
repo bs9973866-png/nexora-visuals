@@ -16,7 +16,8 @@
     "FluidRendererMixin",
     "ParticleManagerMixin",
     "NoHurtCamMixin",
-    "NoBobMixin"
+    "NoBobMixin",
+    "NoFireOverlayMixin"
   ],
   "injectors": {
     "defaultRequire": 1
