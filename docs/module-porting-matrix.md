@@ -74,7 +74,7 @@ Status legend:
 | Optimization | Existing foundation — NEXRA performance controls |
 | Particles | Existing foundation — NEXRA particle system |
 | PingMarker | Pending |
-| PotionHighlight | Pending |
+| PotionHighlight | Implemented in NEXRA — active effect names, levels and remaining time |
 | Prediction | Pending |
 | Saturation | Pending |
 | Scoreboard | Pending |

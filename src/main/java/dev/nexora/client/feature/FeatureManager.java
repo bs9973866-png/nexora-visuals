@@ -44,6 +44,7 @@ public final class FeatureManager {
   FEATURES.add(new HealHelperFeature());
   FEATURES.add(new TntTimerFeature());
   FEATURES.add(new HitRangeFeature());
+  FEATURES.add(new PotionHighlightFeature());
   initialized=true;
   ClientConfig.restoreFeatureStates();
  }
