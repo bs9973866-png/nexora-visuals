@@ -26,7 +26,7 @@ Status legend:
 
 | Source feature | NEXRA status |
 |---|---|
-| Ambience | Pending |
+| Ambience | Implemented in NEXRA — subtle local violet ambience tint |
 | Animations | Existing foundation — animation synchronization exists; parity pending |
 | ArmorDurabilityTag | Implemented in NEXRA — armor piece and durability HUD |
 | ArmorNotifier | Implemented in NEXRA — threshold alerts for equipped armor durability |

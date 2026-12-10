@@ -80,6 +80,7 @@ public final class FeatureManager {
   FEATURES.add(new FriendMarkersFeature());
   FEATURES.add(new ScoreboardFeature());
   FEATURES.add(new ItemHelperFeature());
+  FEATURES.add(new AmbienceFeature());
   FEATURES.add(new WorldLinesFeature());
   FEATURES.add(new KillEffectFeature());
   FEATURES.add(new TrailsFeature());
