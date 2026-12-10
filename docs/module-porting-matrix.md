@@ -61,7 +61,7 @@ Status legend:
 | HitRange | Implemented in NEXRA — live crosshair hit-distance HUD |
 | Hud | Existing foundation — NEXRA HUD and editor |
 | ItemHelper | Implemented in NEXRA — held-item name, count and durability HUD |
-| ItemPhysic | Pending |
+| ItemPhysic | Implemented in NEXRA — stable dropped-item rendering with vanilla bob offset removed |
 | JumpCircle | Existing foundation — jump circles |
 | Karaoke | Pending |
 | KillEffect | Implemented in NEXRA — violet particle burst on client-observed entity death |

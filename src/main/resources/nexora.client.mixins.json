@@ -29,7 +29,8 @@
     "KillEffectMixin",
     "FriendLabelsMixin",
     "SeeInvisibleMixin",
-    "NoCapsLockMixin"
+    "NoCapsLockMixin",
+    "ItemPhysicMixin"
   ],
   "injectors": {
     "defaultRequire": 1
