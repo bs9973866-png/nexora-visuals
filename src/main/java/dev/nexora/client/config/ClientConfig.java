@@ -5,6 +5,10 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonParseException;
 import net.fabricmc.loader.api.FabricLoader;
 import dev.nexora.client.feature.impl.ViewModelFeature;
+import dev.nexora.client.feature.Feature;
+import dev.nexora.client.feature.FeatureManager;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -39,10 +43,18 @@ public final class ClientConfig {
             hudScale=clamp(d.hudScale,.65f,1.6f);hudOpacity=clamp(d.hudOpacity,.15f,1f);hudX=d.hudX;hudY=d.hudY;
             copy(d.watermark,watermark);copy(d.island,island);copy(d.targetInfo,targetInfo);copy(d.coordinates,coordinates);
             ViewModelFeature.setCustom(d.vmX,d.vmY,d.vmZ,d.vmScale,d.vmRotX,d.vmRotY,d.vmRotZ);
+            if (d.featureStates != null) {
+                for (Feature feature : FeatureManager.all()) {
+                    Boolean enabled = d.featureStates.get(feature.getName());
+                    if (enabled != null) feature.setEnabled(enabled);
+                }
+            }
         }catch(IOException|JsonParseException e){System.err.println("[NEXORA] Config load failed: "+e.getMessage());}
     }
     public static void save(){
-        Data d=new Data();d.hudEnabled=hudEnabled;d.clickGuiBlur=clickGuiBlur;d.showFps=showFps;d.showCoordinates=showCoordinates;
+        Data d=new Data();
+        for (Feature feature : FeatureManager.all()) d.featureStates.put(feature.getName(), feature.isEnabled());
+        d.hudEnabled=hudEnabled;d.clickGuiBlur=clickGuiBlur;d.showFps=showFps;d.showCoordinates=showCoordinates;
         d.watermarkEnabled=watermarkEnabled;d.islandEnabled=islandEnabled;d.targetInfoEnabled=targetInfoEnabled;
         d.targetEspEnabled=targetEspEnabled;d.weatherEnabled=weatherEnabled;d.fpsBoost=fpsBoost;d.particleOptimizer=particleOptimizer;d.espOptimizer=espOptimizer;d.premiumWeather=premiumWeather;d.weatherLite=weatherLite;d.hudMotionReduction=hudMotionReduction;d.hudAccent=hudAccent;d.clickGuiScale=clickGuiScale;d.clickGuiAccent=clickGuiAccent;d.appearanceRoundness=appearanceRoundness;d.particleDensity=particleDensity;d.customParticles=customParticles;
         d.hudScale=hudScale;d.hudOpacity=hudOpacity;d.hudX=hudX;d.hudY=hudY;
@@ -66,6 +78,7 @@ public final class ClientConfig {
         int hudAccent=0xFFE6E8ED,hudX=0,hudY=0,clickGuiAccent=0xFFE6E8ED,appearanceRoundness=12,particleDensity=100;boolean customParticles=true;float clickGuiScale=1.0f,hudScale=1f,hudOpacity=.88f;
         Element watermark=new Element(0,0,1,.88f,0xFFFFFFFF,true),island=new Element(0,0,1,.88f,0xFFFFFFFF,true);
         Element targetInfo=new Element(0,0,1,.88f,0xFFFFFFFF,true),coordinates=new Element(0,0,1,.88f,0xFFFFFFFF,false);
+        Map<String, Boolean> featureStates = new LinkedHashMap<>();
         float vmX=0,vmY=0,vmZ=0,vmScale=1,vmRotX=0,vmRotY=0,vmRotZ=0;
     }
 }
