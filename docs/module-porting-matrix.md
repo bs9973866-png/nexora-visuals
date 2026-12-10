@@ -116,13 +116,13 @@ Status legend:
 | FreeFPS | Implemented in NEXRA — raises the local FPS cap and restores the previous setting |
 | Freelook | Pending |
 | FTHelper | Pending — server-specific integration must use authorized public interfaces |
-| Globals | Pending |
+| Globals | Implemented in NEXRA — local dimension, coordinates, biome and player-count HUD |
 | HWHelper | Pending — server-specific integration must use authorized public interfaces |
 | InventoryManager | Pending |
 | Joiner | Pending |
 | Macros | Pending — user-configurable actions only |
 | Mines | Pending — server-specific integration must use authorized public interfaces |
-| NoCapsLock | Pending |
+| NoCapsLock | Implemented in NEXRA — normalizes uppercase characters to lowercase in chat while enabled |
 | PickUpLogger | Implemented in NEXRA — local pickup toast with item name and amount |
 | Protect | Implemented in NEXRA — health, armor and totem status panel with low-health warning |
 | PvPSafe | Implemented in NEXRA — low-health warning when other players are nearby |

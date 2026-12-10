@@ -28,7 +28,8 @@
     "PickupLoggerMixin",
     "KillEffectMixin",
     "FriendLabelsMixin",
-    "SeeInvisibleMixin"
+    "SeeInvisibleMixin",
+    "NoCapsLockMixin"
   ],
   "injectors": {
     "defaultRequire": 1

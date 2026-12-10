@@ -94,6 +94,8 @@ public final class FeatureManager {
   FEATURES.add(new FastExpFeature());
   FEATURES.add(new AspectRatioFeature());
   FEATURES.add(new SeeInvisibleFeature());
+  FEATURES.add(new NoCapsLockFeature());
+  FEATURES.add(new GlobalsFeature());
   initialized=true;
   ClientConfig.restoreFeatureStates();
  }
