@@ -40,7 +40,14 @@ public final class HudEditorScreen extends Screen {
     @Override public boolean mouseClicked(Click click,boolean doubled){
         double mx=click.x(),my=click.y();
         if(mx>=26&&mx<=200&&my>=56&&my<=180){int i=(int)((my-56)/31);if(i>=0&&i<4){selected=i;return true;}}
-        if(click.button()==1){current().visible=!current().visible;ClientConfig.save();return true;}
+        if(click.button()==1){
+            current().visible=!current().visible;
+            if(selected==0)ClientConfig.watermarkEnabled=current().visible;
+            if(selected==1)ClientConfig.islandEnabled=current().visible;
+            if(selected==2)ClientConfig.targetInfoEnabled=current().visible;
+            if(selected==3)ClientConfig.showCoordinates=current().visible;
+            ClientConfig.save();return true;
+        }
         if(click.button()==0){dragging=true;lastX=mx;lastY=my;return true;}
         return super.mouseClicked(click,doubled);
     }
