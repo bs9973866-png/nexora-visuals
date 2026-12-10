@@ -29,9 +29,9 @@ public final class HudEditorScreen extends Screen {
         for(int i=0;i<NAMES.length;i++){int y=top+38+i*31;boolean on=i==selected;UiDraw.rounded(c,left+8,y,174,25,6,on?0xFF33303F:0xFF19191F);c.drawText(textRenderer,NexoraText.of(NAMES[i]),left+17,y+8,on?0xFFFFFFFF:0xFFAAAAAF,false);c.fill(left+160,y+9,left+168,y+17,ELEMENTS[i].visible?0xFF9CE6C0:0xFF55555B);}
         Element e=current();int x=bx(selected)+e.x,y=by(selected)+e.y;
         int w=selected==2?140:selected==3?138:selected==1?110:112,h=selected==2?46:27;
-        c.getMatrices().push();c.getMatrices().translate(x,y,0);c.getMatrices().scale(e.scale,e.scale,1);
+        c.getMatrices().pushMatrix();c.getMatrices().translate(x,y);c.getMatrices().scale(e.scale,e.scale);
         UiDraw.rounded(c,0,0,w,h,7,((int)(217*e.opacity)<<24)|0x000B0B10);
-        c.fill(0,0,3,h,e.color);c.drawText(textRenderer,NexoraText.of(NAMES[selected]+"  /  PREVIEW"),10,9,e.color,false);c.getMatrices().pop();
+        c.fill(0,0,3,h,e.color);c.drawText(textRenderer,NexoraText.of(NAMES[selected]+"  /  PREVIEW"),10,9,e.color,false);c.getMatrices().popMatrix();
         int py=height-68;UiDraw.rounded(c,18,py,width-36,50,8,0xE6101016);
         c.drawText(textRenderer,NexoraText.of("DRAG: MOVE     WHEEL: SIZE     SHIFT+WHEEL: OPACITY     RIGHT CLICK: SHOW/HIDE     C: COLOR"),30,py+10,0xFFFFFFFF,false);
         c.drawText(textRenderer,NexoraText.of("SELECTED: "+NAMES[selected]+"    SCALE "+String.format(java.util.Locale.ROOT,"%.2f",e.scale)+"    OPACITY "+String.format(java.util.Locale.ROOT,"%.0f%%",e.opacity*100)),30,py+27,0xFFAAAAB2,false);
@@ -51,12 +51,13 @@ public final class HudEditorScreen extends Screen {
         if(click.button()==0){dragging=true;lastX=mx;lastY=my;return true;}
         return super.mouseClicked(click,doubled);
     }
-    @Override public boolean mouseDragged(double x,double y,int button,double dx,double dy){
-        if(dragging&&button==0){current().x+=(int)Math.round(x-lastX);current().y+=(int)Math.round(y-lastY);lastX=x;lastY=y;return true;}return super.mouseDragged(x,y,button,dx,dy);
+    @Override public boolean mouseDragged(Click click,double dx,double dy){
+        double x=click.x(),y=click.y();
+        if(dragging&&click.button()==0){current().x+=(int)Math.round(x-lastX);current().y+=(int)Math.round(y-lastY);lastX=x;lastY=y;return true;}return super.mouseDragged(click,dx,dy);
     }
     @Override public boolean mouseReleased(Click click){if(click.button()==0){dragging=false;ClientConfig.save();return true;}return super.mouseReleased(click);}
     @Override public boolean mouseScrolled(double x,double y,double h,double v){
-        Element e=current();if(Screen.hasShiftDown())e.opacity=ClientConfig.clamp(e.opacity+(float)v*.05f,.1f,1f);else e.scale=ClientConfig.clamp(e.scale+(float)v*.05f,.5f,2f);ClientConfig.save();return true;
+        Element e=current();if(net.minecraft.client.MinecraftClient.getInstance().options.sneakKey.isPressed())e.opacity=ClientConfig.clamp(e.opacity+(float)v*.05f,.1f,1f);else e.scale=ClientConfig.clamp(e.scale+(float)v*.05f,.5f,2f);ClientConfig.save();return true;
     }
     @Override public boolean keyPressed(net.minecraft.client.input.KeyInput input){
         if(input.key()==67){int[] colors={0xFFFFFFFF,0xFFB7A5FF,0xFF7DE2D1,0xFFFFB36B,0xFFFF6F91,0xFF8BB8FF};int n=0;for(int i=0;i<colors.length;i++)if(colors[i]==current().color)n=(i+1)%colors.length;current().color=colors[n];ClientConfig.save();return true;}
