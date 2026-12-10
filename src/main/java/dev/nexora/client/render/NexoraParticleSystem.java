@@ -280,51 +280,54 @@ public final class NexoraParticleSystem {
 
     private static void renderWetGround(MinecraftClient mc) {
         int px = mc.player.getBlockX(), pz = mc.player.getBlockZ();
-        int minX = (px - 24) * 2, maxX = (px + 24) * 2;
-        int minZ = (pz - 24) * 2, maxZ = (pz + 24) * 2;
-        for (int gx = minX; gx <= maxX; gx++) for (int gz = minZ; gz <= maxZ; gz++) {
-            Float wet = WET_COVER.get(new SnowCell(gx, gz));
-            if (wet == null || wet < 0.035f) continue;
-            double x = gx * 0.5, z = gz * 0.5;
-            int baseY = mc.world.getTopY(Heightmap.Type.MOTION_BLOCKING, (int)Math.floor(x), (int)Math.floor(z));
+        // Iterate only wet cells; never scan a large empty square every rendered frame.
+        for (var entry : WET_COVER.entrySet()) {
+            SnowCell cell = entry.getKey();
+            int bx = Math.floorDiv(cell.x, 2), bz = Math.floorDiv(cell.z, 2);
+            if (Math.abs(bx - px) > 24 || Math.abs(bz - pz) > 24) continue;
+            float wet = entry.getValue();
+            if (wet < 0.035f) continue;
+            double x = cell.x * 0.5, z = cell.z * 0.5;
+            int baseY = mc.world.getTopY(Heightmap.Type.MOTION_BLOCKING,
+                    (int)Math.floor(x), (int)Math.floor(z));
             double y = baseY + 0.024;
-            double inset = 0.025 + (1.0 - wet) * 0.07;
-            float north = WET_COVER.getOrDefault(new SnowCell(gx, gz - 1), 0f);
-            float south = WET_COVER.getOrDefault(new SnowCell(gx, gz + 1), 0f);
-            float west = WET_COVER.getOrDefault(new SnowCell(gx - 1, gz), 0f);
-            float east = WET_COVER.getOrDefault(new SnowCell(gx + 1, gz), 0f);
-            double nInset = inset + Math.max(0, 0.12 - north * 0.12);
-            double sInset = inset + Math.max(0, 0.12 - south * 0.12);
-            double wInset = inset + Math.max(0, 0.12 - west * 0.12);
-            double eInset = inset + Math.max(0, 0.12 - east * 0.12);
-            // An octagonal pool silhouette avoids the checkerboard look of square wet decals.
+            float north = WET_COVER.getOrDefault(new SnowCell(cell.x, cell.z - 1), 0f);
+            float south = WET_COVER.getOrDefault(new SnowCell(cell.x, cell.z + 1), 0f);
+            float west = WET_COVER.getOrDefault(new SnowCell(cell.x - 1, cell.z), 0f);
+            float east = WET_COVER.getOrDefault(new SnowCell(cell.x + 1, cell.z), 0f);
+            double inset = 0.012 + (1.0 - wet) * 0.035;
+            double rx = Math.max(0.10, 0.25 - inset - Math.max(0, 0.10 - Math.min(north, south) * 0.10));
+            double rz = Math.max(0.10, 0.25 - inset - Math.max(0, 0.10 - Math.min(west, east) * 0.10));
             double cx = x + 0.25, cz = z + 0.25;
-            double rx = Math.max(0.07, 0.25 - (wInset + eInset) * 0.5);
-            double rz = Math.max(0.07, 0.25 - (nInset + sInset) * 0.5);
             Vec3d center = new Vec3d(cx, y, cz);
-            Vec3d[] rim = new Vec3d[8];
+            Vec3d[] rim = new Vec3d[12];
             for (int i = 0; i < rim.length; i++) {
                 double angle = Math.PI * 2.0 * i / rim.length;
-                rim[i] = new Vec3d(cx + Math.cos(angle) * rx, y, cz + Math.sin(angle) * rz);
+                double organic = 0.94 + 0.06 * Math.sin(angle * 3.0 + cell.x * 0.37 + cell.z * 0.19);
+                rim[i] = new Vec3d(cx + Math.cos(angle) * rx * organic, y,
+                        cz + Math.sin(angle) * rz * organic);
             }
             int alpha = (int)(34 + wet * 96);
-            DrawStyle glass = DrawStyle.filledAndStroked((alpha << 24) | 0x002B5268, 0.0f, 0x00FFFFFF);
+            DrawStyle water = DrawStyle.filledAndStroked((alpha << 24) | 0x002B5268, 0.0f, 0x00FFFFFF);
             for (int i = 0; i < rim.length; i++) {
-                Vec3d next = rim[(i + 1) % rim.length];
-                GizmoDrawing.quad(center, rim[i], next, center, glass);
+                GizmoDrawing.quad(center, rim[i], rim[(i + 1) % rim.length], center, water);
             }
-            // Layered, low-amplitude highlights make the wet film read as a reflective surface.
-            double wave = Math.sin((weatherClock * 0.045) + gx * 0.31 + gz * 0.23) * 0.008;
-            Vec3d waveA = new Vec3d(x + 0.08, y + 0.003, z + 0.18 + wave);
-            Vec3d waveB = new Vec3d(x + 0.42, y + 0.003, z + 0.18 - wave);
-            int waveAlpha = (int)(wet * 90);
-            if (waveAlpha > 8) GizmoDrawing.line(waveA, waveB, (waveAlpha << 24) | 0x00C9F4FF, 0.8f);
-            // Sparse moving specular streaks suggest a glossy water film without expensive shaders.
-            long hash = (long)gx * 0x9E3779B97F4A7C15L ^ (long)gz * 0xC2B2AE3D27D4EB4FL;
+
+            // Broken, moving specular glints read as reflections without a costly full-screen pass.
+            double phase = weatherClock * 0.045 + cell.x * 0.31 + cell.z * 0.23;
+            double wave = Math.sin(phase) * 0.008;
+            Vec3d glintA = new Vec3d(x + 0.07, y + 0.003, z + 0.18 + wave);
+            Vec3d glintB = new Vec3d(x + 0.43, y + 0.003, z + 0.18 - wave);
+            int glintAlpha = (int)(wet * 90);
+            if (glintAlpha > 8)
+                GizmoDrawing.line(glintA, glintB, (glintAlpha << 24) | 0x00DDF7FF, 0.75f);
+            long hash = (long)cell.x * 0x9E3779B97F4A7C15L
+                    ^ (long)cell.z * 0xC2B2AE3D27D4EB4FL;
             if ((hash & 1L) == 0L && wet > 0.12f) {
                 double u = ((hash >>> 8) & 255) / 255.0;
                 double v = ((hash >>> 16) & 255) / 255.0;
-                Vec3d p0 = new Vec3d(x + 0.06 + u * 0.20, y + 0.002, z + 0.08 + v * 0.24);
+                Vec3d p0 = new Vec3d(x + 0.06 + u * 0.20, y + 0.002,
+                        z + 0.08 + v * 0.24);
                 Vec3d p1 = p0.add(0.12 + wet * 0.08, 0.0, 0.012);
                 int shine = (int)(55 + wet * 130) << 24 | 0x00F4FCFF;
                 GizmoDrawing.line(p0, p1, shine, 1.1f);
