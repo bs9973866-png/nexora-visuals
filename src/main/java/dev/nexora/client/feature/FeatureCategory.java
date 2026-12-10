@@ -5,6 +5,7 @@ public enum FeatureCategory {
     VISUALS("Визуалы"),
     HUD("Интерфейс"),
     RENDER("Рендер"),
+    COSMETICS("Косметика"),
     SETTINGS("Настройки");
     private final String title;
     FeatureCategory(String title) { this.title = title; }
