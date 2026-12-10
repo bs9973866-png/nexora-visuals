@@ -4,7 +4,8 @@ import net.minecraft.client.gui.Click;import net.minecraft.client.gui.DrawContex
 /** Global appearance controls wired to live render settings. */
 public final class AppearanceScreen extends Screen {
  private int page;private final Screen parent;private static final int[] COLORS={0xFFB7A5FF,0xFF71D6C2,0xFF78A9FF,0xFFFFA86B,0xFFFF7EAA,0xFFE6D879};
- public AppearanceScreen(){this(null);}\n public AppearanceScreen(Screen parent){super(Text.literal("NEXORA APPEARANCE"));this.parent=parent;}
+ public AppearanceScreen(){this(null);}
+ public AppearanceScreen(Screen parent){super(Text.literal("NEXORA APPEARANCE"));this.parent=parent;}
  @Override public void render(DrawContext c,int mx,int my,float d){c.fill(0,0,width,height,0xC9000000);int w=500,h=330,x=(width-w)/2,y=(height-h)/2;UiDraw.rounded(c,x,y,w,h,18,0xF20D1017);UiDraw.outline(c,x,y,w,h,0x44FFFFFF);
   c.drawText(textRenderer,NexoraText.of("APPEARANCE STUDIO"),x+22,y+19,0xFFF5F4FC,false);c.drawText(textRenderer,NexoraText.of("Tune the NEXORA interface"),x+22,y+38,0xFF9296A5,false);
   String[] tabs={"INTERFACE","HUD","EFFECTS"};for(int i=0;i<3;i++){int tx=x+22+i*145;UiDraw.rounded(c,tx,y+67,133,28,8,page==i?0xFF302C40:0xFF191D26);c.drawText(textRenderer,NexoraText.of(tabs[i]),tx+14,y+77,page==i?ClientConfig.clickGuiAccent:0xFF9BA0AE,false);}
