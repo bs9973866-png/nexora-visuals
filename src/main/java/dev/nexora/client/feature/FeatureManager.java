@@ -1,6 +1,7 @@
 package dev.nexora.client.feature;
 import dev.nexora.client.feature.impl.*;
 import java.util.*;
+import dev.nexora.client.config.ClientConfig;
 public final class FeatureManager {
  private static final List<Feature> FEATURES=new ArrayList<>();
  private static boolean initialized;
@@ -33,7 +34,9 @@ public final class FeatureManager {
   FEATURES.add(new OptimizationFeature("Weather Lite","Снижает плотность осадков и детализацию снежного покрова",OptimizationFeature.Mode.WEATHER));
   FEATURES.add(new OptimizationFeature("HUD Motion Reduction","Убирает необязательную анимацию интерфейса",OptimizationFeature.Mode.HUD));
   initialized=true;
+  ClientConfig.restoreFeatureStates();
  }
+ public static boolean isInitialized(){return initialized;}
  public static List<Feature> all(){return Collections.unmodifiableList(FEATURES);}
  public static List<Feature> byCategory(FeatureCategory category){return FEATURES.stream().filter(f->f.getCategory()==category).toList();}
  public static Optional<Feature> find(String name){return FEATURES.stream().filter(f->f.getName().equalsIgnoreCase(name)).findFirst();}
