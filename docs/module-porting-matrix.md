@@ -36,7 +36,7 @@ Status legend:
 | ChangeHand | Implemented in NEXRA — temporarily switches the main hand to left and restores the prior setting |
 | ClickGui | Existing foundation — NEXRA Click GUI |
 | Cooldowns | Implemented in NEXRA — live attack cooldown percentage HUD |
-| Cosmetics | Existing foundation — NEXRA cape, hat, halo, orbitals, custom model and name tags; full catalogue/parity pending |
+| Cosmetics | Existing foundation — NEXRA cape and name tags; catalogue pending |
 | Crosshair | Existing foundation — NEXRA custom crosshair |
 | Cubes | Implemented in NEXRA — floating 3D accent cubes around the local player |
 | CustomHand | Existing foundation — view-model controls; parity pending |
@@ -55,8 +55,6 @@ Status legend:
 | GuiCustomized | Existing foundation — NEXRA theme and appearance settings |
 | Hands | Existing foundation — view-model controls |
 | Hats | Implemented in NEXRA — original violet 3D top-hat cosmetic above the local player |
-| Halo | Implemented in NEXRA — original floating violet/gold halo cosmetic |
-| Orbitals | Implemented in NEXRA — animated violet orbital rings around the local player |
 | HitBubbles | Implemented in NEXRA — small violet burst at player-initiated entity attacks |
 | HitColor | Implemented in NEXRA — changes the custom crosshair accent when targeting an entity |
 | HitCounter | Implemented in NEXRA — local counter for player-initiated entity attacks |
@@ -93,7 +91,7 @@ Status legend:
 | ViewModel | Existing foundation — NEXRA view-model controls |
 | Wave | Implemented in NEXRA — periodic expanding ground wave rings |
 | WorldLines | Implemented in NEXRA — world-space lines from the player to saved local markers |
-| WorldLyrics | Pending |
+| WorldLyrics | Implemented in NEXRA — timed user-supplied lyric text overlay; no bundled lyrics or audio |
 | Zoom | Implemented in NEXRA — reversible client FOV zoom with restoration |
 
 ## Miscellaneous and server utilities (32)

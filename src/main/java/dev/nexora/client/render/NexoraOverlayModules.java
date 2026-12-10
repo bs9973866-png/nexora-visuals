@@ -2,6 +2,7 @@ package dev.nexora.client.render;
 import dev.nexora.client.feature.Feature;
 import dev.nexora.client.feature.FeatureManager;
 import dev.nexora.client.speech.NexraSpeechBubbleManager;
+import dev.nexora.client.lyrics.NexraLyricsManager;
 import dev.nexora.client.feature.impl.WeatherFeature;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.MinecraftClient;
@@ -58,6 +59,7 @@ public final class NexoraOverlayModules {
   if(on("Fast EXP")){int level=mc.player.experienceLevel;int progress=Math.round(mc.player.experienceProgress*100f);panel(c,sw/2-55,sh-30,"XP  "+level+"  ·  "+progress+"%");}
   if(on("Aspect Ratio")){float current=(float)sw/sh;float target=16f/9f;if(current>target){int visible=(int)(sh*target);int bar=(sw-visible)/2;c.fill(0,0,bar,sh,0xFF000000);c.fill(sw-bar,0,sw,sh,0xFF000000);}else if(current<target){int visible=(int)(sw/target);int bar=(sh-visible)/2;c.fill(0,0,sw,bar,0xFF000000);c.fill(0,sh-bar,sw,sh,0xFF000000);}}
   NexraSpeechBubbleManager.render(c);
+  NexraLyricsManager.render(c);
   if(on("Protect")){int totems=0;for(int i=0;i<mc.player.getInventory().size();i++){var st=mc.player.getInventory().getStack(i);if(st.isOf(Items.TOTEM_OF_UNDYING))totems+=st.getCount();}float hp=mc.player.getHealth();String alert=hp<=8f?"  ·  LOW HP":" ";panel(c,12,12,"PROTECT  ·  HP "+Math.round(hp)+"  ·  ARMOR "+mc.player.getArmor()+"  ·  TOTEMS "+totems+alert);}
  }
  private static void fpsGraph(DrawContext c,int x,int y,int w,int h,MinecraftClient mc){if(++historyClock%3==0){FPS_HISTORY.addLast(mc.getCurrentFps());while(FPS_HISTORY.size()>w/2)FPS_HISTORY.removeFirst();}UiDraw.rounded(c,x-6,y-6,w+12,h+12,7,0xB9211438);int i=0;for(int fps:FPS_HISTORY){int bh=Math.max(2,Math.min(h,(int)(fps/240f*h)));c.fill(x+i*2,y+h-bh,x+i*2+1,y+h,0xFFB7A5FF);i++;}c.drawText(mc.textRenderer,NexoraText.of("FPS "+mc.getCurrentFps()),x,y-3,0xFFFFFFFF,false);}

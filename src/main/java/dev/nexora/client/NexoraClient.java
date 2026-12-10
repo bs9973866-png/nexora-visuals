@@ -21,6 +21,7 @@ import dev.nexora.client.emote.NexraEmoteManager;
 import dev.nexora.client.chat.NexraChatHelper;
 import dev.nexora.client.macro.NexraMacroManager;
 import dev.nexora.client.speech.NexraSpeechBubbleManager;
+import dev.nexora.client.lyrics.NexraLyricsManager;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
@@ -98,5 +99,6 @@ public final class NexoraClient implements ClientModInitializer {
         NexraChatHelper.register();
         NexraMacroManager.register();
         NexraSpeechBubbleManager.register();
+        NexraLyricsManager.register();
     }
 }
