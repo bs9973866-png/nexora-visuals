@@ -169,7 +169,7 @@ public final class ClickGuiScreen extends Screen {
                         NexoraToast.show("МИР", "Профиль атмосферы изменён");
                     } else if (feature instanceof ViewModelFeature) {
                         MinecraftClient.getInstance().setScreen(new ViewModelSettingsScreen());
-                    } else if (selected != FeatureCategory.VISUALS) {
+                    } else if (selected != FeatureCategory.VISUALS && !feature.getName().equals("Weather HUD")) {
                         MinecraftClient.getInstance().setScreen(new ModuleSettingsScreen(this, feature));
                     }
                     ClientConfig.save();
