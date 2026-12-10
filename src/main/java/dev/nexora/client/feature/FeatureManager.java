@@ -8,6 +8,7 @@ import dev.nexora.client.feature.impl.HudFeature;
 import dev.nexora.client.feature.impl.TargetInfoFeature;
 import dev.nexora.client.feature.impl.TargetEspFeature;
 import dev.nexora.client.feature.impl.WatermarkFeature;
+import dev.nexora.client.feature.impl.WeatherFeature;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -27,6 +28,7 @@ public final class FeatureManager {
   FEATURES.add(new WatermarkFeature());
   FEATURES.add(new DynamicIslandFeature());
   FEATURES.add(new ChamParticlesFeature());
+  FEATURES.add(new WeatherFeature());
   initialized=true;
  }
  public static List<Feature> all(){return Collections.unmodifiableList(FEATURES);}
