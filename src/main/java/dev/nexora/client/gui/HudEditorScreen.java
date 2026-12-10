@@ -66,7 +66,7 @@ public final class HudEditorScreen extends Screen {
  @Override public boolean mouseReleased(Click click){if(click.button()==0){dragging=false;ClientConfig.save();return true;}return super.mouseReleased(click);}
  @Override public boolean mouseScrolled(double x,double y,double h,double v){Element e=current();if(net.minecraft.client.MinecraftClient.getInstance().options.sneakKey.isPressed())e.opacity=ClientConfig.clamp(e.opacity+(float)v*.05f,.1f,1f);else e.scale=ClientConfig.clamp(e.scale+(float)v*.05f,.5f,2f);ClientConfig.save();return true;}
  @Override public boolean keyPressed(net.minecraft.client.input.KeyInput input){
-  int key=input.key();Element e=current();int nudge=input.hasShift()?10:2;
+  int key=input.key();Element e=current();int nudge=(input.modifiers() & GLFW.GLFW_MOD_SHIFT)!=0?10:2;
   if(key==GLFW.GLFW_KEY_LEFT){e.x-=nudge;}
   else if(key==GLFW.GLFW_KEY_RIGHT){e.x+=nudge;}
   else if(key==GLFW.GLFW_KEY_UP){e.y-=nudge;}
