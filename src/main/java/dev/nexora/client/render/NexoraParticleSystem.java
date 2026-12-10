@@ -288,13 +288,22 @@ public final class NexoraParticleSystem {
             double sInset = inset + Math.max(0, 0.12 - south * 0.12);
             double wInset = inset + Math.max(0, 0.12 - west * 0.12);
             double eInset = inset + Math.max(0, 0.12 - east * 0.12);
-            Vec3d a = new Vec3d(x + wInset, y, z + nInset);
-            Vec3d b = new Vec3d(x + 0.5 - eInset, y, z + nInset);
-            Vec3d c = new Vec3d(x + 0.5 - eInset, y, z + 0.5 - sInset);
-            Vec3d d = new Vec3d(x + wInset, y, z + 0.5 - sInset);
-            int alpha = (int)(28 + wet * 74);
+            // An octagonal pool silhouette avoids the checkerboard look of square wet decals.
+            double cx = x + 0.25, cz = z + 0.25;
+            double rx = Math.max(0.07, 0.25 - (wInset + eInset) * 0.5);
+            double rz = Math.max(0.07, 0.25 - (nInset + sInset) * 0.5);
+            Vec3d center = new Vec3d(cx, y, cz);
+            Vec3d[] rim = new Vec3d[8];
+            for (int i = 0; i < rim.length; i++) {
+                double angle = Math.PI * 2.0 * i / rim.length;
+                rim[i] = new Vec3d(cx + Math.cos(angle) * rx, y, cz + Math.sin(angle) * rz);
+            }
+            int alpha = (int)(24 + wet * 82);
             DrawStyle glass = DrawStyle.filledAndStroked((alpha << 24) | 0x003C7892, 0.0f, 0x00FFFFFF);
-            GizmoDrawing.quad(a, b, c, d, glass);
+            for (int i = 0; i < rim.length; i++) {
+                Vec3d next = rim[(i + 1) % rim.length];
+                GizmoDrawing.quad(center, rim[i], next, center, glass);
+            }
             // Layered, low-amplitude highlights make the wet film read as a reflective surface.
             double wave = Math.sin((weatherClock * 0.08) + gx * 0.71 + gz * 0.39) * 0.012;
             Vec3d waveA = new Vec3d(x + 0.08, y + 0.003, z + 0.18 + wave);
@@ -360,8 +369,13 @@ public final class NexoraParticleSystem {
     }
 
     private static double smoothedSnowCorner(MinecraftClient mc, int gx, int gz) {
-        return (snowTopY(mc, gx - 1, gz - 1) + snowTopY(mc, gx, gz - 1)
-                + snowTopY(mc, gx - 1, gz) + snowTopY(mc, gx, gz)) * 0.25;
+        // A wider weighted neighborhood removes hard half-block steps while retaining broad drifts.
+        double center = snowTopY(mc, gx, gz) * 4.0;
+        double cardinal = snowTopY(mc, gx - 1, gz) + snowTopY(mc, gx + 1, gz)
+                + snowTopY(mc, gx, gz - 1) + snowTopY(mc, gx, gz + 1);
+        double diagonal = snowTopY(mc, gx - 1, gz - 1) + snowTopY(mc, gx + 1, gz - 1)
+                + snowTopY(mc, gx - 1, gz + 1) + snowTopY(mc, gx + 1, gz + 1);
+        return (center + cardinal * 0.5 + diagonal * 0.25) / 7.0;
     }
 
     private static void add(WorldParticle p) {
