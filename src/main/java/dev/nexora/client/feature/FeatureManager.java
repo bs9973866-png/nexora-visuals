@@ -34,6 +34,7 @@ public final class FeatureManager {
   FEATURES.add(new OptimizationFeature("ESP Optimizer","Кэширование и уменьшение радиуса ESP для стабильного FPS",OptimizationFeature.Mode.ESP));
   FEATURES.add(new OptimizationFeature("Weather Lite","Снижает плотность осадков и детализацию снежного покрова",OptimizationFeature.Mode.WEATHER));
   FEATURES.add(new OptimizationFeature("HUD Motion Reduction","Убирает необязательную анимацию интерфейса",OptimizationFeature.Mode.HUD));
+  FEATURES.add(new AutoSprintFeature());
   initialized=true;
   ClientConfig.restoreFeatureStates();
  }
@@ -42,7 +43,7 @@ public final class FeatureManager {
  public static List<Feature> byCategory(FeatureCategory category){return FEATURES.stream().filter(f->f.getCategory()==category).toList();}
  public static Optional<Feature> find(String name){return FEATURES.stream().filter(f->f.getName().equalsIgnoreCase(name)).findFirst();}
  public static void tick(){
-  find("ChamParticles").filter(ChamParticlesFeature.class::isInstance).map(ChamParticlesFeature.class::cast).ifPresent(ChamParticlesFeature::tick);
+  find("Auto Sprint").filter(AutoSprintFeature.class::isInstance).map(AutoSprintFeature.class::cast).filter(Feature::isEnabled).ifPresent(AutoSprintFeature::tick);\n  find("ChamParticles").filter(ChamParticlesFeature.class::isInstance).map(ChamParticlesFeature.class::cast).ifPresent(ChamParticlesFeature::tick);
   find("Jump Circles").filter(JumpCirclesFeature.class::isInstance).map(JumpCirclesFeature.class::cast).ifPresent(JumpCirclesFeature::tick);
   if(find("World Tweaks").map(Feature::isEnabled).orElse(false))WorldTweaksFeature.apply();
  }
