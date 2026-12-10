@@ -53,6 +53,9 @@ public final class NexoraParticleSystem {
             if (ring.age >= ring.maxAge) rings.remove();
         }
 
+        // Never append to PARTICLES while its iterator is active: rain impacts
+        // are collected and their splash particles are spawned after iteration.
+        List<Vec3d> rainImpacts = new ArrayList<>();
         Iterator<WorldParticle> it = PARTICLES.iterator();
         while (it.hasNext()) {
             WorldParticle p = it.next();
@@ -60,16 +63,18 @@ public final class NexoraParticleSystem {
             p.life--;
 
             if (p.kind == Kind.RAIN) {
+                BlockPos particlePos = BlockPos.ofFloored(p.position);
                 int ground = mc.world.getTopY(Heightmap.Type.MOTION_BLOCKING,
-                        BlockPos.ofFloored(p.position).getX(), BlockPos.ofFloored(p.position).getZ());
+                        particlePos.getX(), particlePos.getZ());
                 if (p.position.y <= ground + 0.04) {
-                    splash(p.position);
+                    rainImpacts.add(p.position);
                     it.remove();
                     continue;
                 }
             }
             if (p.life <= 0) it.remove();
         }
+        for (Vec3d impact : rainImpacts) splash(impact);
 
         WeatherFeature.Weather weather = FeatureWeatherEnabled()
                 ? WeatherFeature.getWeather() : WeatherFeature.Weather.CLEAR;
