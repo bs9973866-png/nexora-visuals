@@ -4,6 +4,9 @@ import dev.nexora.client.config.ClientConfig;
 import dev.nexora.client.feature.Feature;
 import dev.nexora.client.feature.FeatureCategory;
 import dev.nexora.client.feature.FeatureManager;
+import dev.nexora.client.feature.impl.WeatherFeature;
+import dev.nexora.client.feature.impl.WorldTweaksFeature;
+import dev.nexora.client.feature.impl.ViewModelFeature;
 import dev.nexora.client.render.UiDraw;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.Click;
@@ -45,6 +48,7 @@ public final class ClickGuiScreen extends Screen {
   int contentX=x+150;
   context.drawText(textRenderer,selected.title().toUpperCase(),contentX,y+60,0xFFFFFFFF,false);
   context.drawText(textRenderer,"VISUAL CONTROL CENTER",contentX,y+75,0xFF777780,false);
+  context.drawText(textRenderer,"LMB  ENABLE     RMB  OPTIONS",contentX+130,y+75,0xFF66666E,false);
   featureStartY=y+103;
   int row=0;
   for(Feature feature:FeatureManager.byCategory(selected)){
@@ -66,7 +70,7 @@ public final class ClickGuiScreen extends Screen {
  @Override public boolean mouseClicked(Click click,boolean doubled){
   double mouseX=click.x(),mouseY=click.y();
   int button=click.button();
-  if(button!=0)return super.mouseClicked(click,doubled);
+  if(button!=0 && button!=1)return super.mouseClicked(click,doubled);
   int sideX=panelLeft+13,sideY=panelTop+57,index=0;
   for(FeatureCategory category:FeatureCategory.values()){
    int itemY=sideY+12+index*37;
@@ -77,7 +81,7 @@ public final class ClickGuiScreen extends Screen {
   for(Feature feature:FeatureManager.byCategory(selected)){
    int rowY=featureStartY+row*43;
    if(rowY+35>panelTop+PANEL_HEIGHT-18)break;
-   if(mouseX>=panelLeft+150&&mouseX<=panelLeft+PANEL_WIDTH-16&&mouseY>=rowY&&mouseY<=rowY+35){feature.toggle();return true;}
+   if(mouseX>=panelLeft+150&&mouseX<=panelLeft+PANEL_WIDTH-16&&mouseY>=rowY&&mouseY<=rowY+35){\n    if(button==0) feature.toggle();\n    else if(feature instanceof WeatherFeature) WeatherFeature.cycleWeather();\n    else if(feature instanceof WorldTweaksFeature) WorldTweaksFeature.cyclePreset();\n    else if(feature instanceof ViewModelFeature) ViewModelFeature.reset();\n    return true;\n   }
    row++;
   }
   return super.mouseClicked(click,doubled);
