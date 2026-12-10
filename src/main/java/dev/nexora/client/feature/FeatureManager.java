@@ -27,6 +27,7 @@ public final class FeatureManager {
   FEATURES.add(new UtilityFeature("Entity Distance","Distance labels for nearby entities",FeatureCategory.RENDER));
   FEATURES.add(new NexraNameTagFeature());
   FEATURES.add(new NexraMarkersFeature());
+  FEATURES.add(new UtilityFeature("World Lines","Lines from the player to saved NEXRA waypoints",FeatureCategory.RENDER));
   FEATURES.add(new NexraCapeFeature());
   FEATURES.add(new UtilityFeature("Target Highlight","Emphasize entity under crosshair",FeatureCategory.COMBAT));
   FEATURES.add(new OptimizationFeature("FPS Boost","Снижает внутреннюю нагрузку NEXRA и частоту тяжёлых обновлений",OptimizationFeature.Mode.FPS));
