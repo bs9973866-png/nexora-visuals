@@ -7,126 +7,122 @@ import dev.nexora.client.feature.FeatureManager;
 import dev.nexora.client.feature.impl.ViewModelFeature;
 import dev.nexora.client.feature.impl.WeatherFeature;
 import dev.nexora.client.feature.impl.WorldTweaksFeature;
-import dev.nexora.client.render.UiDraw;
 import dev.nexora.client.render.NexoraText;
-import net.minecraft.client.gui.DrawContext;
+import dev.nexora.client.render.UiDraw;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.Click;
+import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
-import net.minecraft.text.StyleSpriteSource;
-import net.minecraft.util.Identifier;
 
+/** Responsive NEXORA control center. Mouse wheel changes and persists UI scale. */
 public final class ClickGuiScreen extends Screen {
-    private static final int PANEL_WIDTH = 560;
-    private static final int PANEL_HEIGHT = 360;
-    private FeatureCategory selected = FeatureCategory.COMBAT;
-    private int panelLeft, panelTop, featureStartY;
+    private static final int W=620, H=410;
+    private FeatureCategory selected=FeatureCategory.COMBAT;
+    private int featureStartY;
+    private double scale=1.0;
 
-    public ClickGuiScreen() { super(Text.literal("NEXORA VISUALS")); }
+    public ClickGuiScreen(){super(Text.literal("NEXORA CONTROL CENTER"));}
 
-    @Override
-    public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-        // Do not call renderBackground() here: on 1.21.11 it requests the
-        // vanilla blur pass, which can already have run earlier in this frame.
-        // A second request crashes with "Can only blur once per frame".
-        // Use a lightweight translucent overlay instead; the GUI remains usable
-        // and never invokes Minecraft's frame-limited blur pipeline.
-        context.fill(0, 0, width, height,
-                ClientConfig.clickGuiBlur ? 0xB8101015 : 0x99000000);
+    private double logicalX(double x){return (x-width/2.0)/scale+W/2.0;}
+    private double logicalY(double y){return (y-height/2.0)/scale+H/2.0;}
 
-        panelLeft = (width - PANEL_WIDTH) / 2;
-        panelTop = (height - PANEL_HEIGHT) / 2;
-        int x = panelLeft, y = panelTop;
-        UiDraw.rounded(context, x, y, PANEL_WIDTH, PANEL_HEIGHT, 15, 0xF20A0A0E);
-        UiDraw.outline(context, x, y, PANEL_WIDTH, PANEL_HEIGHT, 0x50FFFFFF);
-        UiDraw.rounded(context, x + 1, y + 1, PANEL_WIDTH - 2, 50, 13, 0xFF141419);
-        context.fill(x + 1, y + 38, x + PANEL_WIDTH - 1, y + 51, 0xFF141419);
-        context.fill(x + 15, y + 50, x + PANEL_WIDTH - 15, y + 51, 0x30FFFFFF);
-        context.drawText(textRenderer, Text.literal("NEXORA").styled(style -> style.withFont(new StyleSpriteSource.Font(Identifier.of("nexora", "display")))), x + 19, y + 18, 0xFFFFFFFF, false);
-        context.drawText(textRenderer, NexoraText.of("VISUALS"), x + 83, y + 18, 0xFF92929A, false);
-        context.drawText(textRenderer, NexoraText.of("CLIENT  /  1.0"), x + PANEL_WIDTH - 116, y + 19, 0xFF777780, false);
+    @Override public void render(DrawContext c,int mouseX,int mouseY,float delta){
+        scale=ClientConfig.clickGuiScale;
+        c.fill(0,0,width,height,0xA9000000);
+        c.getMatrices().pushMatrix();
+        c.getMatrices().translate(width/2f,height/2f);
+        c.getMatrices().scale((float)scale,(float)scale);
+        c.getMatrices().translate(-W/2f,-H/2f);
 
-        int sideX = x + 13, sideY = y + 66, index = 0;
-        for (FeatureCategory category : FeatureCategory.values()) {
-            int itemY = sideY + 12 + index * 37;
-            boolean active = category == selected;
-            if (active) UiDraw.rounded(context, sideX + 7, itemY - 5, 119, 29, 8, 0xFF292930);
-            context.drawText(textRenderer, NexoraText.of(category.title()), sideX + 17, itemY + 4,
-                    active ? 0xFFFFFFFF : 0xFF898991, false);
-            index++;
+        UiDraw.rounded(c,0,0,W,H,18,0xF20D0F14);
+        UiDraw.outline(c,0,0,W,H,0x45FFFFFF);
+        UiDraw.rounded(c,1,1,W-2,58,17,0xFF151821);
+        c.fill(1,48,W-1,59,0xFF151821);
+        c.fill(22,58,W-22,59,0x24FFFFFF);
+
+        UiDraw.rounded(c,20,17,27,27,9,ClientConfig.clickGuiAccent);
+        c.drawText(textRenderer,NexoraText.of("N"),28,24,0xFF101116,false);
+        c.drawText(textRenderer,NexoraText.of("NEXORA"),58,18,0xFFF5F6FA,false);
+        c.drawText(textRenderer,NexoraText.of("VISUAL CONTROL CENTER"),58,34,0xFF888E9D,false);
+        c.drawText(textRenderer,NexoraText.of("CLIENT  /  1.1"),W-125,25,0xFF9CA2B1,false);
+
+        UiDraw.rounded(c,18,76,145,H-98,12,0xFF12151C);
+        int i=0;
+        for(FeatureCategory category:FeatureCategory.values()){
+            int iy=91+i*39;
+            boolean active=category==selected;
+            if(active)UiDraw.rounded(c,26,iy-5,129,31,8,0xFF292E3B);
+            if(active)c.fill(26,iy+2,28,iy+20,ClientConfig.clickGuiAccent);
+            c.drawText(textRenderer,NexoraText.of(category.title()),38,iy+5,
+                    active?0xFFF5F6FA:0xFF9298A7,false);
+            i++;
         }
 
-        int contentX = x + 170;
-        context.drawText(textRenderer, NexoraText.of(selected.title().toUpperCase()), contentX, y + 69, 0xFFFFFFFF, false);
-        context.drawText(textRenderer, NexoraText.of("VISUAL CONTROL CENTER"), contentX, y + 85, 0xFF777780, false);
-        context.drawText(textRenderer, NexoraText.of("LMB  ENABLE     RMB  OPTIONS"), contentX + 175, y + 85, 0xFF66666E, false);
-        featureStartY = y + 116;
-        int row = 0;
-        for (Feature feature : FeatureManager.byCategory(selected)) {
-            int rowY = featureStartY + row * 47;
-            if (rowY + 35 > y + PANEL_HEIGHT - 18) break;
-            UiDraw.rounded(context, contentX, rowY, PANEL_WIDTH - 190, 39, 8, feature.isEnabled() ? 0xFF202027 : 0xFF17171C);
-            if (feature.isEnabled()) context.fill(contentX, rowY + 8, contentX + 2, rowY + 31, 0xFFB7A5FF);
-            context.drawText(textRenderer, NexoraText.of(feature.getName()), contentX + 14, rowY + 8, 0xFFF1F1F3, false);
-            String detail = feature.getDescription();
-            if (feature instanceof WeatherFeature) detail = "Preset: " + WeatherFeature.getWeather() + "  · RMB cycle";
-            else if (feature instanceof WorldTweaksFeature) detail = "Time: " + WorldTweaksFeature.getPreset() + "  · RMB cycle";
-            else if (feature instanceof ViewModelFeature) detail = "Independent XYZ / rotation / scale  · RMB settings";
-            context.drawText(textRenderer, NexoraText.of(detail), contentX + 14, rowY + 24, 0xFF85858D, false);
-            int switchX = x + PANEL_WIDTH - 53;
-            UiDraw.rounded(context, switchX, rowY + 10, 25, 14, 7,
-                    feature.isEnabled() ? 0xFFE8E8EB : 0xFF414147);
-            int knobX = feature.isEnabled() ? switchX + 14 : switchX + 2;
-            UiDraw.rounded(context, knobX, rowY + 12, 10, 10, 5,
-                    feature.isEnabled() ? 0xFF151519 : 0xFFE5E5E8);
+        int contentX=185;
+        c.drawText(textRenderer,NexoraText.of(selected.title().toUpperCase()),contentX,82,0xFFF5F6FA,false);
+        c.drawText(textRenderer,NexoraText.of("Manage visual modules and their behavior"),contentX,100,0xFF858C9B,false);
+        c.drawText(textRenderer,NexoraText.of("LMB  TOGGLE     RMB  SETTINGS"),W-224,101,0xFF777F90,false);
+        featureStartY=128;
+        int row=0;
+        for(Feature f:FeatureManager.byCategory(selected)){
+            int ry=featureStartY+row*51;
+            if(ry+43>H-48)break;
+            UiDraw.rounded(c,contentX,ry,W-contentX-20,43,9,
+                    f.isEnabled()?0xFF202633:0xFF171B23);
+            if(f.isEnabled())UiDraw.rounded(c,contentX+9,ry+10,3,23,2,ClientConfig.clickGuiAccent);
+            c.drawText(textRenderer,NexoraText.of(f.getName()),contentX+21,ry+7,0xFFF1F3F8,false);
+            String detail=f.getDescription();
+            if(f instanceof WeatherFeature)detail="Preset: "+WeatherFeature.getWeather()+"  · RMB cycle";
+            else if(f instanceof WorldTweaksFeature)detail="Time: "+WorldTweaksFeature.getPreset()+"  · RMB cycle";
+            else if(f instanceof ViewModelFeature)detail="Position / rotation / scale  · RMB settings";
+            c.drawText(textRenderer,NexoraText.of(detail),contentX+21,ry+24,0xFF9299A8,false);
+            int sx=W-55;
+            UiDraw.rounded(c,sx,ry+14,27,15,8,f.isEnabled()?ClientConfig.clickGuiAccent:0xFF414753);
+            UiDraw.rounded(c,f.isEnabled()?sx+14:sx+2,ry+16,11,11,6,0xFFF3F4F7);
             row++;
         }
-        context.drawText(textRenderer, NexoraText.of("RIGHT SHIFT  ·  CLOSE"), x + 19, y + PANEL_HEIGHT - 20, 0xFF777780, false);
-        context.drawText(textRenderer, NexoraText.of("MONOCHROME INTERFACE"), x + PANEL_WIDTH - 170,
-                y + PANEL_HEIGHT - 20, 0xFF66666E, false);
+
+        c.fill(20,H-39,W-20,H-38,0x24FFFFFF);
+        c.drawText(textRenderer,NexoraText.of("RIGHT SHIFT  CLOSE"),22,H-26,0xFF858C9B,false);
+        c.drawText(textRenderer,NexoraText.of("SCROLL  UI SCALE  "+Math.round(scale*100)+"%"),W-185,H-26,0xFF858C9B,false);
+        c.getMatrices().popMatrix();
     }
 
-    @Override
-    public boolean mouseClicked(Click click, boolean doubled) {
-        double mouseX = click.x(), mouseY = click.y();
-        MinecraftClient client = MinecraftClient.getInstance();
-        int button = click.button();
-        if (button != 0 && button != 1) return super.mouseClicked(click, doubled);
-
-        int sideX = panelLeft + 13, sideY = panelTop + 66, index = 0;
-        for (FeatureCategory category : FeatureCategory.values()) {
-            int itemY = sideY + 12 + index * 37;
-            if (mouseX >= sideX + 5 && mouseX <= sideX + 115
-                    && mouseY >= itemY - 7 && mouseY <= itemY + 25) {
-                selected = category;
-                return true;
-            }
-            index++;
+    @Override public boolean mouseClicked(Click click,boolean doubled){
+        double mx=logicalX(click.x()),my=logicalY(click.y());
+        int button=click.button();
+        if(button!=0&&button!=1)return super.mouseClicked(click,doubled);
+        int i=0;
+        for(FeatureCategory category:FeatureCategory.values()){
+            int iy=91+i*39;
+            if(mx>=22&&mx<=158&&my>=iy-7&&my<=iy+27){selected=category;return true;}
+            i++;
         }
-
-        int row = 0;
-        for (Feature feature : FeatureManager.byCategory(selected)) {
-            int rowY = featureStartY + row * 47;
-            if (rowY + 35 > panelTop + PANEL_HEIGHT - 18) break;
-            if (mouseX >= panelLeft + 150 && mouseX <= panelLeft + PANEL_WIDTH - 20
-                    && mouseY >= rowY && mouseY <= rowY + 35) {
-                if (button == 0) {
-                    feature.toggle();
-                } else if (feature instanceof WeatherFeature) {
-                    WeatherFeature.cycleWeather();
-                } else if (feature instanceof WorldTweaksFeature) {
-                    WorldTweaksFeature.cyclePreset();
-                } else if (feature instanceof ViewModelFeature) {
-                    client.setScreen(new ViewModelSettingsScreen());
-                }
+        int row=0;
+        for(Feature f:FeatureManager.byCategory(selected)){
+            int ry=featureStartY+row*51;
+            if(ry+43>H-48)break;
+            if(mx>=180&&mx<=W-15&&my>=ry&&my<=ry+43){
+                if(button==0)f.toggle();
+                else if(f instanceof WeatherFeature)WeatherFeature.cycleWeather();
+                else if(f instanceof WorldTweaksFeature)WorldTweaksFeature.cyclePreset();
+                else if(f instanceof ViewModelFeature)MinecraftClient.getInstance().setScreen(new ViewModelSettingsScreen());
+                ClientConfig.save();
                 return true;
             }
             row++;
         }
-        return super.mouseClicked(click, doubled);
+        return super.mouseClicked(click,doubled);
     }
 
-    @Override public boolean shouldPause() { return false; }
-    @Override public void close() { ClientConfig.save(); super.close(); }
+    @Override public boolean mouseScrolled(double mouseX,double mouseY,double horizontalAmount,double verticalAmount){
+        ClientConfig.clickGuiScale=ClientConfig.clamp(ClientConfig.clickGuiScale+(verticalAmount>0?0.05f:-0.05f),0.75f,1.35f);
+        scale=ClientConfig.clickGuiScale;
+        ClientConfig.save();
+        return true;
+    }
+
+    @Override public boolean shouldPause(){return false;}
+    @Override public void close(){ClientConfig.save();super.close();}
 }
