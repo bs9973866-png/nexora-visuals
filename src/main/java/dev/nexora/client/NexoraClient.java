@@ -6,6 +6,7 @@ import dev.nexora.client.gui.ClickGuiScreen;
 import dev.nexora.client.gui.HudEditorScreen;
 import dev.nexora.client.hud.NexoraHud;
 import dev.nexora.client.render.WorldEspRenderer;
+import dev.nexora.client.render.NexoraParticleSystem;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
@@ -24,6 +25,7 @@ public final class NexoraClient implements ClientModInitializer {
     public void onInitializeClient() {
         ClientConfig.load();
         FeatureManager.initialize();
+        NexoraParticleSystem.register();
 
         openHudEditorKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.nexora.hud_editor", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_F8, CATEGORY));
@@ -37,6 +39,7 @@ public final class NexoraClient implements ClientModInitializer {
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             FeatureManager.tick();
+            NexoraParticleSystem.tick();
             while (openHudEditorKey.wasPressed()) {
                 if (client.currentScreen == null) client.setScreen(new HudEditorScreen());
             }
