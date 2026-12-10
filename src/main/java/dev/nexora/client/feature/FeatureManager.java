@@ -9,6 +9,11 @@ import dev.nexora.client.feature.impl.JumpCirclesFeature;
 import dev.nexora.client.feature.impl.SwingAnimationFeature;
 import dev.nexora.client.feature.impl.PostFxFeature;
 import dev.nexora.client.feature.impl.SyncAnimationsFeature;
+import dev.nexora.client.feature.impl.KeystrokesFeature;
+import dev.nexora.client.feature.impl.PotionStatusFeature;
+import dev.nexora.client.feature.impl.ArmorStatusFeature;
+import dev.nexora.client.feature.impl.DirectionFeature;
+import dev.nexora.client.feature.impl.CustomCrosshairFeature;
 import dev.nexora.client.feature.impl.TargetEspFeature;
 import dev.nexora.client.feature.impl.TargetInfoFeature;
 import dev.nexora.client.feature.impl.ViewModelFeature;
@@ -43,6 +48,11 @@ public final class FeatureManager {
         FEATURES.add(new ViewModelFeature());
         FEATURES.add(new PostFxFeature());
         FEATURES.add(new SyncAnimationsFeature());
+        FEATURES.add(new KeystrokesFeature());
+        FEATURES.add(new PotionStatusFeature());
+        FEATURES.add(new ArmorStatusFeature());
+        FEATURES.add(new DirectionFeature());
+        FEATURES.add(new CustomCrosshairFeature());
         initialized = true;
     }
 
