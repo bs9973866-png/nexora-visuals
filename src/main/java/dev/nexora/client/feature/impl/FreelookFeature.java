@@ -11,7 +11,7 @@ public final class FreelookFeature extends Feature {
     private static boolean initialized;
 
     public FreelookFeature() {
-        super("Freelook", "Moves the camera independently while keeping player facing direction", FeatureCategory.PLAYER, false);
+        super("Freelook", "Moves the camera independently while keeping player facing direction", FeatureCategory.RENDER, false);
     }
 
     public void tick() {
