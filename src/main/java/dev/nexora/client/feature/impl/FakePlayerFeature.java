@@ -31,7 +31,8 @@ public final class FakePlayerFeature extends Feature {
             fake = new OtherClientPlayerEntity(client.world, profile);
             fake.setCustomName(Text.literal("NEXRA DUMMY"));
             fake.setCustomNameVisible(true);
-            client.world.addEntity(FAKE_ID, fake);
+            fake.setId(FAKE_ID);
+            client.world.addEntity(fake);
         }
         var direction = client.player.getRotationVec(1.0f);
         double x = client.player.getX() + direction.x * 2.0;
