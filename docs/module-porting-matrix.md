@@ -50,7 +50,7 @@ Status legend:
 | FrameESP | Implemented in NEXRA — cached item-frame outline ESP |
 | FriendLabels | Implemented in NEXRA — friend badge prefix in player name tags |
 | FriendMarkers | Implemented in NEXRA — world-space guide lines to saved friends |
-| FriendScreen | Pending |
+| FriendScreen | Implemented in NEXRA — friend manager screen with add/remove/list controls |
 | Gamma | Implemented in NEXRA — temporary client-side maximum brightness with restoration |
 | GuiCustomized | Existing foundation — NEXRA theme and appearance settings |
 | Hands | Existing foundation — view-model controls |

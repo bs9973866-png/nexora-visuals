@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.debug.gizmo.GizmoDrawing;
@@ -40,6 +41,9 @@ public final class NexraFriendManager {
     }
 
     public static boolean isFriend(String name) { return name != null && FRIENDS.contains(name.trim()); }
+    public static java.util.List<String> getFriends() { return java.util.List.copyOf(FRIENDS); }
+    public static void addFromUi(String name) { String clean = name == null ? "" : name.trim(); if (!clean.isEmpty() && FRIENDS.add(clean)) save(); }
+    public static void removeFromUi(String name) { if (name != null && FRIENDS.remove(name.trim())) save(); }
 
     private static int add(net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource source, String name) {
         String clean = name.trim();
