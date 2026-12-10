@@ -6,6 +6,6 @@ import dev.nexora.client.feature.FeatureCategory;
 /** Original violet NEXRA cape for the local player. */
 public final class NexraCapeFeature extends Feature {
     public NexraCapeFeature() {
-        super("Nexra Cape", "Wear the custom violet NEXRA cape", FeatureCategory.VISUALS, true);
+        super("Nexra Cape", "Wear the custom violet NEXRA cape", FeatureCategory.COSMETICS, true);
     }
 }
