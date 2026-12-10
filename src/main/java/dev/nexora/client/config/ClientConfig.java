@@ -9,48 +9,48 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 public final class ClientConfig {
-    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("nexora.json");
+    private static final Gson GSON=new GsonBuilder().setPrettyPrinting().create();
+    private static final Path FILE=FabricLoader.getInstance().getConfigDir().resolve("nexora.json");
+    public static boolean hudEnabled=true,clickGuiBlur=true,showFps=true,showCoordinates=false;
+    public static boolean targetEspEnabled=true,weatherEnabled=false;
+    public static int hudAccent=0xFFB7A5FF;
+    public static float hudScale=1.0f,hudOpacity=0.88f;
+    public static int hudX=0,hudY=0;
+    public static final Element watermark=new Element(-0,0,1,0.88f,0xFFFFFFFF,true);
+    public static final Element island=new Element(0,0,1,0.88f,0xFFFFFFFF,true);
+    public static final Element targetInfo=new Element(0,0,1,0.88f,0xFFFFFFFF,true);
+    public static final Element coordinates=new Element(0,0,1,0.88f,0xFFFFFFFF,false);
 
-    public static boolean hudEnabled = true, watermarkEnabled = true, islandEnabled = true;
-    public static boolean showFps = true, showCoordinates = false, clickGuiBlur = true;
-    public static boolean targetInfoEnabled = true, targetEspEnabled = true, weatherEnabled = false;
-    public static float hudScale = 1.0f, hudOpacity = 0.88f;
-    public static int hudX = 0, hudY = 0;
-    public static int hudAccent = 0xFFB7A5FF;
-
-    private ClientConfig() {}
-
-    public static void load() {
-        if (!Files.exists(FILE)) { save(); return; }
-        try {
-            Data d = GSON.fromJson(Files.readString(FILE), Data.class);
-            if (d == null) return;
-            hudEnabled=d.hudEnabled; watermarkEnabled=d.watermarkEnabled; islandEnabled=d.islandEnabled;
-            showFps=d.showFps; showCoordinates=d.showCoordinates; clickGuiBlur=d.clickGuiBlur;
-            targetInfoEnabled=d.targetInfoEnabled; targetEspEnabled=d.targetEspEnabled; weatherEnabled=d.weatherEnabled;
-            hudScale=clamp(d.hudScale,0.65f,1.6f); hudOpacity=clamp(d.hudOpacity,0.15f,1.0f);
-            hudX=d.hudX; hudY=d.hudY; hudAccent=d.hudAccent;
-        } catch (IOException | JsonParseException e) {
-            System.err.println("[NEXORA] Could not load config: " + e.getMessage());
-        }
+    private ClientConfig(){}
+    public static void load(){
+        if(!Files.exists(FILE)){save();return;}
+        try{
+            Data d=GSON.fromJson(Files.readString(FILE),Data.class); if(d==null)return;
+            hudEnabled=d.hudEnabled;clickGuiBlur=d.clickGuiBlur;showFps=d.showFps;showCoordinates=d.showCoordinates;
+            targetEspEnabled=d.targetEspEnabled;weatherEnabled=d.weatherEnabled;hudAccent=d.hudAccent;
+            hudScale=clamp(d.hudScale,.65f,1.6f);hudOpacity=clamp(d.hudOpacity,.15f,1f);hudX=d.hudX;hudY=d.hudY;
+            copy(d.watermark,watermark);copy(d.island,island);copy(d.targetInfo,targetInfo);copy(d.coordinates,coordinates);
+        }catch(IOException|JsonParseException e){System.err.println("[NEXORA] Config load failed: "+e.getMessage());}
     }
-
-    public static void save() {
-        Data d=new Data();
-        d.hudEnabled=hudEnabled; d.watermarkEnabled=watermarkEnabled; d.islandEnabled=islandEnabled;
-        d.showFps=showFps; d.showCoordinates=showCoordinates; d.clickGuiBlur=clickGuiBlur;
-        d.targetInfoEnabled=targetInfoEnabled; d.targetEspEnabled=targetEspEnabled; d.weatherEnabled=weatherEnabled;
-        d.hudScale=hudScale; d.hudOpacity=hudOpacity; d.hudX=hudX; d.hudY=hudY; d.hudAccent=hudAccent;
-        try { Files.createDirectories(FILE.getParent()); Files.writeString(FILE,GSON.toJson(d)); }
-        catch(IOException e) { System.err.println("[NEXORA] Could not save config: "+e.getMessage()); }
+    public static void save(){
+        Data d=new Data();d.hudEnabled=hudEnabled;d.clickGuiBlur=clickGuiBlur;d.showFps=showFps;d.showCoordinates=showCoordinates;
+        d.targetEspEnabled=targetEspEnabled;d.weatherEnabled=weatherEnabled;d.hudAccent=hudAccent;
+        d.hudScale=hudScale;d.hudOpacity=hudOpacity;d.hudX=hudX;d.hudY=hudY;
+        d.watermark=watermark.copy();d.island=island.copy();d.targetInfo=targetInfo.copy();d.coordinates=coordinates.copy();
+        try{Files.createDirectories(FILE.getParent());Files.writeString(FILE,GSON.toJson(d));}
+        catch(IOException e){System.err.println("[NEXORA] Config save failed: "+e.getMessage());}
     }
-
-    private static float clamp(float v,float min,float max) { return Math.max(min,Math.min(max,v)); }
-    private static final class Data {
-        boolean hudEnabled=true, watermarkEnabled=true, islandEnabled=true, showFps=true;
-        boolean showCoordinates=false, clickGuiBlur=true, targetInfoEnabled=true, targetEspEnabled=true, weatherEnabled=false;
-        float hudScale=1.0f, hudOpacity=0.88f;
-        int hudX=0,hudY=0,hudAccent=0xFFB7A5FF;
+    private static void copy(Element a,Element b){if(a==null)return;b.x=a.x;b.y=a.y;b.scale=clamp(a.scale,.5f,2f);b.opacity=clamp(a.opacity,.1f,1f);b.color=a.color;b.visible=a.visible;}
+    public static float clamp(float v,float min,float max){return Math.max(min,Math.min(max,v));}
+    public static final class Element{
+        public int x,y,color;public float scale,opacity;public boolean visible;
+        public Element(int x,int y,float scale,float opacity,int color,boolean visible){this.x=x;this.y=y;this.scale=scale;this.opacity=opacity;this.color=color;this.visible=visible;}
+        public Element copy(){return new Element(x,y,scale,opacity,color,visible);}
+    }
+    private static final class Data{
+        boolean hudEnabled=true,clickGuiBlur=true,showFps=true,showCoordinates=false,targetEspEnabled=true,weatherEnabled=false;
+        int hudAccent=0xFFB7A5FF,hudX=0,hudY=0;float hudScale=1f,hudOpacity=.88f;
+        Element watermark=new Element(0,0,1,.88f,0xFFFFFFFF,true),island=new Element(0,0,1,.88f,0xFFFFFFFF,true);
+        Element targetInfo=new Element(0,0,1,.88f,0xFFFFFFFF,true),coordinates=new Element(0,0,1,.88f,0xFFFFFFFF,false);
     }
 }
