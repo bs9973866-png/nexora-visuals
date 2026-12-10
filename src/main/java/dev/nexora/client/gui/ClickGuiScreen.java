@@ -6,6 +6,7 @@ import dev.nexora.client.feature.FeatureCategory;
 import dev.nexora.client.feature.FeatureManager;
 import dev.nexora.client.render.UiDraw;
 import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
 
@@ -62,8 +63,10 @@ public final class ClickGuiScreen extends Screen {
   context.drawText(textRenderer,"MONOCHROME INTERFACE",x+PANEL_WIDTH-151,y+PANEL_HEIGHT-19,0xFF66666E,false);
  }
 
- @Override public boolean mouseClicked(double mouseX,double mouseY,int button){
-  if(button!=0)return super.mouseClicked(mouseX,mouseY,button);
+ @Override public boolean mouseClicked(Click click,boolean doubled){
+  double mouseX=click.x(),mouseY=click.y();
+  int button=click.button();
+  if(button!=0)return super.mouseClicked(click,doubled);
   int sideX=panelLeft+13,sideY=panelTop+57,index=0;
   for(FeatureCategory category:FeatureCategory.values()){
    int itemY=sideY+12+index*37;
@@ -77,7 +80,7 @@ public final class ClickGuiScreen extends Screen {
    if(mouseX>=panelLeft+150&&mouseX<=panelLeft+PANEL_WIDTH-16&&mouseY>=rowY&&mouseY<=rowY+35){feature.toggle();return true;}
    row++;
   }
-  return super.mouseClicked(mouseX,mouseY,button);
+  return super.mouseClicked(click,doubled);
  }
  @Override public boolean shouldPause(){return false;}
  @Override public void close(){ClientConfig.save();super.close();}
