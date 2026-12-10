@@ -30,9 +30,9 @@ public final class NexoraParticleSystem {
     private static final Map<SnowCell, Float> SNOW_COVER = new ConcurrentHashMap<>();
     private static final Map<SnowCell, Float> WET_COVER = new ConcurrentHashMap<>();
     private static final DrawStyle[] ACCENT_STYLES = {
-            DrawStyle.stroked(0xEFB7A5FF, 1.15f),
+            DrawStyle.stroked(0xDDE6E8ED, 1.0f),
             DrawStyle.stroked(0xEFFFFFFF, 0.8f),
-            DrawStyle.stroked(0xE971D6C2, 1.0f)
+            DrawStyle.stroked(0xB8BDC8, 0.9f)
     };
     private static final DrawStyle SNOW_STYLE = DrawStyle.filledAndStroked(0xFFFDFEFF, 0.0f, 0xFFFDFEFF);
     private static final DrawStyle SNOW_SIDE_STYLE = DrawStyle.filledAndStroked(0xFFF7FAFF, 0.0f, 0xFFF7FAFF);
@@ -364,7 +364,12 @@ public final class NexoraParticleSystem {
             double x = gx * 0.5, z = gz * 0.5;
             int baseY = world.getTopY(Heightmap.Type.MOTION_BLOCKING,
                     (int)Math.floor(x), (int)Math.floor(z));
-            Box snowBox = new Box(x, baseY, z, x + 0.5, baseY + depth, z + 0.5);
+            double surface = (smoothedSnowCorner(mc, gx, gz)
+                    + smoothedSnowCorner(mc, gx + 1, gz)
+                    + smoothedSnowCorner(mc, gx + 1, gz + 1)
+                    + smoothedSnowCorner(mc, gx, gz + 1)) * 0.25;
+            double collisionHeight = Math.max(0.012, surface - baseY);
+            Box snowBox = new Box(x, baseY, z, x + 0.5, baseY + collisionHeight, z + 0.5);
             if (sweptBox.intersects(snowBox)) shapes.add(VoxelShapes.cuboid(snowBox));
         }
     }
@@ -435,7 +440,7 @@ public final class NexoraParticleSystem {
         for (JumpRing ring : JUMP_RINGS) {
             double fade = 1.0 - (double) ring.age / ring.maxAge;
             int alpha = (int)(235 * Math.max(0.0, fade));
-            int color = (alpha << 24) | 0x00B7A5FF;
+            int color = (alpha << 24) | 0x00E6E8ED;
             int segments = 48;
             for (int i = 0; i < segments; i++) {
                 double a0 = Math.PI * 2.0 * i / segments;
@@ -554,13 +559,13 @@ public final class NexoraParticleSystem {
                         (y00 + y10 + y11 + y01) * 0.25 + crown * 0.72, z0 + 0.08 + fz * 0.25);
                 GizmoDrawing.line(glint, glint.add(0.035, 0.002, 0.018), 0x44FFFFFF, 0.45f);
             }
-            if (snowDepth(gx - 1, gz) + 0.015f < depth)
+            if (snowDepth(gx - 1, gz) < 0.008f)
                 GizmoDrawing.quad(new Vec3d(x0, baseY, z0), new Vec3d(x0, baseY, z0 + 0.5), d, a, SNOW_SIDE_STYLE);
-            if (snowDepth(gx + 1, gz) + 0.015f < depth)
+            if (snowDepth(gx + 1, gz) < 0.008f)
                 GizmoDrawing.quad(new Vec3d(x0 + 0.5, baseY, z0 + 0.5), new Vec3d(x0 + 0.5, baseY, z0), b, c, SNOW_SIDE_STYLE);
-            if (snowDepth(gx, gz - 1) + 0.015f < depth)
+            if (snowDepth(gx, gz - 1) < 0.008f)
                 GizmoDrawing.quad(new Vec3d(x0, baseY, z0), new Vec3d(x0 + 0.5, baseY, z0), b, a, SNOW_SIDE_STYLE);
-            if (snowDepth(gx, gz + 1) + 0.015f < depth)
+            if (snowDepth(gx, gz + 1) < 0.008f)
                 GizmoDrawing.quad(new Vec3d(x0 + 0.5, baseY, z0 + 0.5), new Vec3d(x0, baseY, z0 + 0.5), d, c, SNOW_SIDE_STYLE);
         }
     }
