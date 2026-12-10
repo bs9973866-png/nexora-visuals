@@ -29,7 +29,7 @@ public final class ClickGuiScreen extends Screen {
 
     @Override public void render(DrawContext c,int mouseX,int mouseY,float delta){
         scale=ClientConfig.clickGuiScale;
-        c.fill(0,0,width,height,0xA9000000);
+        c.fill(0,0,width,height,ClientConfig.clickGuiBlur?0xA9000000:0x70000000);
         c.getMatrices().pushMatrix();
         c.getMatrices().translate(width/2f,height/2f);
         c.getMatrices().scale((float)scale,(float)scale);
