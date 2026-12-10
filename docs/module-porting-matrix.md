@@ -85,7 +85,7 @@ Status legend:
 | SwingAnimation | Existing foundation — swing animation controls |
 | TargetESP | Existing foundation — NEXRA target ESP |
 | TimeChanger | Existing foundation — world time presets |
-| TntTimer | Pending |
+| TntTimer | Implemented in NEXRA — nearby primed TNT fuse and distance HUD |
 | Trails | Pending |
 | TrapTimer | Pending |
 | ViewModel | Existing foundation — NEXRA view-model controls |
