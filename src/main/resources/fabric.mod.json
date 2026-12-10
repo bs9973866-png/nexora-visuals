@@ -4,7 +4,9 @@
   "version": "${version}",
   "name": "NEXORA VISUALS",
   "description": "A monochrome visual client with a custom HUD and glass-inspired interface.",
-  "authors": ["NEXORA"],
+  "authors": [
+    "NEXORA"
+  ],
   "environment": "client",
   "entrypoints": {
     "client": [
@@ -16,5 +18,8 @@
     "minecraft": "~1.21.11",
     "java": ">=21",
     "fabric-api": "*"
-  }
+  },
+  "mixins": [
+    "nexora.client.mixins.json"
+  ]
 }
