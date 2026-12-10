@@ -70,6 +70,7 @@ public final class FeatureManager {
   FEATURES.add(new NoPlayerListFeature());
   FEATURES.add(new PvPSafeFeature());
   FEATURES.add(new StreamerModeFeature());
+  FEATURES.add(new LockSlotFeature());
   initialized=true;
   ClientConfig.restoreFeatureStates();
  }
@@ -94,5 +95,6 @@ public final class FeatureManager {
   find("Quick Respawn").filter(QuickRespawnFeature.class::isInstance).map(QuickRespawnFeature.class::cast).filter(Feature::isEnabled).ifPresent(QuickRespawnFeature::tick);
   find("Auto Eat").filter(AutoEatFeature.class::isInstance).map(AutoEatFeature.class::cast).filter(Feature::isEnabled).ifPresent(AutoEatFeature::tick);
   find("Auto Swap").filter(AutoSwapFeature.class::isInstance).map(AutoSwapFeature.class::cast).filter(Feature::isEnabled).ifPresent(AutoSwapFeature::tick);
+  find("Lock Slot").filter(LockSlotFeature.class::isInstance).map(LockSlotFeature.class::cast).filter(Feature::isEnabled).ifPresent(LockSlotFeature::tick);
  }
 }

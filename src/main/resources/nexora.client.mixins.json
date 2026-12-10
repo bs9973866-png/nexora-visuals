@@ -23,7 +23,8 @@
     "NoBossBarMixin",
     "NoScoreboardMixin",
     "NoPortalOverlayMixin",
-    "NoPlayerListMixin"
+    "NoPlayerListMixin",
+    "LockSlotMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -17,7 +17,7 @@ Status legend:
 | FastExp | Pending |
 | HealHelper | Implemented in NEXRA — low-health warning with golden-apple inventory count |
 | ItemScroller | Pending |
-| LockSlot | Pending |
+| LockSlot | Implemented in NEXRA — locks the selected hotbar slot until disabled |
 | QuickRespawn | Implemented in NEXRA — one-shot respawn request on the death screen |
 | ShiftTap | Pending |
 | TapeMouse | Pending |
