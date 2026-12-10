@@ -19,7 +19,7 @@ Status legend:
 | ItemScroller | Implemented in NEXRA — Shift + mouse wheel quick-moves the hovered inventory stack |
 | LockSlot | Implemented in NEXRA — locks the selected hotbar slot until disabled |
 | QuickRespawn | Implemented in NEXRA — one-shot respawn request on the death screen |
-| ShiftTap | Pending |
+| ShiftTap | Existing foundation — Auto Sprint and sprint-state helpers are present; tap timing pending |
 | TapeMouse | Pending |
 
 ## Render and visual (67)
@@ -83,7 +83,7 @@ Status legend:
 | SeeInvisible | Implemented in NEXRA — renders invisible entities to the local player only |
 | ShulkerPreview | Implemented in NEXRA — held container contents preview with item names and counts |
 | SpeechBubbles | Implemented in NEXRA — local timed speech bubble command and HUD panel |
-| Split | Pending |
+| Split | Existing foundation — vanilla stack splitting and Item Scroller quick-move; custom split workflow pending |
 | SwingAnimation | Existing foundation — swing animation controls |
 | TargetESP | Existing foundation — NEXRA target ESP |
 | TimeChanger | Existing foundation — world time presets |
@@ -109,19 +109,19 @@ Status legend:
 | AutoReconnect | Implemented in NEXRA — retries the last server up to two times with a five-second delay |
 | AutoResell | Pending — requires independent design and server-policy review |
 | ChatHelper | Implemented in NEXRA — local coordinate/dimension/help commands and clipboard support |
-| ChestSorter | Pending |
+| ChestSorter | Existing foundation — Item Scroller supports quick-move; full chest sorting pending |
 | ClanInvest | Pending — requires independent design and server-policy review |
-| CustomSword | Pending |
+| CustomSword | Existing foundation — ViewModel and Swing Animation cover sword presentation; custom sword model pending |
 | Events | Pending — NEXRA events dashboard and authorized data providers |
 | FakePlayer | Pending — local-only behavior to be assessed |
-| FastLabel | Pending |
+| FastLabel | Existing foundation — NEXRA name tags and Friend Labels; optimized label modes pending |
 | FreeFPS | Implemented in NEXRA — raises the local FPS cap and restores the previous setting |
 | Freelook | Implemented in NEXRA — independent camera yaw/pitch while player rotation stays fixed |
 | FTHelper | Pending — server-specific integration must use authorized public interfaces |
 | Globals | Implemented in NEXRA — local dimension, coordinates, biome and player-count HUD |
 | HWHelper | Pending — server-specific integration must use authorized public interfaces |
 | InventoryManager | Implemented in NEXRA — inventory capacity, stack count and offhand status HUD |
-| Joiner | Pending |
+| Joiner | Existing foundation — Auto Reconnect and local connection helpers; auto-join flow pending |
 | Macros | Implemented in NEXRA — named, user-triggered chat message macros with local persistence |
 | Mines | Pending — server-specific integration must use authorized public interfaces |
 | NoCapsLock | Implemented in NEXRA — local lowercase chat input when enabled |
