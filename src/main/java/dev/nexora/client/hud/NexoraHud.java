@@ -83,7 +83,7 @@ public final class NexoraHud {
             panel(c, 0, 0, w, 55, e.opacity * globalOpacity, true);
             c.drawText(mc.textRenderer, NexoraText.of(name), 10, 8,
                     UiDraw.alpha(e.color, e.opacity * globalOpacity), false);
-            UiDraw.badge(c, w - mc.textRenderer.getWidth(health) - 23, 7,
+            UiDraw.badge(c, 10, 24,
                     mc.textRenderer.getWidth(health) + 14, health, 0x33434D5A,
                     UiDraw.alpha(0xFFE6E8ED, e.opacity * globalOpacity));
             float ratio = target.getMaxHealth() <= 0 ? 0
