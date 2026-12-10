@@ -73,7 +73,7 @@ Status legend:
 | NoRender | Existing foundation — NEXRA No Particles suppresses particle rendering; other render filters pending |
 | Optimization | Existing foundation — NEXRA performance controls |
 | Particles | Existing foundation — NEXRA particle system |
-| PingMarker | Pending |
+| PingMarker | Implemented in NEXRA — temporary 60-second world ping via /nexra ping |
 | PotionHighlight | Implemented in NEXRA — active effect names, levels and remaining time |
 | Prediction | Pending |
 | Saturation | Implemented in NEXRA — live saturation and hunger HUD |

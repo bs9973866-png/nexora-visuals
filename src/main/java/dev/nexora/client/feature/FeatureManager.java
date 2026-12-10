@@ -75,6 +75,7 @@ public final class FeatureManager {
   FEATURES.add(new ChangeHandFeature());
   FEATURES.add(new PickUpLoggerFeature());
   FEATURES.add(new AutoReconnectFeature());
+  FEATURES.add(new PingMarkerFeature());
   FEATURES.add(new WorldLinesFeature());
   FEATURES.add(new KillEffectFeature());
   FEATURES.add(new TrailsFeature());

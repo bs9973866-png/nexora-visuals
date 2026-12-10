@@ -5,6 +5,7 @@ import com.google.gson.GsonBuilder;
 import dev.nexora.client.feature.FeatureManager;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
 import net.minecraft.world.debug.gizmo.GizmoDrawing;
@@ -25,6 +26,8 @@ public final class NexraMarkerManager {
     private static final Path FILE = net.fabricmc.loader.api.FabricLoader.getInstance()
             .getConfigDir().resolve("nexra-markers.json");
     private static final List<Marker> MARKERS = new ArrayList<>();
+    private static Marker PING;
+    private static int pingTicks;
 
     private NexraMarkerManager() {}
 
@@ -44,6 +47,10 @@ public final class NexraMarkerManager {
                                 .then(ClientCommandManager.literal("clear")
                                         .executes(context -> clear(context.getSource()))))));
         HudRenderCallback.EVENT.register((context, tickCounter) -> render(context));
+        ClientTickEvents.END_CLIENT_TICK.register(client -> { if (pingTicks > 0) pingTicks--; else PING = null; });
+        ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> dispatcher.register(
+                ClientCommandManager.literal("nexra").then(ClientCommandManager.literal("ping")
+                        .executes(context -> setPing(context.getSource())))));
         WorldRenderEvents.AFTER_ENTITIES.register(context -> renderWorldLines());
     }
 
@@ -105,13 +112,13 @@ public final class NexraMarkerManager {
         }
     }
 
-    private static void render(DrawContext context) {
+    private static int setPing(net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource source) {\n        MinecraftClient client = MinecraftClient.getInstance();\n        if (client.player == null || client.world == null) return 0;\n        Vec3d pos = client.crosshairTarget == null ? client.player.getPos().add(client.player.getRotationVec(1.0f).multiply(8.0)) : client.crosshairTarget.getPos();\n        PING = new Marker("PING", client.world.getRegistryKey().getValue().toString(), pos.x, pos.y, pos.z);\n        pingTicks = 1200;\n        source.sendFeedback(Text.literal("NEXRA: ping placed for 60 seconds."));\n        return 1;\n    }\n\n    private static void render(DrawContext context) {
         MinecraftClient client = MinecraftClient.getInstance();
         if (client.player == null || client.world == null || client.options.hudHidden) return;
-        if (!FeatureManager.find("Nexra Markers").map(feature -> feature.isEnabled()).orElse(false)) return;
+        boolean markersEnabled = FeatureManager.find("Nexra Markers").map(feature -> feature.isEnabled()).orElse(false);\n        boolean pingEnabled = FeatureManager.find("Ping Marker").map(feature -> feature.isEnabled()).orElse(false);\n        if (!markersEnabled && !pingEnabled) return;
         String dimension = client.world.getRegistryKey().getValue().toString();
         Vec3d playerPos = new Vec3d(client.player.getX(), client.player.getY(), client.player.getZ());
-        List<Marker> visible = MARKERS.stream()
+        List<Marker> visible = markersEnabled ? MARKERS.stream()
                 .filter(marker -> marker.dimension.equals(dimension))
                 .sorted(Comparator.comparingDouble(marker -> playerPos.squaredDistanceTo(new Vec3d(marker.x, marker.y, marker.z))))
                 .limit(5).toList();
