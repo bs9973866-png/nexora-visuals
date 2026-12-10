@@ -3,7 +3,7 @@ package dev.nexora.client.feature.impl;
 import dev.nexora.client.feature.Feature;
 import dev.nexora.client.feature.FeatureCategory;
 
-/** Shared animation clock for NEXORA-owned HUD and render elements. */
+/** Shared animation clock for NEXRA-owned HUD and render elements. */
 public final class SyncAnimationsFeature extends Feature {
     private static long epochNanos = System.nanoTime();
     public SyncAnimationsFeature() {
