@@ -54,6 +54,7 @@ public final class FeatureManager {
   FEATURES.add(new BlockOverlayFeature());
   FEATURES.add(new FreeFpsFeature());
   FEATURES.add(new FrameEspFeature());
+  FEATURES.add(new NoParticlesFeature());
   initialized=true;
   ClientConfig.restoreFeatureStates();
  }

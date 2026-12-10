@@ -70,7 +70,7 @@ Status legend:
 | MeteorFly | Pending |
 | NameTag | Implemented in NEXRA — NEXRA name tags |
 | NoFluids | Implemented in NEXRA — cancels local fluid surface rendering when enabled |
-| NoRender | Pending |
+| NoRender | Existing foundation — NEXRA No Particles suppresses particle rendering; other render filters pending |
 | Optimization | Existing foundation — NEXRA performance controls |
 | Particles | Existing foundation — NEXRA particle system |
 | PingMarker | Pending |

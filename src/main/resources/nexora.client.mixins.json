@@ -13,7 +13,8 @@
     "TitleScreenNexraBrandMixin",
     "GameMenuScreenNexraBrandMixin",
     "MinecraftWindowTitleMixin",
-    "FluidRendererMixin"
+    "FluidRendererMixin",
+    "ParticleManagerMixin"
   ],
   "injectors": {
     "defaultRequire": 1
