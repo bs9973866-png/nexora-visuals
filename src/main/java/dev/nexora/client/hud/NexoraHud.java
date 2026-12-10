@@ -1,6 +1,7 @@
 package dev.nexora.client.hud;
 
 import dev.nexora.client.config.ClientConfig;
+import dev.nexora.client.render.UiDraw;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.entity.LivingEntity;
@@ -98,8 +99,8 @@ public final class NexoraHud {
 
     private static void panel(DrawContext context, int x, int y, int width, int height) {
         // Two-pass surface: dark translucent body and a subtle top highlight.
-        context.fill(x, y, x + width, y + height, 0xD90B0B0D);
-        context.fill(x, y, x + width, y + 1, 0x55FFFFFF);
-        context.fill(x, y + height - 1, x + width, y + height, 0x33FFFFFF);
+        UiDraw.rounded(context, x, y, width, height, Math.min(9, height / 2), 0xD90B0B0D);
+        context.fill(x + 8, y, x + width - 8, y + 1, 0x55FFFFFF);
+        context.fill(x + 8, y + height - 1, x + width - 8, y + height, 0x33FFFFFF);
     }
 }
