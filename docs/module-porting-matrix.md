@@ -131,6 +131,15 @@ Status legend:
 | TotemTracker | Existing foundation — totem count HUD exists; parity pending |
 | Xeaklt | Pending — behavior requires review before any implementation |
 
-### NEXRA HUD and world overlays already present\n\n- Armor Status: equipped armor count and average remaining durability.\n- Potion Status: active status-effect count.\n- Direction HUD: cardinal heading derived from player yaw.\n- Keystrokes: live WASD and jump key state display.\n- Ping HUD, FPS Graph, Clock HUD, Biome HUD, Totem Counter, Item Durability, Low Health Alert, Weather HUD and Entity Distance.\n- Tracers, Target Highlight and Frame ESP use cached world-space render data.\n\n## Current implementation note
+### NEXRA HUD and world overlays already present
+
+- Armor Status: equipped armor count and average remaining durability.
+- Potion Status: active status-effect count.
+- Direction HUD: cardinal heading derived from player yaw.
+- Keystrokes: live WASD and jump key state display.
+- Ping HUD, FPS Graph, Clock HUD, Biome HUD, Totem Counter, Item Durability, Low Health Alert, Weather HUD and Entity Distance.
+- Tracers, Target Highlight and Frame ESP use cached world-space render data.
+
+## Current implementation note
 
 The branch currently includes previously documented NEXRA systems plus a functional Auto Sprint module. The inventory intentionally distinguishes a working foundation from complete parity. A row is not considered complete merely because a similarly named toggle exists in the GUI. Each pending item must receive an actual implementation or be explicitly documented as incompatible, unsafe, or dependent on unavailable/unauthorized services.
