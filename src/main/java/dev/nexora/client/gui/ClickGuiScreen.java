@@ -97,7 +97,7 @@ public final class ClickGuiScreen extends Screen {
             int col = row % 2, line = row / 2;
             int cx = x + col * 254, cy = contentTop + line * 81;
             if (cy + 72 > H - 68) break;
-            boolean hover = hx >= cx && hx <= cx + 244 && hy >= cy && hy <= cy + 80;
+            boolean hover = hx >= cx && hx <= cx + 244 && hy >= cy && hy <= cy + 72;
             UiDraw.glass(c, cx, cy, 244, 72, 12, hover ? 1f : 0.86f, feature.isEnabled());
             if (feature.isEnabled()) UiDraw.rounded(c, cx + 10, cy + 11, 2, 48, 1, 0xFFE6E8ED);
             c.drawText(textRenderer, NexoraText.of(russianName(feature.getName())),
@@ -130,7 +130,7 @@ public final class ClickGuiScreen extends Screen {
         double mx = logicalX(click.x()), my = logicalY(click.y());
         int button = click.button();
         if (button == 0 && mx >= W - 100 && my >= 12 && my <= 60) {
-            MinecraftClient.getInstance().setScreen(new HudEditorScreen()); return true;
+            MinecraftClient.getInstance().setScreen(new HudEditorScreen(this)); return true;
         }
         if (button == 0 && mx >= W - 235 && my >= 78 && my <= 110) {
             enabledOnly = !enabledOnly; moduleScroll = 0; return true;
@@ -148,7 +148,7 @@ public final class ClickGuiScreen extends Screen {
                 .filter(f -> !enabledOnly || f.isEnabled()).skip(moduleScroll * 2L).limit(6).toList()) {
             int col = row % 2, line = row / 2, cx = 181 + col * 254, cy = contentTop + line * 81;
             if (cy + 72 > H - 68) break;
-            if (mx >= cx && mx <= cx + 244 && my >= cy && my <= cy + 80) {
+            if (mx >= cx && mx <= cx + 244 && my >= cy && my <= cy + 72) {
                 if (button == 0) {
                     feature.toggle();
                     NexoraToast.show("NEXORA  /  " + russianName(feature.getName()),
