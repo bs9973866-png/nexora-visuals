@@ -1,7 +1,7 @@
 {
-  "key.nexora.open_gui": "Open NEXORA menu",
+  "key.nexora.open_gui": "Open NEXRA menu",
   "key.nexora.hud_editor": "HUD editor",
   "key.nexora.appearance": "Appearance settings",
   "key.nexora.weather_quality": "Cycle weather quality preset",
-  "category.nexora": "NEXORA VISUALS"
+  "category.nexora": "NEXRA VISUALS"
 }
