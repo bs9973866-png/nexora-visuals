@@ -197,8 +197,39 @@ public final class ClickGuiScreen extends Screen {
     }
 
     private static String shortDescription(Feature f) {
-        String s = f.getDescription();
-        return s == null ? "NEXORA module" : s;
+        return switch (f.getName()) {
+            case "Keystrokes" -> "Показывает нажатия клавиш";
+            case "Armor Status" -> "Состояние экипированной брони";
+            case "Potion Status" -> "Активные эффекты зелий";
+            case "Direction HUD" -> "Компас и направление взгляда";
+            case "Ping HUD" -> "Задержка соединения с сервером";
+            case "FPS Graph" -> "История частоты кадров";
+            case "Clock HUD" -> "Игровое время и номер дня";
+            case "Biome HUD" -> "Название текущего биома";
+            case "Totem Counter" -> "Количество тотемов в инвентаре";
+            case "Item Durability" -> "Износ предмета в руке";
+            case "Low Health Alert" -> "Предупреждение о низком HP";
+            case "Coordinates" -> "Координаты игрока";
+            case "FPS Counter" -> "Текущая частота кадров";
+            case "Target Info" -> "Информация о цели под прицелом";
+            case "Target ESP" -> "Контур сущности под прицелом";
+            case "Tracers" -> "Линии к ближайшим сущностям";
+            case "Entity Distance" -> "Расстояние до ближайших целей";
+            case "Target Highlight" -> "Акцент на выбранной цели";
+            case "Custom Crosshair" -> "Минималистичный центральный прицел";
+            case "Weather" -> "Локальная симуляция погоды";
+            case "Fog" -> "Мягкие слои тумана";
+            case "World Tweaks" -> "Локальная атмосфера мира";
+            case "View Model" -> "Позиция и вращение предмета";
+            case "Swing Animation" -> "Профили анимации удара";
+            case "Blur + Bloom + Glow" -> "Размытие и свечение интерфейса";
+            case "FPS Boost" -> "Снижение нагрузки клиента";
+            case "Particle Optimizer" -> "Контроль бюджета частиц";
+            case "ESP Optimizer" -> "Оптимизация поиска целей";
+            case "Weather Lite" -> "Облегчённый рендер погоды";
+            case "HUD Motion Reduction" -> "Сдержанные анимации HUD";
+            default -> f.getDescription() == null ? "Модуль NEXORA" : f.getDescription();
+        };
     }
 
     private static String russianName(String name) {
