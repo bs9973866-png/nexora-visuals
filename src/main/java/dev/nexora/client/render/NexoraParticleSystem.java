@@ -116,6 +116,8 @@ public final class NexoraParticleSystem {
         boolean storm = weather == WeatherFeature.Weather.STORM || weather == WeatherFeature.Weather.BLIZZARD;
         boolean snow = weather == WeatherFeature.Weather.SNOW || weather == WeatherFeature.Weather.BLIZZARD;
         int density = Math.max(20, ClientConfig.particleDensity);
+        if (ClientConfig.fpsBoost) density = Math.min(density, 65);
+        if (ClientConfig.particleOptimizer) density = Math.min(density, 42);
         int spawn = Math.max(2, density / (snow ? 16 : 9));
         if (storm) spawn = (int)(spawn * 1.55);
         for (int i = 0; i < spawn; i++) spawnWeather(snow, storm);
@@ -343,6 +345,8 @@ public final class NexoraParticleSystem {
 
     private static void add(WorldParticle p) {
         int max = Math.max(80, ClientConfig.particleDensity * 12);
+        if (ClientConfig.fpsBoost) max = Math.min(max, 560);
+        if (ClientConfig.particleOptimizer) max = Math.min(max, 320);
         PARTICLES.add(p);
         while (PARTICLES.size() > max) PARTICLES.remove(0);
     }

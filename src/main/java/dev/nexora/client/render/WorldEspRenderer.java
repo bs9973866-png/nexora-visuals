@@ -17,8 +17,8 @@ import java.util.List;
 
 /** Cached world-space ESP and tracers, updated outside the render loop. */
 public final class WorldEspRenderer {
- private static final int MAX_TARGETS=20;
- private static final double SEARCH_RADIUS=24.0,SEARCH_RADIUS_SQUARED=SEARCH_RADIUS*SEARCH_RADIUS;
+ private static final int MAX_TARGETS=32;
+ private static final double SEARCH_RADIUS=28.0,SEARCH_RADIUS_SQUARED=SEARCH_RADIUS*SEARCH_RADIUS;
  private static final int REFRESH_INTERVAL_TICKS=5;
  private static final DrawStyle BOX_STYLE=DrawStyle.stroked(0xEFFFFFFF,1.35f);
  private static final DrawStyle TARGET_STYLE=DrawStyle.stroked(0xFFFF7D9B,1.8f);
@@ -32,11 +32,14 @@ public final class WorldEspRenderer {
  private static void refreshCache(MinecraftClient client){
   if(client.world!=cachedWorld){cachedWorld=client.world;CACHED_ENTITIES.clear();ticksUntilRefresh=0;}
   if((!isEnabled()&&!enabled("Tracers")&&!enabled("Entity Distance"))||client.world==null||client.player==null){CACHED_ENTITIES.clear();ticksUntilRefresh=0;return;}
-  if(++ticksUntilRefresh<REFRESH_INTERVAL_TICKS)return;ticksUntilRefresh=0;CACHED_ENTITIES.clear();
+  int refreshInterval=dev.nexora.client.config.ClientConfig.espOptimizer?9:dev.nexora.client.config.ClientConfig.fpsBoost?7:REFRESH_INTERVAL_TICKS;
+  if(++ticksUntilRefresh<refreshInterval)return;ticksUntilRefresh=0;CACHED_ENTITIES.clear();
   var player=client.player;var box=player.getBoundingBox().expand(SEARCH_RADIUS);
+  int entityBudget=dev.nexora.client.config.ClientConfig.espOptimizer?8:dev.nexora.client.config.ClientConfig.fpsBoost?14:MAX_TARGETS;
+  if(dev.nexora.client.config.ClientConfig.espOptimizer)box=player.getBoundingBox().expand(14);
   for(var entity:client.world.getOtherEntities(player,box,e->e instanceof LivingEntity l&&l.isAlive())){
    if(!(entity instanceof LivingEntity living)||living.squaredDistanceTo(player)>SEARCH_RADIUS_SQUARED)continue;
-   CACHED_ENTITIES.add(living);if(CACHED_ENTITIES.size()>=MAX_TARGETS)break;
+   CACHED_ENTITIES.add(living);if(CACHED_ENTITIES.size()>=entityBudget)break;
   }
  }
  private static void render(){

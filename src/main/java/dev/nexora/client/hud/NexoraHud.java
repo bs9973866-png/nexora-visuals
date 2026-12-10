@@ -23,15 +23,16 @@ public final class NexoraHud {
         if(!ClientConfig.hudEnabled||mc.options.hudHidden||mc.player==null)return;
         if(ClientConfig.watermarkEnabled&&ClientConfig.watermark.visible) {
             Element e=ClientConfig.watermark;c.getMatrices().pushMatrix();c.getMatrices().translate(12+e.x,12+e.y);c.getMatrices().scale(e.scale*ClientConfig.hudScale*e.widthScale,e.scale*ClientConfig.hudScale*e.heightScale);
-            panel(c,0,0,112,27,e.opacity*ClientConfig.hudOpacity*syncPulse);c.drawText(mc.textRenderer,NexoraText.of("NEXORA"),10,9,e.color,false);
-            c.fill(79,10,81,17,alpha(ClientConfig.hudAccent,e.opacity*ClientConfig.hudOpacity));c.getMatrices().popMatrix();
+            panel(c,0,0,126,31,e.opacity*ClientConfig.hudOpacity*syncPulse);UiDraw.rounded(c,7,6,18,18,6,alpha(ClientConfig.hudAccent,e.opacity*ClientConfig.hudOpacity));c.drawText(mc.textRenderer,NexoraText.of("N"),13,11,0xFF11131A,false);c.drawText(mc.textRenderer,NexoraText.of("NEXORA"),32,7,e.color,false);c.drawText(mc.textRenderer,NexoraText.of("VISUALS"),32,19,alpha(0xFFB7BBC8,e.opacity*ClientConfig.hudOpacity),false);c.getMatrices().popMatrix();
         }
         if(ClientConfig.islandEnabled&&ClientConfig.island.visible) {
             Element e=ClientConfig.island;String status=ClientConfig.showFps?mc.getCurrentFps()+" FPS":"VISUAL CLIENT";
-            int w=mc.textRenderer.getWidth(status)+24,center=c.getScaledWindowWidth()/2;
+            String ping=mc.getNetworkHandler()==null?"LOCAL":java.util.Optional.ofNullable(mc.getNetworkHandler().getPlayerListEntry(mc.player.getUuid())).map(e2->e2.getLatency()+" MS").orElse("LOCAL");
+            status=status+"  ·  "+ping;
+            int w=mc.textRenderer.getWidth(status)+42,center=c.getScaledWindowWidth()/2;
             c.getMatrices().pushMatrix();c.getMatrices().translate(center-w/2+e.x,12+e.y);c.getMatrices().scale(e.scale*ClientConfig.hudScale*e.widthScale,e.scale*ClientConfig.hudScale*e.heightScale);
-            panel(c,0,0,w,27,e.opacity*ClientConfig.hudOpacity*syncPulse);c.fill(12,23,16,27,alpha(ClientConfig.hudAccent,e.opacity*ClientConfig.hudOpacity));
-            c.drawText(mc.textRenderer,NexoraText.of(status),21,9,e.color,false);c.getMatrices().popMatrix();
+            panel(c,0,0,w,31,e.opacity*ClientConfig.hudOpacity*syncPulse);UiDraw.rounded(c,9,9,7,7,4,alpha(ClientConfig.hudAccent,e.opacity*ClientConfig.hudOpacity));
+            c.drawText(mc.textRenderer,NexoraText.of(status),23,11,e.color,false);c.getMatrices().popMatrix();
         }
         if(ClientConfig.targetInfoEnabled&&ClientConfig.targetInfo.visible&&mc.crosshairTarget instanceof EntityHitResult hit&&hit.getEntity() instanceof LivingEntity target&&target.isAlive()){
             Element e=ClientConfig.targetInfo;String name=target.getName().getString(),health=String.format(java.util.Locale.ROOT,"%.1f / %.1f HP",target.getHealth(),target.getMaxHealth());
@@ -51,8 +52,9 @@ public final class NexoraHud {
     }
     private static int alpha(int color,float opacity){return (Math.max(0,Math.min(255,Math.round(((color>>>24)&255)*opacity)))<<24)|(color&0xFFFFFF);}
     private static void panel(DrawContext c,int x,int y,int w,int h,float opacity){
-        UiDraw.rounded(c,x,y,w,h,Math.min(9,h/2),alpha(0xD90B0B0D,opacity));
-        c.fill(x+8,y,x+w-8,y+1,alpha(0x55FFFFFF,opacity));
-        c.fill(x+8,y+h-1,x+w-8,y+h,alpha(0x33FFFFFF,opacity));
+        UiDraw.rounded(c,x,y,w,h,Math.min(10,h/2),alpha(0xE90D111A,opacity));
+        UiDraw.outline(c,x,y,w,h,alpha(0x44FFFFFF,opacity));
+        c.fill(x+10,y+1,x+w-10,y+2,alpha(0x55FFFFFF,opacity));
+        c.fill(x+10,y+h-2,x+w-10,y+h-1,alpha(0x22FFFFFF,opacity));
     }
 }

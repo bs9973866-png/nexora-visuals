@@ -39,8 +39,9 @@ public final class ClickGuiScreen extends Screen {
         c.getMatrices().scale((float)scale,(float)scale);
         c.getMatrices().translate(-W/2f,-H/2f);
 
-        UiDraw.rounded(c,0,0,W,H,18,0xF20D0F14);
-        UiDraw.outline(c,0,0,W,H,0x45FFFFFF);
+        UiDraw.rounded(c,0,0,W,H,20,0xF20A0C12);
+        UiDraw.outline(c,0,0,W,H,0x55FFFFFF);
+        UiDraw.rounded(c,3,3,W-6,H-6,18,0x18000000);
         UiDraw.rounded(c,1,1,W-2,58,17,0xFF151821);
         c.fill(1,48,W-1,59,0xFF151821);
         c.fill(22,58,W-22,59,0x24FFFFFF);
@@ -49,7 +50,11 @@ public final class ClickGuiScreen extends Screen {
         c.drawText(textRenderer,NexoraText.of("N"),28,24,0xFF101116,false);
         c.drawText(textRenderer,NexoraText.of("NEXORA"),58,18,0xFFF5F6FA,false);
         c.drawText(textRenderer,NexoraText.of("ЦЕНТР УПРАВЛЕНИЯ"),58,34,0xFF888E9D,false);
-        c.drawText(textRenderer,NexoraText.of("ВНЕШНИЙ ВИД  ↗"),W-175,25,ClientConfig.clickGuiAccent,false);
+        UiDraw.rounded(c,W-183,17,158,27,9,0xFF222633);
+        c.drawText(textRenderer,NexoraText.of("СТУДИЯ ВНЕШНЕГО ВИДА  ↗"),W-174,26,ClientConfig.clickGuiAccent,false);
+        int activeCount=(int)FeatureManager.all().stream().filter(Feature::isEnabled).count();
+        UiDraw.rounded(c,W-183,49,158,3,2,0xFF343947);
+        UiDraw.rounded(c,W-183,49,Math.max(3,158*activeCount/Math.max(1,FeatureManager.all().size())),3,2,ClientConfig.clickGuiAccent);
 
         UiDraw.rounded(c,18,76,145,H-98,12,0xFF12151C);
         int i=0;
@@ -65,35 +70,36 @@ public final class ClickGuiScreen extends Screen {
 
         int contentX=185;
         c.drawText(textRenderer,NexoraText.of(selected.title().toUpperCase()),contentX,82,0xFFF5F6FA,false);
-        c.drawText(textRenderer,NexoraText.of("Управление визуальными модулями и эффектами"),contentX,100,0xFF858C9B,false);
-        c.drawText(textRenderer,NexoraText.of("ЛКМ  ВКЛ/ВЫКЛ     ПКМ  РЕЖИМ"),W-224,101,0xFF777F90,false);
+        c.drawText(textRenderer,NexoraText.of("МОДУЛИ  /  "+visibleFeaturesCount(selected)+" ДОСТУПНО"),contentX,82,0xFFF5F6FA,false);
+        c.drawText(textRenderer,NexoraText.of("Персональная панель визуальных эффектов"),contentX,100,0xFF858C9B,false);
+        c.drawText(textRenderer,NexoraText.of("ЛКМ  ПЕРЕКЛЮЧИТЬ     ПКМ  НАСТРОИТЬ"),W-238,101,0xFF777F90,false);
         featureStartY=128;
         int row=0;
         var visibleFeatures=FeatureManager.byCategory(selected);
-        int maxScroll=Math.max(0,visibleFeatures.size()-5);
+        int rows=(visibleFeatures.size()+1)/2;
+        int maxScroll=Math.max(0,rows-3);
         moduleScroll=Math.max(0,Math.min(moduleScroll,maxScroll));
-        for(Feature f:visibleFeatures.stream().skip(moduleScroll).toList()){
-            int ry=featureStartY+row*51;
-            if(ry+43>H-48)break;
-            UiDraw.rounded(c,contentX,ry,W-contentX-20,43,9,
-                    f.isEnabled()?0xFF202633:0xFF171B23);
-            if(f.isEnabled())UiDraw.rounded(c,contentX+9,ry+10,3,23,2,ClientConfig.clickGuiAccent);
-            c.drawText(textRenderer,NexoraText.of(russianName(f.getName())),contentX+21,ry+7,0xFFF1F3F8,false);
+        for(Feature f:visibleFeatures.stream().skip(moduleScroll*2L).limit(6).toList()){
+            int col=row%2, line=row/2;
+            int cardX=contentX+col*207, cardY=featureStartY+line*75;
+            if(cardY+65>H-48)break;
+            int cardW=196;
+            UiDraw.rounded(c,cardX,cardY,cardW,65,11, f.isEnabled()?0xFF242A38:0xFF171B24);
+            UiDraw.outline(c,cardX,cardY,cardW,65,f.isEnabled()?0x554F4B6B:0x20FFFFFF);
+            if(f.isEnabled())UiDraw.rounded(c,cardX+10,cardY+10,3,44,2,ClientConfig.clickGuiAccent);
+            c.drawText(textRenderer,NexoraText.of(russianName(f.getName())),cardX+20,cardY+10,0xFFF1F3F8,false);
             String detail=russianDescription(f.getName());
-            if(f instanceof WeatherFeature)detail="Погода: "+weatherName(WeatherFeature.getWeather())+"  · ПКМ сменить";
-            else if(f instanceof WorldTweaksFeature)detail="Время: "+WorldTweaksFeature.getPreset()+"  · ПКМ сменить";
-            else if(f instanceof ViewModelFeature)detail="Позиция / вращение / масштаб  · ПКМ настройки";
-            else if(f instanceof FogFeature)detail="Туман: "+fogName(FogFeature.getPreset())+"  · ПКМ сменить";
-            else if(f instanceof SwingAnimationFeature)detail="Удар: "+swingName(SwingAnimationFeature.getMode())+"  · ПКМ сменить";
-            c.drawText(textRenderer,NexoraText.of(detail),contentX+21,ry+24,0xFF9299A8,false);
-            int sx=W-55;
-            UiDraw.rounded(c,sx,ry+14,27,15,8,f.isEnabled()?ClientConfig.clickGuiAccent:0xFF414753);
-            UiDraw.rounded(c,f.isEnabled()?sx+14:sx+2,ry+16,11,11,6,0xFFF3F4F7);
+            if(f instanceof WeatherFeature)detail="Погода: "+weatherName(WeatherFeature.getWeather())+" · ПКМ";
+            else if(f instanceof WorldTweaksFeature)detail="Время: "+WorldTweaksFeature.getPreset()+" · ПКМ";
+            else if(f instanceof ViewModelFeature)detail="Позиция / вращение · ПКМ";
+            else if(f instanceof FogFeature)detail="Туман: "+fogName(FogFeature.getPreset())+" · ПКМ";
+            else if(f instanceof SwingAnimationFeature)detail="Удар: "+swingName(SwingAnimationFeature.getMode())+" · ПКМ";
+            c.drawText(textRenderer,NexoraText.of(detail.length()>28?detail.substring(0,27)+"…":detail),cardX+20,cardY+31,0xFF9299A8,false);
+            UiDraw.rounded(c,cardX+cardW-39,cardY+43,27,14,8,f.isEnabled()?ClientConfig.clickGuiAccent:0xFF414753);
+            UiDraw.rounded(c,f.isEnabled()?cardX+cardW-25:cardX+cardW-37,cardY+45,10,10,6,0xFFF3F4F7);
             row++;
         }
-        if(maxScroll>0){
-            c.drawText(textRenderer,NexoraText.of("ПРОКРУТКА  "+(moduleScroll+1)+"/"+visibleFeatures.size()),W-178,365,0xFF777F90,false);
-        }
+        if(maxScroll>0)c.drawText(textRenderer,NexoraText.of("СТРАНИЦА  "+(moduleScroll+1)+" / "+(maxScroll+1)),W-178,365,0xFF777F90,false);
 
         c.fill(20,H-39,W-20,H-38,0x24FFFFFF);
         c.drawText(textRenderer,NexoraText.of("RIGHT SHIFT  ЗАКРЫТЬ"),22,H-26,0xFF858C9B,false);
@@ -123,10 +129,10 @@ public final class ClickGuiScreen extends Screen {
             i++;
         }
         int row=0;
-        for(Feature f:FeatureManager.byCategory(selected).stream().skip(moduleScroll).toList()){
-            int ry=featureStartY+row*51;
-            if(ry+43>H-48)break;
-            if(mx>=180&&mx<=W-15&&my>=ry&&my<=ry+43){
+        for(Feature f:FeatureManager.byCategory(selected).stream().skip(moduleScroll*2L).limit(6).toList()){
+            int col=row%2,line=row/2,cardX=185+col*207,ry=featureStartY+line*75;
+            if(ry+65>H-48)break;
+            if(mx>=cardX&&mx<=cardX+196&&my>=ry&&my<=ry+65){
                 if(button==0)f.toggle();
                 else if(f instanceof WeatherFeature)WeatherFeature.cycleWeather();
                 else if(f instanceof FogFeature)FogFeature.cyclePreset();
@@ -143,7 +149,7 @@ public final class ClickGuiScreen extends Screen {
 
     @Override public boolean mouseScrolled(double mouseX,double mouseY,double horizontalAmount,double verticalAmount){
         double lx=logicalX(mouseX),ly=logicalY(mouseY);
-        if(lx>=180&&ly>=120&&ly<=H-45){int max=Math.max(0,FeatureManager.byCategory(selected).size()-5);moduleScroll=Math.max(0,Math.min(max,moduleScroll+(verticalAmount<0?1:-1)));return true;}
+        if(lx>=180&&ly>=120&&ly<=H-45){int max=Math.max(0,(FeatureManager.byCategory(selected).size()+1)/2-3);moduleScroll=Math.max(0,Math.min(max,moduleScroll+(verticalAmount<0?1:-1)));return true;}
         ClientConfig.clickGuiScale=ClientConfig.clamp(ClientConfig.clickGuiScale+(verticalAmount>0?0.05f:-0.05f),0.75f,1.35f);
         scale=ClientConfig.clickGuiScale;
         ClientConfig.save();
@@ -151,6 +157,7 @@ public final class ClickGuiScreen extends Screen {
     }
 
 
+    private static int visibleFeaturesCount(FeatureCategory category){return FeatureManager.byCategory(category).size();}
     private static String russianName(String name) {
         return switch(name) {
             case "Target ESP" -> "Подсветка сущностей";
@@ -173,6 +180,9 @@ public final class ClickGuiScreen extends Screen {
             case "Tracers" -> "Трассеры";
             case "Entity Distance" -> "Дистанция до сущностей";
             case "Target Highlight" -> "Выделение цели";
+            case "FPS Boost" -> "Ускорение FPS";
+            case "Particle Optimizer" -> "Оптимизация частиц";
+            case "ESP Optimizer" -> "Оптимизация ESP";
             case "Custom Crosshair" -> "Свой прицел";
             case "Keystrokes" -> "Клавиши";
             case "Armor Status" -> "Броня";
@@ -190,6 +200,9 @@ public final class ClickGuiScreen extends Screen {
             case "World Tweaks" -> "Локальная настройка времени и атмосферы";
             case "Tracers" -> "Линии до ближайших сущностей";
             case "Target Highlight" -> "Выделение сущности под прицелом";
+            case "FPS Boost" -> "Снижает нагрузку рендера NEXORA";
+            case "Particle Optimizer" -> "Адаптивный бюджет погоды и эффектов";
+            case "ESP Optimizer" -> "Уменьшает радиус и кэширует цели";
             default -> "Визуальный модуль NEXORA";
         };
     }

@@ -25,6 +25,9 @@ public final class FeatureManager {
   FEATURES.add(new UtilityFeature("Tracers","Depth-aware lines to nearby living entities",FeatureCategory.RENDER));
   FEATURES.add(new UtilityFeature("Entity Distance","Distance labels for nearby entities",FeatureCategory.RENDER));
   FEATURES.add(new UtilityFeature("Target Highlight","Emphasize entity under crosshair",FeatureCategory.COMBAT));
+  FEATURES.add(new OptimizationFeature("FPS Boost","Снижает внутреннюю нагрузку NEXORA и частоту тяжёлых обновлений",OptimizationFeature.Mode.FPS));
+  FEATURES.add(new OptimizationFeature("Particle Optimizer","Адаптивный лимит погоды, снега и визуальных частиц",OptimizationFeature.Mode.PARTICLES));
+  FEATURES.add(new OptimizationFeature("ESP Optimizer","Кэширование и уменьшение радиуса ESP для стабильного FPS",OptimizationFeature.Mode.ESP));
   initialized=true;
  }
  public static List<Feature> all(){return Collections.unmodifiableList(FEATURES);}
