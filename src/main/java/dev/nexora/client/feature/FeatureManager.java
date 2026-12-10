@@ -10,7 +10,7 @@ public final class FeatureManager {
   FEATURES.add(new HudFeature());FEATURES.add(new TargetInfoFeature());FEATURES.add(new TargetEspFeature());
   FEATURES.add(new CoordinatesFeature());FEATURES.add(new FpsFeature());FEATURES.add(new WatermarkFeature());
   FEATURES.add(new DynamicIslandFeature());FEATURES.add(new ChamParticlesFeature());FEATURES.add(new JumpCirclesFeature());
-  FEATURES.add(new SwingAnimationFeature());FEATURES.add(new WeatherFeature());FEATURES.add(new WorldTweaksFeature());
+  FEATURES.add(new SwingAnimationFeature());FEATURES.add(new FogFeature());FEATURES.add(new WeatherFeature());FEATURES.add(new WorldTweaksFeature());
   FEATURES.add(new ViewModelFeature());FEATURES.add(new PostFxFeature());FEATURES.add(new SyncAnimationsFeature());
   FEATURES.add(new KeystrokesFeature());FEATURES.add(new PotionStatusFeature());FEATURES.add(new ArmorStatusFeature());
   FEATURES.add(new DirectionFeature());FEATURES.add(new CustomCrosshairFeature());
