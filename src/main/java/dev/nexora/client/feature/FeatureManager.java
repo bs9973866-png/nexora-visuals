@@ -73,6 +73,7 @@ public final class FeatureManager {
   FEATURES.add(new LockSlotFeature());
   FEATURES.add(new ChangeHandFeature());
   FEATURES.add(new TrailsFeature());
+  FEATURES.add(new FireflyFeature());
   initialized=true;
   ClientConfig.restoreFeatureStates();
  }
@@ -94,7 +95,8 @@ public final class FeatureManager {
   find("No Darkness").filter(NoDarknessFeature.class::isInstance).map(NoDarknessFeature.class::cast).filter(Feature::isEnabled).ifPresent(NoDarknessFeature::tick);
   find("No FOV Effect").filter(NoFovEffectFeature.class::isInstance).map(NoFovEffectFeature.class::cast).filter(Feature::isEnabled).ifPresent(NoFovEffectFeature::tick);
   find("Change Hand").filter(ChangeHandFeature.class::isInstance).map(ChangeHandFeature.class::cast).filter(Feature::isEnabled).ifPresent(ChangeHandFeature::tick);
-  find("Trails").filter(TrailsFeature.class::isInstance).map(TrailsFeature.class::cast).ifPresent(TrailsFeature::tick);
+  find("Trails").filter(TrailsFeature.class::isInstance).map(TrailsFeature.class::cast).filter(Feature::isEnabled).ifPresent(TrailsFeature::tick);
+  find("Firefly").filter(FireflyFeature.class::isInstance).map(FireflyFeature.class::cast).filter(Feature::isEnabled).ifPresent(FireflyFeature::tick);
   find("Effect Remind").filter(EffectRemindFeature.class::isInstance).map(EffectRemindFeature.class::cast).filter(Feature::isEnabled).ifPresent(EffectRemindFeature::tick);
   find("Quick Respawn").filter(QuickRespawnFeature.class::isInstance).map(QuickRespawnFeature.class::cast).filter(Feature::isEnabled).ifPresent(QuickRespawnFeature::tick);
   find("Auto Eat").filter(AutoEatFeature.class::isInstance).map(AutoEatFeature.class::cast).filter(Feature::isEnabled).ifPresent(AutoEatFeature::tick);

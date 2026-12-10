@@ -153,6 +153,17 @@ public final class NexoraParticleSystem {
         }
     }
 
+    public static void fireflyPulse() {
+        MinecraftClient mc = MinecraftClient.getInstance();
+        if (mc.player == null || mc.world == null) return;
+        double angle = random() * Math.PI * 2.0;
+        double radius = 0.7 + random() * 1.5;
+        Vec3d position = mc.player.getPos().add(Math.cos(angle) * radius, 0.35 + random() * 1.7, Math.sin(angle) * radius);
+        Vec3d velocity = new Vec3d(-Math.sin(angle) * 0.004, 0.004 + random() * 0.004, Math.cos(angle) * 0.004);
+        add(new WorldParticle(position, velocity, 70 + (int)(random() * 35), 0.03 + random() * 0.02,
+                (int)(random() * ACCENT_STYLES.length), Kind.ACCENT));
+    }
+
     public static void ambientAccent() {
         MinecraftClient mc = MinecraftClient.getInstance();
         if (mc.player == null || mc.world == null || !ClientConfig.customParticles) return;
