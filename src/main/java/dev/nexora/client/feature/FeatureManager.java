@@ -61,6 +61,9 @@ public final class FeatureManager {
   FEATURES.add(new NoVignetteFeature());
   FEATURES.add(new NoUnderwaterOverlayFeature());
   FEATURES.add(new NoInWallOverlayFeature());
+  FEATURES.add(new NoNauseaFeature());
+  FEATURES.add(new NoDarknessFeature());
+  FEATURES.add(new NoFovEffectFeature());
   initialized=true;
   ClientConfig.restoreFeatureStates();
  }
@@ -78,6 +81,9 @@ public final class FeatureManager {
   find("Armor Notifier").filter(ArmorNotifierFeature.class::isInstance).map(ArmorNotifierFeature.class::cast).filter(Feature::isEnabled).ifPresent(ArmorNotifierFeature::tick);
   find("Free FPS").filter(FreeFpsFeature.class::isInstance).map(FreeFpsFeature.class::cast).filter(Feature::isEnabled).ifPresent(FreeFpsFeature::tick);
   find("No Vignette").filter(NoVignetteFeature.class::isInstance).map(NoVignetteFeature.class::cast).filter(Feature::isEnabled).ifPresent(NoVignetteFeature::tick);
+  find("No Nausea").filter(NoNauseaFeature.class::isInstance).map(NoNauseaFeature.class::cast).filter(Feature::isEnabled).ifPresent(NoNauseaFeature::tick);
+  find("No Darkness").filter(NoDarknessFeature.class::isInstance).map(NoDarknessFeature.class::cast).filter(Feature::isEnabled).ifPresent(NoDarknessFeature::tick);
+  find("No FOV Effect").filter(NoFovEffectFeature.class::isInstance).map(NoFovEffectFeature.class::cast).filter(Feature::isEnabled).ifPresent(NoFovEffectFeature::tick);
   find("Effect Remind").filter(EffectRemindFeature.class::isInstance).map(EffectRemindFeature.class::cast).filter(Feature::isEnabled).ifPresent(EffectRemindFeature::tick);
   find("Quick Respawn").filter(QuickRespawnFeature.class::isInstance).map(QuickRespawnFeature.class::cast).filter(Feature::isEnabled).ifPresent(QuickRespawnFeature::tick);
   find("Auto Eat").filter(AutoEatFeature.class::isInstance).map(AutoEatFeature.class::cast).filter(Feature::isEnabled).ifPresent(AutoEatFeature::tick);
