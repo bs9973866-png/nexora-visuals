@@ -95,7 +95,7 @@ public final class NexoraParticleSystem {
         for (Vec3d impact : rainImpacts) {
             splash(impact);
             RAIN_RIPPLES.add(new RainRipple(impact.add(0, 0.012, 0), 0.035, 0, 24));
-            if (RAIN_RIPPLES.size() > 180) RAIN_RIPPLES.remove(0);
+            if (RAIN_RIPPLES.size() > 40) RAIN_RIPPLES.remove(0);
         }
         compactSnowUnderPlayer(mc);
 
@@ -192,7 +192,7 @@ public final class NexoraParticleSystem {
         MinecraftClient mc = MinecraftClient.getInstance();
         int px = mc.player.getBlockX(), pz = mc.player.getBlockZ();
         // Half-block snow cells create a continuous, gently sloped blanket.
-        for (int i = 0; i < 48; i++) {
+        for (int i = 0; i < 72; i++) {
             double wx = px + (random() - 0.5) * 16.0;
             double wz = pz + (random() - 0.5) * 16.0;
             int gx = (int)Math.floor(wx * 2.0);
@@ -204,7 +204,7 @@ public final class NexoraParticleSystem {
             if (state.isAir() || !state.getFluidState().isEmpty()
                     || state.getCollisionShape(mc.world, support).isEmpty()) continue;
             SnowCell cell = new SnowCell(gx, gz);
-            float growth = 0.006f + (float)random() * 0.004f;
+            float growth = 0.024f + (float)random() * 0.020f;
             SNOW_COVER.put(cell, Math.min(0.48f, SNOW_COVER.getOrDefault(cell, 0f) + growth));
         }
     }
@@ -307,9 +307,9 @@ public final class NexoraParticleSystem {
                 double radius = ripple.radius * (ring == 0 ? 1.0 : 0.62);
                 int ringAlpha = (int)(alpha * (ring == 0 ? 1.0 : 0.72));
                 int color = (ringAlpha << 24) | (ring == 0 ? 0x00D9F5FF : 0x00FFFFFF);
-                for (int i = 0; i < 28; i++) {
-                    double a0 = Math.PI * 2.0 * i / 28.0;
-                    double a1 = Math.PI * 2.0 * (i + 1) / 28.0;
+                for (int i = 0; i < 18; i++) {
+                    double a0 = Math.PI * 2.0 * i / 18.0;
+                    double a1 = Math.PI * 2.0 * (i + 1) / 18.0;
                     Vec3d p0 = ripple.center.add(Math.cos(a0) * radius, 0, Math.sin(a0) * radius);
                     Vec3d p1 = ripple.center.add(Math.cos(a1) * radius, 0, Math.sin(a1) * radius);
                     GizmoDrawing.line(p0, p1, color, ring == 0 ? 1.0f : 0.65f);
