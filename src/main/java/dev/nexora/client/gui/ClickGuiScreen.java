@@ -79,8 +79,7 @@ public final class ClickGuiScreen extends Screen {
         int contentX=185;
         c.drawText(textRenderer,NexoraText.of(selected.title().toUpperCase()),contentX,82,0xFFF5F6FA,false);
         int enabledInCategory=(int)FeatureManager.byCategory(selected).stream().filter(Feature::isEnabled).count();
-        c.drawText(textRenderer,NexoraText.of("МОДУЛИ  /  "+enabledInCategory+" ВКЛЮЧЕНО"),contentX,82,0xFFF5F6FA,false);
-        c.drawText(textRenderer,NexoraText.of("Персональная панель визуальных эффектов"),contentX,100,0xFF858C9B,false);
+        c.drawText(textRenderer,NexoraText.of("МОДУЛИ  /  "+enabledInCategory+" ИЗ "+FeatureManager.byCategory(selected).size()+" ВКЛЮЧЕНО"),contentX,100,0xFF858C9B,false);
         UiDraw.rounded(c,W-238,91,105,23,7,enabledOnly?0xFF343047:0xFF1B202A);
         c.drawText(textRenderer,NexoraText.of(enabledOnly?"● ВКЛЮЧЁННЫЕ":"ВСЕ МОДУЛИ"),W-230,99,enabledOnly?ClientConfig.clickGuiAccent:0xFFADB3C0,false);
         boolean anyEnabled=FeatureManager.byCategory(selected).stream().anyMatch(Feature::isEnabled);
@@ -140,7 +139,7 @@ public final class ClickGuiScreen extends Screen {
         if(button==0&&mx>=W/2-75&&mx<=W/2+75&&my>=H-38&&my<=H-12){MinecraftClient.getInstance().setScreen(new HudEditorScreen());return true;}
         if(button!=0&&button!=1)return super.mouseClicked(click,doubled);
         if(button==0&&mx>=15&&mx<=52&&my>=12&&my<=52){
-            int[] accents={0xFFB7A5FF,0xFF71D6C2,0xFF78A9FF,0xFFFFA86B,0xFFFF7EAA,0xFFE6D879};
+            int[] accents={0xFFE6E8ED,0xFFB8BDC8,0xFF8D94A1,0xFFFFFFFF};
             int next=0;
             for(int n=0;n<accents.length;n++)if(accents[n]==ClientConfig.clickGuiAccent)next=(n+1)%accents.length;
             ClientConfig.clickGuiAccent=accents[next];
