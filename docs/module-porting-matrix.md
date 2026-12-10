@@ -1,0 +1,136 @@
+# NEXRA module porting matrix
+
+This inventory records feature names present in the user-provided archive as a scope checklist. It is not copied implementation code. Every NEXRA implementation is written independently and reviewed for current Fabric 1.21.11 APIs, user privacy, server rules, and safe handling of credentials.
+
+Status legend:
+- **Implemented in NEXRA** — independently implemented and registered in the current branch.
+- **Existing foundation** — a related NEXRA system exists, but parity and runtime behavior still need review.
+- **Pending** — not yet ported; do not treat as available functionality.
+
+## Player (10)
+
+| Source feature | NEXRA status |
+|---|---|
+| AutoEat | Pending |
+| AutoSprint | Implemented in NEXRA — Auto Sprint |
+| AutoSwap | Pending |
+| FastExp | Pending |
+| HealHelper | Pending |
+| ItemScroller | Pending |
+| LockSlot | Pending |
+| QuickRespawn | Pending |
+| ShiftTap | Pending |
+| TapeMouse | Pending |
+
+## Render and visual (67)
+
+| Source feature | NEXRA status |
+|---|---|
+| Ambience | Pending |
+| Animations | Existing foundation — animation synchronization exists; parity pending |
+| ArmorDurabilityTag | Existing foundation — item durability HUD exists; parity pending |
+| ArmorNotifier | Pending |
+| AspectRatio | Pending |
+| BlockOverlay | Pending |
+| Cape | Implemented in NEXRA — original NEXRA cape |
+| ChangeHand | Pending |
+| ClickGui | Existing foundation — NEXRA Click GUI |
+| Cooldowns | Pending |
+| Cosmetics | Existing foundation — NEXRA cape and name tags; catalogue pending |
+| Crosshair | Existing foundation — NEXRA custom crosshair |
+| Cubes | Pending |
+| CustomHand | Existing foundation — view-model controls; parity pending |
+| CustomHitBox | Pending |
+| CustomModels | Pending |
+| CustomWorld | Existing foundation — world tweaks and local weather |
+| EffectRemind | Pending |
+| Emotions | Pending |
+| Firefly | Pending |
+| FogBlur | Existing foundation — fog and post-processing controls; parity pending |
+| FrameESP | Pending |
+| FriendLabels | Pending |
+| FriendMarkers | Pending |
+| FriendScreen | Pending |
+| Gamma | Pending |
+| GuiCustomized | Existing foundation — NEXRA theme and appearance settings |
+| Hands | Existing foundation — view-model controls |
+| Hats | Pending |
+| HitBubbles | Pending |
+| HitColor | Pending |
+| HitCounter | Pending |
+| HitRange | Pending |
+| Hud | Existing foundation — NEXRA HUD and editor |
+| ItemHelper | Pending |
+| ItemPhysic | Pending |
+| JumpCircle | Existing foundation — jump circles |
+| Karaoke | Pending |
+| KillEffect | Pending |
+| MainMenu | Existing foundation — NEXRA branded main menu overlay; full redesign pending |
+| Markers | Implemented in NEXRA — persistent local waypoints |
+| MeteorFly | Pending |
+| NameTag | Implemented in NEXRA — NEXRA name tags |
+| NoFluids | Pending |
+| NoRender | Pending |
+| Optimization | Existing foundation — NEXRA performance controls |
+| Particles | Existing foundation — NEXRA particle system |
+| PingMarker | Pending |
+| PotionHighlight | Pending |
+| Prediction | Pending |
+| Saturation | Pending |
+| Scoreboard | Pending |
+| SeeInvisible | Pending |
+| ShulkerPreview | Pending |
+| SpeechBubbles | Pending |
+| Split | Pending |
+| SwingAnimation | Existing foundation — swing animation controls |
+| TargetESP | Existing foundation — NEXRA target ESP |
+| TimeChanger | Existing foundation — world time presets |
+| TntTimer | Pending |
+| Trails | Pending |
+| TrapTimer | Pending |
+| ViewModel | Existing foundation — NEXRA view-model controls |
+| Wave | Pending |
+| WorldLines | Pending |
+| WorldLyrics | Pending |
+| Zoom | Pending |
+
+## Miscellaneous and server utilities (32)
+
+| Source feature | NEXRA status |
+|---|---|
+| AhResell | Pending — requires independent design and server-policy review |
+| AnarchyFinder | Pending — requires independent design and server-policy review |
+| AucSearch | Pending — requires independent design and server-policy review |
+| AutoEvent | Pending — event providers must be public/authorized; no embedded credentials |
+| AutoLogin | Pending — credentials must never be stored in plaintext or copied from source |
+| AutoMessage | Pending |
+| AutoReconnect | Pending |
+| AutoResell | Pending — requires independent design and server-policy review |
+| ChatHelper | Pending |
+| ChestSorter | Pending |
+| ClanInvest | Pending — requires independent design and server-policy review |
+| CustomSword | Pending |
+| Events | Pending — NEXRA events dashboard and authorized data providers |
+| FakePlayer | Pending — local-only behavior to be assessed |
+| FastLabel | Pending |
+| FreeFPS | Pending |
+| Freelook | Pending |
+| FTHelper | Pending — server-specific integration must use authorized public interfaces |
+| Globals | Pending |
+| HWHelper | Pending — server-specific integration must use authorized public interfaces |
+| InventoryManager | Pending |
+| Joiner | Pending |
+| Macros | Pending — user-configurable actions only |
+| Mines | Pending — server-specific integration must use authorized public interfaces |
+| NoCapsLock | Pending |
+| PickUpLogger | Pending |
+| Protect | Pending |
+| PvPSafe | Pending |
+| ServerPackUnlocker | Pending — requires compatibility and server-policy review |
+| StreamerMode | Pending |
+| TotemTracker | Existing foundation — totem count HUD exists; parity pending |
+| Xeaklt | Pending — behavior requires review before any implementation |
+
+## Current implementation note
+
+The branch currently includes previously documented NEXRA systems plus a functional Auto Sprint module. The inventory intentionally distinguishes a working foundation from complete parity. A row is not considered complete merely because a similarly named toggle exists in the GUI. Each pending item must receive an actual implementation or be explicitly documented as incompatible, unsafe, or dependent on unavailable/unauthorized services.
