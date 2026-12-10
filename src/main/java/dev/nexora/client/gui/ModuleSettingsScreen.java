@@ -92,6 +92,11 @@ public final class ModuleSettingsScreen extends Screen {
                     feature.isEnabled() ? "Модуль активирован" : "Модуль отключён");
             return true;
         }
+        if (hasHudControls() && x >= left + 25 && x <= left + 200
+                && y >= top + 265 && y <= top + 290) {
+            MinecraftClient.getInstance().setScreen(new HudEditorScreen(this));
+            return true;
+        }
         if (hasHudControls() && y >= top + 205 && y <= top + 239) {
             if (x >= left + 215 && x <= left + 280) {
                 ClientConfig.hudScale = ClientConfig.clamp(ClientConfig.hudScale
@@ -99,9 +104,6 @@ public final class ModuleSettingsScreen extends Screen {
             } else if (x >= left + 455 && x <= left + 520) {
                 ClientConfig.hudOpacity = ClientConfig.clamp(ClientConfig.hudOpacity
                         + (x < left + 484 ? -0.05f : 0.05f), 0.1f, 1f);
-            } else if (x >= left + 25 && x <= left + 200 && y >= top + 265) {
-                MinecraftClient.getInstance().setScreen(new HudEditorScreen());
-                return true;
             } else return super.mouseClicked(click, doubled);
             ClientConfig.save();
             return true;
