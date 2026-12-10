@@ -51,6 +51,7 @@ public final class FeatureManager {
   FEATURES.add(new HitCounterFeature());
   FEATURES.add(new NoFluidsFeature());
   FEATURES.add(new HitColorFeature());
+  FEATURES.add(new BlockOverlayFeature());
   initialized=true;
   ClientConfig.restoreFeatureStates();
  }

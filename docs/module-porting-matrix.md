@@ -31,7 +31,7 @@ Status legend:
 | ArmorDurabilityTag | Implemented in NEXRA — armor piece and durability HUD |
 | ArmorNotifier | Implemented in NEXRA — threshold alerts for equipped armor durability |
 | AspectRatio | Pending |
-| BlockOverlay | Pending |
+| BlockOverlay | Implemented in NEXRA — targeted block name and coordinates HUD |
 | Cape | Implemented in NEXRA — original NEXRA cape |
 | ChangeHand | Pending |
 | ClickGui | Existing foundation — NEXRA Click GUI |
