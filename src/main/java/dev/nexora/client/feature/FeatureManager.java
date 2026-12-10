@@ -55,6 +55,7 @@ public final class FeatureManager {
   FEATURES.add(new FreeFpsFeature());
   FEATURES.add(new FrameEspFeature());
   FEATURES.add(new NoParticlesFeature());
+  FEATURES.add(new NoHurtCamFeature());
   initialized=true;
   ClientConfig.restoreFeatureStates();
  }

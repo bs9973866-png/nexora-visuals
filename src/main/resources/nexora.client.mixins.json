@@ -14,7 +14,8 @@
     "GameMenuScreenNexraBrandMixin",
     "MinecraftWindowTitleMixin",
     "FluidRendererMixin",
-    "ParticleManagerMixin"
+    "ParticleManagerMixin",
+    "NoHurtCamMixin"
   ],
   "injectors": {
     "defaultRequire": 1
