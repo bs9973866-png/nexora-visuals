@@ -20,6 +20,7 @@ public final class ClientConfig {
     public static boolean showCoordinates = false;
     public static boolean clickGuiBlur = true;
     public static boolean targetInfoEnabled = true;
+    public static boolean targetEspEnabled = true;
     public static float hudScale = 1.0f;
 
     private ClientConfig() {}
@@ -39,6 +40,7 @@ public final class ClientConfig {
             showCoordinates = data.showCoordinates;
             clickGuiBlur = data.clickGuiBlur;
             targetInfoEnabled = data.targetInfoEnabled;
+            targetEspEnabled = data.targetEspEnabled;
             hudScale = Math.max(0.65f, Math.min(1.5f, data.hudScale));
         } catch (IOException | JsonParseException exception) {
             System.err.println("[NEXORA] Could not load config: " + exception.getMessage());
@@ -54,6 +56,7 @@ public final class ClientConfig {
         data.showCoordinates = showCoordinates;
         data.clickGuiBlur = clickGuiBlur;
         data.targetInfoEnabled = targetInfoEnabled;
+        data.targetEspEnabled = targetEspEnabled;
         data.hudScale = hudScale;
         try {
             Files.createDirectories(FILE.getParent());
@@ -71,6 +74,7 @@ public final class ClientConfig {
         boolean showCoordinates = false;
         boolean clickGuiBlur = true;
         boolean targetInfoEnabled = true;
+        boolean targetEspEnabled = true;
         float hudScale = 1.0f;
     }
 }
