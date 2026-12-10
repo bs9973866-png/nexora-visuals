@@ -36,6 +36,7 @@ public final class FeatureManager {
   FEATURES.add(new OptimizationFeature("HUD Motion Reduction","Убирает необязательную анимацию интерфейса",OptimizationFeature.Mode.HUD));
   FEATURES.add(new AutoSprintFeature());
   FEATURES.add(new GammaFeature());
+  FEATURES.add(new ZoomFeature());
   initialized=true;
   ClientConfig.restoreFeatureStates();
  }
@@ -49,5 +50,6 @@ public final class FeatureManager {
   find("Jump Circles").filter(JumpCirclesFeature.class::isInstance).map(JumpCirclesFeature.class::cast).ifPresent(JumpCirclesFeature::tick);
   if(find("World Tweaks").map(Feature::isEnabled).orElse(false))WorldTweaksFeature.apply();
   find("Gamma").filter(GammaFeature.class::isInstance).map(GammaFeature.class::cast).filter(Feature::isEnabled).ifPresent(GammaFeature::tick);
+  find("Zoom").filter(ZoomFeature.class::isInstance).map(ZoomFeature.class::cast).filter(Feature::isEnabled).ifPresent(ZoomFeature::tick);
  }
 }
