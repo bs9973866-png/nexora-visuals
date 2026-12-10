@@ -3,7 +3,7 @@ import dev.nexora.client.config.ClientConfig;import dev.nexora.client.render.Nex
 import net.minecraft.client.gui.Click;import net.minecraft.client.gui.DrawContext;import net.minecraft.client.gui.screen.Screen;import net.minecraft.text.Text;
 /** Global appearance controls wired to live render settings. */
 public final class AppearanceScreen extends Screen {
- private int page;private final Screen parent;private static final int[] COLORS={0xFFB7A5FF,0xFF71D6C2,0xFF78A9FF,0xFFFFA86B,0xFFFF7EAA,0xFFE6D879};
+ private int page;private final Screen parent;private static final int[] COLORS={0xFFE6E8ED,0xFFB8BDC8,0xFF8D94A1,0xFFFFFFFF};
  public AppearanceScreen(){this(null);}
  public AppearanceScreen(Screen parent){super(Text.literal("NEXORA APPEARANCE"));this.parent=parent;}
  @Override public void render(DrawContext c,int mx,int my,float d){c.fill(0,0,width,height,0xC9000000);int w=500,h=330,x=(width-w)/2,y=(height-h)/2;UiDraw.rounded(c,x,y,w,h,18,0xF20D1017);UiDraw.outline(c,x,y,w,h,0x44FFFFFF);
