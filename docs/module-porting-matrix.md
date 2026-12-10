@@ -106,7 +106,7 @@ Status legend:
 | AutoMessage | Pending |
 | AutoReconnect | Implemented in NEXRA — retries the last server up to two times with a five-second delay |
 | AutoResell | Pending — requires independent design and server-policy review |
-| ChatHelper | Pending |
+| ChatHelper | Implemented in NEXRA — local coordinate/dimension/help commands and clipboard support |
 | ChestSorter | Pending |
 | ClanInvest | Pending — requires independent design and server-policy review |
 | CustomSword | Pending |
