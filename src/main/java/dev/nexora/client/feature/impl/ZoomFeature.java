@@ -9,14 +9,15 @@ public final class ZoomFeature extends Feature {
     private Double previousFov;
 
     public ZoomFeature() {
-        super("Zoom", "Narrows the client field of view while enabled", FeatureCategory.VISUALS, false);
+        super("Zoom", "Smoothly narrows the client field of view while enabled", FeatureCategory.VISUALS, false);
     }
 
     public void tick() {
         MinecraftClient client = MinecraftClient.getInstance();
         if (client.options == null) return;
         if (previousFov == null) previousFov = client.options.getFov().getValue().doubleValue();
-        if (client.options.getFov().getValue() > 30) client.options.getFov().setValue(30);
+        int current = client.options.getFov().getValue();
+        if (current > 30) client.options.getFov().setValue(Math.max(30, current - 4));
     }
 
     @Override protected void onEnable() {
