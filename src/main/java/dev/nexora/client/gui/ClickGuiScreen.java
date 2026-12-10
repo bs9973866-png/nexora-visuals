@@ -20,6 +20,7 @@ public final class ClickGuiScreen extends Screen {
     private static final int W=620, H=410;
     private FeatureCategory selected=FeatureCategory.COMBAT;
     private int featureStartY;
+    private int moduleScroll;
     private double scale=1.0;
 
     public ClickGuiScreen(){super(Text.literal("NEXORA CONTROL CENTER"));}
@@ -65,7 +66,10 @@ public final class ClickGuiScreen extends Screen {
         c.drawText(textRenderer,NexoraText.of("LMB  TOGGLE     RMB  SETTINGS"),W-224,101,0xFF777F90,false);
         featureStartY=128;
         int row=0;
-        for(Feature f:FeatureManager.byCategory(selected)){
+        var visibleFeatures=FeatureManager.byCategory(selected);
+        int maxScroll=Math.max(0,visibleFeatures.size()-5);
+        moduleScroll=Math.max(0,Math.min(moduleScroll,maxScroll));
+        for(Feature f:visibleFeatures.stream().skip(moduleScroll).toList()){
             int ry=featureStartY+row*51;
             if(ry+43>H-48)break;
             UiDraw.rounded(c,contentX,ry,W-contentX-20,43,9,
@@ -81,6 +85,9 @@ public final class ClickGuiScreen extends Screen {
             UiDraw.rounded(c,sx,ry+14,27,15,8,f.isEnabled()?ClientConfig.clickGuiAccent:0xFF414753);
             UiDraw.rounded(c,f.isEnabled()?sx+14:sx+2,ry+16,11,11,6,0xFFF3F4F7);
             row++;
+        }
+        if(maxScroll>0){
+            c.drawText(textRenderer,NexoraText.of("SCROLL MODULES  "+(moduleScroll+1)+"/"+visibleFeatures.size()),W-178,365,0xFF777F90,false);
         }
 
         c.fill(20,H-39,W-20,H-38,0x24FFFFFF);
@@ -109,7 +116,7 @@ public final class ClickGuiScreen extends Screen {
             i++;
         }
         int row=0;
-        for(Feature f:FeatureManager.byCategory(selected)){
+        for(Feature f:FeatureManager.byCategory(selected).stream().skip(moduleScroll).toList()){
             int ry=featureStartY+row*51;
             if(ry+43>H-48)break;
             if(mx>=180&&mx<=W-15&&my>=ry&&my<=ry+43){
@@ -126,6 +133,7 @@ public final class ClickGuiScreen extends Screen {
     }
 
     @Override public boolean mouseScrolled(double mouseX,double mouseY,double horizontalAmount,double verticalAmount){
+        if(mouseX>=180&&mouseY>=120&&mouseY<=H-45){int max=Math.max(0,FeatureManager.byCategory(selected).size()-5);moduleScroll=Math.max(0,Math.min(max,moduleScroll+(verticalAmount<0?1:-1)));return true;}
         ClientConfig.clickGuiScale=ClientConfig.clamp(ClientConfig.clickGuiScale+(verticalAmount>0?0.05f:-0.05f),0.75f,1.35f);
         scale=ClientConfig.clickGuiScale;
         ClientConfig.save();
