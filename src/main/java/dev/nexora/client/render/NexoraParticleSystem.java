@@ -8,7 +8,7 @@ import net.minecraft.client.render.DrawStyle;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
-import net.minecraft.util.math.Heightmap;
+import net.minecraft.world.Heightmap;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.debug.gizmo.GizmoDrawing;
 import java.util.ArrayList;
