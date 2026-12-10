@@ -25,7 +25,7 @@ public final class ModuleSettingsScreen extends Screen {
     }
 
     private boolean hasHudControls() {
-        return feature.getCategory() == FeatureCategory.HUD
+        return (feature.getCategory() == FeatureCategory.HUD && !feature.getName().equals("Weather HUD"))
                 || feature.getName().equals("Target Info");
     }
     private boolean hasEspControls() {
