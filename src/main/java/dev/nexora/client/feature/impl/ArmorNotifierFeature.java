@@ -5,6 +5,7 @@ import dev.nexora.client.feature.FeatureCategory;
 import dev.nexora.client.hud.NexoraToast;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.item.ItemStack;
+import net.minecraft.entity.EquipmentSlot;
 
 /** Warns once when an equipped armor piece crosses durability thresholds. */
 public final class ArmorNotifierFeature extends Feature {
@@ -17,11 +18,11 @@ public final class ArmorNotifierFeature extends Feature {
     public void tick() {
         MinecraftClient client = MinecraftClient.getInstance();
         if (client.player == null) return;
-        int slot = 0;
-        for (ItemStack stack : client.player.getArmorItems()) {
-            if (slot >= lastStage.length) break;
+        EquipmentSlot[] armorSlots = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+        for (int slot = 0; slot < armorSlots.length; slot++) {
+            ItemStack stack = client.player.getEquippedStack(armorSlots[slot]);
             if (stack.isEmpty() || !stack.isDamageable()) {
-                lastStage[slot++] = -1;
+                lastStage[slot] = -1;
                 continue;
             }
             int remaining = Math.max(0, Math.round(100f * (stack.getMaxDamage() - stack.getDamage()) / stack.getMaxDamage()));
@@ -30,7 +31,7 @@ public final class ArmorNotifierFeature extends Feature {
                 String level = stage == 3 ? "КРИТИЧЕСКИЙ ИЗНОС" : stage == 2 ? "ОСТАЛОСЬ МАЛО ПРОЧНОСТИ" : "ИЗНОС БРОНИ";
                 NexoraToast.show("NEXRA · БРОНЯ", stack.getName().getString() + " · " + remaining + "% · " + level);
             }
-            lastStage[slot++] = stage;
+            lastStage[slot] = stage;
         }
     }
 
