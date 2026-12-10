@@ -92,7 +92,7 @@ Status legend:
 | Wave | Pending |
 | WorldLines | Pending |
 | WorldLyrics | Pending |
-| Zoom | Pending |
+| Zoom | Implemented in NEXRA — reversible client FOV zoom with restoration |
 
 ## Miscellaneous and server utilities (32)
 
