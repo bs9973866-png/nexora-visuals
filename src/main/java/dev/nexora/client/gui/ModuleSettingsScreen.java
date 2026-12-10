@@ -28,6 +28,14 @@ public final class ModuleSettingsScreen extends Screen {
         return feature.getCategory() == FeatureCategory.HUD
                 || feature.getName().equals("Target Info");
     }
+    private boolean hasEspControls() {
+        return feature.getName().equals("Target ESP")
+                || feature.getName().equals("Target Highlight")
+                || feature.getName().equals("Tracers");
+    }
+    private boolean hasCrosshairControls() {
+        return feature.getName().equals("Custom Crosshair");
+    }
 
     @Override public void render(DrawContext c, int mx, int my, float delta) {
         c.fill(0, 0, width, height, 0xB9000000);
@@ -67,6 +75,38 @@ public final class ModuleSettingsScreen extends Screen {
                     left + 36, top + 259, 0xFF7E8997, false);
             UiDraw.badge(c, left + 36, top + 270, 145, "OPEN HUD STUDIO",
                     0x443E4856, 0xFFE6E8ED);
+        } else if (hasEspControls()) {
+            UiDraw.glass(c, left + 20, top + 176, 508, 116, 12, 0.82f, false);
+            c.drawText(textRenderer, NexoraText.of("TARGETING PRECISION"), left + 36, top + 191, 0xFFF0F2F5, false);
+            c.drawText(textRenderer, NexoraText.of("RANGE"), left + 36, top + 219, 0xFF9AA4B0, false);
+            float rangeP = (ClientConfig.targetEspRange - 8f) / 56f;
+            UiDraw.rounded(c, left + 145, top + 221, 245, 5, 3, 0x553E4854);
+            UiDraw.rounded(c, left + 145, top + 221, Math.max(3, (int)(245 * rangeP)), 5, 3, 0xFFE6E8ED);
+            UiDraw.badge(c, left + 398, top + 212, 67,
+                    Math.round(ClientConfig.targetEspRange) + " BLK", 0x33434D5A, 0xFFE6E8ED);
+            UiDraw.badge(c, left + 472, top + 212, 22, "−", 0x443E4856, 0xFFE6E8ED);
+            UiDraw.badge(c, left + 499, top + 212, 22, "+", 0x443E4856, 0xFFE6E8ED);
+            c.drawText(textRenderer, NexoraText.of("LINE WEIGHT"), left + 36, top + 256, 0xFF9AA4B0, false);
+            float thickP = (ClientConfig.targetEspThickness - 0.5f) / 2.5f;
+            UiDraw.rounded(c, left + 145, top + 258, 245, 5, 3, 0x553E4854);
+            UiDraw.rounded(c, left + 145, top + 258, Math.max(3, (int)(245 * thickP)), 5, 3, 0xFFE6E8ED);
+            UiDraw.badge(c, left + 398, top + 249, 67,
+                    String.format(java.util.Locale.ROOT, "%.1f PX", ClientConfig.targetEspThickness),
+                    0x33434D5A, 0xFFE6E8ED);
+            UiDraw.badge(c, left + 472, top + 249, 22, "−", 0x443E4856, 0xFFE6E8ED);
+            UiDraw.badge(c, left + 499, top + 249, 22, "+", 0x443E4856, 0xFFE6E8ED);
+        } else if (hasCrosshairControls()) {
+            UiDraw.glass(c, left + 20, top + 176, 508, 116, 12, 0.82f, false);
+            c.drawText(textRenderer, NexoraText.of("RETICLE SIZE"), left + 36, top + 191, 0xFFF0F2F5, false);
+            float sizeP = (ClientConfig.crosshairSize - 3f) / 11f;
+            UiDraw.rounded(c, left + 145, top + 222, 245, 5, 3, 0x553E4854);
+            UiDraw.rounded(c, left + 145, top + 222, Math.max(3, (int)(245 * sizeP)), 5, 3, 0xFFE6E8ED);
+            UiDraw.badge(c, left + 398, top + 213, 67,
+                    Math.round(ClientConfig.crosshairSize) + " PX", 0x33434D5A, 0xFFE6E8ED);
+            UiDraw.badge(c, left + 472, top + 213, 22, "−", 0x443E4856, 0xFFE6E8ED);
+            UiDraw.badge(c, left + 499, top + 213, 22, "+", 0x443E4856, 0xFFE6E8ED);
+            c.drawText(textRenderer, NexoraText.of("A restrained center reticle, scaled independently from the HUD."),
+                    left + 36, top + 260, 0xFF7F8997, false);
         } else {
             UiDraw.glass(c, left + 20, top + 176, 508, 116, 12, 0.72f, false);
             c.drawText(textRenderer, NexoraText.of("MODULE PROFILE"), left + 36, top + 192, 0xFFF0F2F5, false);
@@ -105,6 +145,24 @@ public final class ModuleSettingsScreen extends Screen {
                 ClientConfig.hudOpacity = ClientConfig.clamp(ClientConfig.hudOpacity
                         + (x < left + 484 ? -0.05f : 0.05f), 0.1f, 1f);
             } else return super.mouseClicked(click, doubled);
+            ClientConfig.save();
+            return true;
+        }
+        if (click.button() == 0 && hasEspControls()) {
+            if (y >= top + 205 && y <= top + 239 && x >= left + 465) {
+                ClientConfig.targetEspRange = ClientConfig.clamp(ClientConfig.targetEspRange
+                        + (x < left + 495 ? -2f : 2f), 8f, 64f);
+            } else if (y >= top + 242 && y <= top + 276 && x >= left + 465) {
+                ClientConfig.targetEspThickness = ClientConfig.clamp(ClientConfig.targetEspThickness
+                        + (x < left + 495 ? -0.1f : 0.1f), 0.5f, 3f);
+            } else return super.mouseClicked(click, doubled);
+            ClientConfig.save();
+            return true;
+        }
+        if (click.button() == 0 && hasCrosshairControls()
+                && y >= top + 205 && y <= top + 245 && x >= left + 465) {
+            ClientConfig.crosshairSize = ClientConfig.clamp(ClientConfig.crosshairSize
+                    + (x < left + 495 ? -0.5f : 0.5f), 3f, 14f);
             ClientConfig.save();
             return true;
         }
