@@ -60,7 +60,7 @@ Status legend:
 | HitCounter | Implemented in NEXRA — local counter for player-initiated entity attacks |
 | HitRange | Implemented in NEXRA — live crosshair hit-distance HUD |
 | Hud | Existing foundation — NEXRA HUD and editor |
-| ItemHelper | Pending |
+| ItemHelper | Implemented in NEXRA — held-item name, count and durability HUD |
 | ItemPhysic | Pending |
 | JumpCircle | Existing foundation — jump circles |
 | Karaoke | Pending |
