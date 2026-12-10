@@ -36,7 +36,7 @@ public final class NexoraParticleSystem {
  }
  public static void jumpBurst(){
   MinecraftClient mc=MinecraftClient.getInstance();if(mc.player==null||mc.world==null||!ClientConfig.customParticles)return;
-  PlayerEntity player=mc.player;Vec3d origin=player.getPos().add(0,0.08,0);
+  PlayerEntity player=mc.player;Vec3d origin=new Vec3d(player.getX(),player.getY(),player.getZ()).add(0,0.08,0);
   int count=Math.max(8,ClientConfig.particleDensity*36/100);
   for(int i=0;i<count;i++){
    double angle=Math.PI*2*i/count;double speed=0.035+random()*0.045;
@@ -46,7 +46,7 @@ public final class NexoraParticleSystem {
  }
  public static void ambientAccent(){
   MinecraftClient mc=MinecraftClient.getInstance();if(mc.player==null||mc.world==null||!ClientConfig.customParticles)return;
-  Vec3d base=mc.player.getPos().add(0,0.4,0);double a=random()*Math.PI*2,r=0.6+random()*1.2;
+  Vec3d base=new Vec3d(mc.player.getX(),mc.player.getY(),mc.player.getZ()).add(0,0.4,0);double a=random()*Math.PI*2,r=0.6+random()*1.2;
   add(new WorldParticle(base.add(Math.cos(a)*r,random()*1.5,Math.sin(a)*r),
    new Vec3d(Math.cos(a)*0.003,0.012,Math.sin(a)*0.003),50,0.025,(int)(random()*STYLES.length)));
  }
@@ -54,7 +54,7 @@ public final class NexoraParticleSystem {
  private static double random(){seed^=seed<<13;seed^=seed>>>7;seed^=seed<<17;return(seed>>>11)*0x1.0p-53;}
  private static void render(){
   MinecraftClient mc=MinecraftClient.getInstance();if(mc.world==null||mc.player==null||mc.world!=activeWorld||!ClientConfig.customParticles)return;
-  Vec3d eye=mc.player.getPos().add(0,mc.player.getStandingEyeHeight(),0);
+  Vec3d eye=new Vec3d(mc.player.getX(),mc.player.getY(),mc.player.getZ()).add(0,mc.player.getStandingEyeHeight(),0);
   for(WorldParticle p:PARTICLES){
    if(p.position.squaredDistanceTo(eye)>32*32)continue;
    double s=p.size;Box box=new Box(p.position.x-s,p.position.y-s,p.position.z-s,p.position.x+s,p.position.y+s,p.position.z+s);
