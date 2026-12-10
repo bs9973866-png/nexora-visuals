@@ -86,7 +86,7 @@ Status legend:
 | TargetESP | Existing foundation — NEXRA target ESP |
 | TimeChanger | Existing foundation — world time presets |
 | TntTimer | Implemented in NEXRA — nearby primed TNT fuse and distance HUD |
-| Trails | Pending |
+| Trails | Implemented in NEXRA — local movement trail with bounded history and render-time lines |
 | TrapTimer | Pending |
 | ViewModel | Existing foundation — NEXRA view-model controls |
 | Wave | Pending |
