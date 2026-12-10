@@ -49,6 +49,7 @@ public final class NexoraHud {
             c.getMatrices().pushMatrix();c.getMatrices().translate(right+e.x,12+e.y);c.getMatrices().scale(e.scale*ClientConfig.hudScale*e.widthScale,e.scale*ClientConfig.hudScale*e.heightScale);
             panel(c,0,0,w,27,e.opacity*ClientConfig.hudOpacity);c.drawText(mc.textRenderer,NexoraText.of(s),9,9,e.color,false);c.getMatrices().popMatrix();
         }
+        NexoraToast.render(c);
     }
     private static int alpha(int color,float opacity){return (Math.max(0,Math.min(255,Math.round(((color>>>24)&255)*opacity)))<<24)|(color&0xFFFFFF);}
     private static void panel(DrawContext c,int x,int y,int w,int h,float opacity){
