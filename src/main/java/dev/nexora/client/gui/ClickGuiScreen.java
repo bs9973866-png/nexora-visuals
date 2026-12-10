@@ -60,7 +60,7 @@ public final class ClickGuiScreen extends Screen {
             int rowY = featureStartY + row * 43;
             if (rowY + 35 > y + PANEL_HEIGHT - 18) break;
             UiDraw.rounded(context, contentX, rowY, PANEL_WIDTH - 170, 35, 7, 0xFF17171B);
-            context.drawText(textRenderer, Text.literal(feature.getName()).styled(style -> style.withFont(Identifier.of("nexora", "display"))), contentX + 12, rowY + 7, 0xFFF1F1F3, false);
+            context.drawText(textRenderer, Text.literal(feature.getName()).styled(style -> style.withFont(new StyleSpriteSource.Font(Identifier.of("nexora", "display")) )), contentX + 12, rowY + 7, 0xFFF1F1F3, false);
             String detail = feature.getDescription();
             if (feature instanceof WeatherFeature) detail = "Preset: " + WeatherFeature.getWeather() + "  ·  RMB cycle";
             else if (feature instanceof WorldTweaksFeature) detail = "Time: " + WorldTweaksFeature.getPreset() + "  ·  RMB cycle";
