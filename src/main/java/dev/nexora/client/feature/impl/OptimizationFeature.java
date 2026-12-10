@@ -4,7 +4,7 @@ import dev.nexora.client.config.ClientConfig;
 import dev.nexora.client.feature.Feature;
 import dev.nexora.client.feature.FeatureCategory;
 
-/** Real NEXORA-side performance controls; each option changes the corresponding renderer budget. */
+/** Real NEXRA-side performance controls; each option changes the corresponding renderer budget. */
 public final class OptimizationFeature extends Feature {
     public enum Mode { FPS, PARTICLES, ESP, WEATHER, HUD }
     private final Mode mode;
