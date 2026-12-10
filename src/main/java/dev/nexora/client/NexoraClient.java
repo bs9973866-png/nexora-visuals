@@ -20,6 +20,7 @@ import dev.nexora.client.render.ProjectilePredictionRenderer;
 import dev.nexora.client.emote.NexraEmoteManager;
 import dev.nexora.client.chat.NexraChatHelper;
 import dev.nexora.client.macro.NexraMacroManager;
+import dev.nexora.client.events.NexraEventManager;
 import dev.nexora.client.speech.NexraSpeechBubbleManager;
 import dev.nexora.client.lyrics.NexraLyricsManager;
 import net.fabricmc.api.ClientModInitializer;
@@ -98,6 +99,7 @@ public final class NexoraClient implements ClientModInitializer {
         NexraEmoteManager.register();
         NexraChatHelper.register();
         NexraMacroManager.register();
+        NexraEventManager.register();
         NexraSpeechBubbleManager.register();
         NexraLyricsManager.register();
     }

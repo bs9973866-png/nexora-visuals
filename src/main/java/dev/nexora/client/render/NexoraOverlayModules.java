@@ -3,6 +3,7 @@ import dev.nexora.client.feature.Feature;
 import dev.nexora.client.feature.FeatureManager;
 import dev.nexora.client.speech.NexraSpeechBubbleManager;
 import dev.nexora.client.lyrics.NexraLyricsManager;
+import dev.nexora.client.events.NexraEventManager;
 import dev.nexora.client.feature.impl.WeatherFeature;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.MinecraftClient;
@@ -60,6 +61,7 @@ public final class NexoraOverlayModules {
   if(on("Aspect Ratio")){float current=(float)sw/sh;float target=16f/9f;if(current>target){int visible=(int)(sh*target);int bar=(sw-visible)/2;c.fill(0,0,bar,sh,0xFF000000);c.fill(sw-bar,0,sw,sh,0xFF000000);}else if(current<target){int visible=(int)(sw/target);int bar=(sh-visible)/2;c.fill(0,0,sw,bar,0xFF000000);c.fill(0,sh-bar,sw,sh,0xFF000000);}}
   NexraSpeechBubbleManager.render(c);
   NexraLyricsManager.render(c);
+  NexraEventManager.render(c);
   if(on("Protect")){int totems=0;for(int i=0;i<mc.player.getInventory().size();i++){var st=mc.player.getInventory().getStack(i);if(st.isOf(Items.TOTEM_OF_UNDYING))totems+=st.getCount();}float hp=mc.player.getHealth();String alert=hp<=8f?"  ·  LOW HP":" ";panel(c,12,12,"PROTECT  ·  HP "+Math.round(hp)+"  ·  ARMOR "+mc.player.getArmor()+"  ·  TOTEMS "+totems+alert);}
   if(on("Inventory Manager")){int empty=0,stacks=0;for(int i=0;i<mc.player.getInventory().size();i++){var st=mc.player.getInventory().getStack(i);if(st.isEmpty())empty++;else stacks++;}String off=mc.player.getOffHandStack().isEmpty()?"EMPTY":mc.player.getOffHandStack().getName().getString();panel(c,12,sh-88,"INVENTORY  ·  "+stacks+" STACKS  ·  "+empty+" FREE SLOTS");panel(c,12,sh-64,"OFFHAND  ·  "+off);}
  }

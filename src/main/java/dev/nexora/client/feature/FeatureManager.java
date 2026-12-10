@@ -88,7 +88,6 @@ public final class FeatureManager {
   FEATURES.add(new CustomModelsFeature());
   FEATURES.add(new HaloFeature());
   FEATURES.add(new OrbitalsFeature());
-  FEATURES.add(new CustomSwordFeature());
   FEATURES.add(new PredictionFeature());
   FEATURES.add(new EmotionsFeature());
   FEATURES.add(new ItemPhysicFeature());
@@ -100,6 +99,7 @@ public final class FeatureManager {
   FEATURES.add(new WorldLyricsFeature());
   FEATURES.add(new InventoryManagerFeature());
   FEATURES.add(new FakePlayerFeature());
+  FEATURES.add(new EventsFeature());
   FEATURES.add(new WorldLinesFeature());
   FEATURES.add(new KillEffectFeature());
   FEATURES.add(new TrailsFeature());

@@ -112,7 +112,7 @@ Status legend:
 | ChestSorter | Existing foundation — Item Scroller supports quick-move; full chest sorting pending |
 | ClanInvest | Pending — requires independent design and server-policy review |
 | CustomSword | Existing foundation — ViewModel and Swing Animation cover sword presentation; custom sword model pending |
-| Events | Pending — NEXRA events dashboard and authorized data providers |
+| Events | Implemented in NEXRA — local persistent event list and HUD panel; external providers remain optional |
 | FakePlayer | Implemented in NEXRA — local-only dummy player entity for visual testing; no server packets |
 | FastLabel | Existing foundation — NEXRA name tags and Friend Labels; optimized label modes pending |
 | FreeFPS | Implemented in NEXRA — raises the local FPS cap and restores the previous setting |
