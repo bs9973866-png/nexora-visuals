@@ -226,6 +226,9 @@ public final class ClickGuiScreen extends Screen {
             case "Armor Status" -> "Броня";
             case "Potion Status" -> "Эффекты зелий";
             case "Direction HUD" -> "Направление";
+            case "Nexra Cape" -> "Плащ NEXRA";
+            case "Nexra Name Tags" -> "Теги NEXRA";
+            case "Nexra Markers" -> "Метки мира";
             default -> name;
         };
     }
@@ -243,6 +246,9 @@ public final class ClickGuiScreen extends Screen {
             case "ESP Optimizer" -> "Уменьшает радиус и кэширует цели";
             case "Weather Lite" -> "Снижает плотность эффектов погоды";
             case "HUD Motion Reduction" -> "Отключает необязательные пульсации";
+            case "Nexra Cape" -> "Фирменный фиолетовый плащ";
+            case "Nexra Name Tags" -> "Монограмма NEXRA у имён игроков";
+            case "Nexra Markers" -> "Сохраняет точки мира и показывает расстояние";
             default -> "Визуальный модуль NEXRA";
         };
     }
