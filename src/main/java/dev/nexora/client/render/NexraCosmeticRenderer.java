@@ -61,6 +61,26 @@ public final class NexraCosmeticRenderer {
             }
         }
 
+        if (FeatureManager.find("Custom Sword").map(Feature::isEnabled).orElse(false)) {
+            double yaw = Math.toRadians(client.player.getYaw());
+            Vec3d back = new Vec3d(Math.sin(yaw), 0, -Math.cos(yaw));
+            Vec3d side = new Vec3d(Math.cos(yaw), 0, Math.sin(yaw));
+            Vec3d center = new Vec3d(x, y + 0.36, z).add(back.multiply(0.24));
+            Vec3d pommel = center.add(0, 0.08, 0);
+            Vec3d grip = center.add(0, 0.48, 0);
+            Vec3d guardLeft = grip.add(side.multiply(-0.19));
+            Vec3d guardRight = grip.add(side.multiply(0.19));
+            Vec3d tip = grip.add(0, 0.88, 0);
+            Vec3d bladeLeft = grip.add(side.multiply(-0.075)).add(0, 0.12, 0);
+            Vec3d bladeRight = grip.add(side.multiply(0.075)).add(0, 0.12, 0);
+            GizmoDrawing.line(pommel, grip, 0xFF9B6CFF, 3.0f);
+            GizmoDrawing.line(guardLeft, guardRight, 0xFFFFD98A, 3.0f);
+            GizmoDrawing.line(grip, bladeLeft, 0xFFE6DFFF, 2.6f);
+            GizmoDrawing.line(bladeLeft, tip, 0xFFE6DFFF, 2.6f);
+            GizmoDrawing.line(tip, bladeRight, 0xFFE6DFFF, 2.6f);
+            GizmoDrawing.line(bladeRight, grip, 0xFFE6DFFF, 2.6f);
+        }
+
         if (FeatureManager.find("Custom Models").map(Feature::isEnabled).orElse(false)) {
             Vec3d base = new Vec3d(x, y + 0.45, z);
             Vec3d leftBottom = base.add(-0.12, 0, 0);
