@@ -20,7 +20,6 @@ public final class WorldEspRenderer {
  private static final int MAX_TARGETS=32;
  
  private static final int REFRESH_INTERVAL_TICKS=5;
- private static final DrawStyle BOX_STYLE=DrawStyle.stroked(0xEFFFFFFF,1.35f);
  private static final DrawStyle TARGET_STYLE=DrawStyle.stroked(0xFFFF7D9B,1.8f);
  private static final List<LivingEntity> CACHED_ENTITIES=new ArrayList<>(MAX_TARGETS);
  private static ClientWorld cachedWorld;
