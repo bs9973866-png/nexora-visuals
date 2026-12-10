@@ -1,53 +1,57 @@
 package dev.nexora.client.gui;
 
 import dev.nexora.client.config.ClientConfig;
+import dev.nexora.client.config.ClientConfig.Element;
+import dev.nexora.client.render.NexoraText;
+import dev.nexora.client.render.UiDraw;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
 
-/** Lightweight in-game HUD layout editor. Drag the preview to move the whole HUD layer. */
+/** Per-widget HUD editor: select, drag, scale, fade, recolor and toggle widgets. */
 public final class HudEditorScreen extends Screen {
-    private boolean dragging;
-    private double lastX,lastY;
-    public HudEditorScreen(){ super(Text.literal("NEXORA HUD EDITOR")); }
-
-    @Override public void render(DrawContext ctx,int mouseX,int mouseY,float delta) {
-        ctx.fill(0,0,width,height,0xB9000000);
-        for(int x=0;x<width;x+=24) ctx.fill(x,0,x+1,height,0x120FFFFFF);
-        for(int y=0;y<height;y+=24) ctx.fill(0,y,width,y+1,0x120FFFFFF);
-        int x=width/2-110+ClientConfig.hudX, y=height/2-70+ClientConfig.hudY;
-        ctx.fill(x,y,x+220,y+38,0xE60B0B10);
-        ctx.fill(x,y,x+3,y+38,ClientConfig.hudAccent);
-        ctx.drawText(textRenderer,"NEXORA",x+13,y+8,0xFFFFFFFF,false);
-        ctx.drawText(textRenderer,"HUD PREVIEW  ·  DRAG TO MOVE",x+13,y+22,0xFFAAAAAF,false);
-        ctx.fill(x,y+48,x+145,y+76,0xD90B0B10);
-        ctx.drawText(textRenderer,"FPS  120   XYZ  0  64  0",x+9,y+58,0xFFEDEDF0,false);
-        ctx.fill(12,height-35,Math.min(width-12,330),height-12,0xE6111117);
-        ctx.drawText(textRenderer,"DRAG: MOVE  |  WHEEL: SCALE  |  SHIFT+WHEEL: OPACITY  |  ENTER: SAVE",20,height-27,0xFFFFFFFF,false);
-        super.render(ctx,mouseX,mouseY,delta);
+    private static final String[] NAMES={"WATERMARK","DYNAMIC ISLAND","TARGET INFO","COORDINATES"};
+    private static final Element[] ELEMENTS={ClientConfig.watermark,ClientConfig.island,ClientConfig.targetInfo,ClientConfig.coordinates};
+    private int selected=0;private boolean dragging;private double lastX,lastY;
+    private int previewX,previewY;
+    public HudEditorScreen(){super(Text.literal("NEXORA HUD EDITOR"));}
+    private Element current(){return ELEMENTS[selected];}
+    private void base(int i){return;}
+    private int bx(int i){return switch(i){case 0->12;case 1->width/2-55;case 2->12;default->width-150;};}
+    private int by(int i){return switch(i){case 0,1,3->12;default->height-58;};}
+    @Override public void render(DrawContext c,int mx,int my,float d){
+        c.fill(0,0,width,height,0xC9000000);
+        for(int x=0;x<width;x+=24)c.fill(x,0,x+1,height,0x16FFFFFF);
+        for(int y=0;y<height;y+=24)c.fill(0,y,width,y+1,0x16FFFFFF);
+        int left=18,top=18;UiDraw.rounded(c,left,top,190,178,10,0xF20D0D12);
+        c.drawText(textRenderer,NexoraText.of("HUD ELEMENTS"),left+12,top+12,0xFFFFFFFF,false);
+        for(int i=0;i<NAMES.length;i++){int y=top+38+i*31;boolean on=i==selected;UiDraw.rounded(c,left+8,y,174,25,6,on?0xFF33303F:0xFF19191F);c.drawText(textRenderer,NexoraText.of(NAMES[i]),left+17,y+8,on?0xFFFFFFFF:0xFFAAAAAF,false);c.fill(left+160,y+9,left+168,y+17,ELEMENTS[i].visible?0xFF9CE6C0:0xFF55555B);}
+        Element e=current();int x=bx(selected)+e.x,y=by(selected)+e.y;
+        int w=selected==2?140:selected==3?138:selected==1?110:112,h=selected==2?46:27;
+        c.getMatrices().push();c.getMatrices().translate(x,y,0);c.getMatrices().scale(e.scale,e.scale,1);
+        UiDraw.rounded(c,0,0,w,h,7,((int)(217*e.opacity)<<24)|0x000B0B10);
+        c.fill(0,0,3,h,e.color);c.drawText(textRenderer,NexoraText.of(NAMES[selected]+"  /  PREVIEW"),10,9,e.color,false);c.getMatrices().pop();
+        int py=height-68;UiDraw.rounded(c,18,py,width-36,50,8,0xE6101016);
+        c.drawText(textRenderer,NexoraText.of("DRAG: MOVE     WHEEL: SIZE     SHIFT+WHEEL: OPACITY     RIGHT CLICK: SHOW/HIDE"),30,py+10,0xFFFFFFFF,false);
+        c.drawText(textRenderer,NexoraText.of("SELECTED: "+NAMES[selected]+"    SCALE "+String.format(java.util.Locale.ROOT,"%.2f",e.scale)+"    OPACITY "+String.format(java.util.Locale.ROOT,"%.0f%%",e.opacity*100)),30,py+27,0xFFAAAAB2,false);
+        super.render(c,mx,my,d);
     }
-
-    @Override public boolean mouseClicked(Click click,boolean doubled) {
-        if(click.button()==0){ dragging=true; lastX=click.x(); lastY=click.y(); return true; }
+    @Override public boolean mouseClicked(Click click,boolean doubled){
+        double mx=click.x(),my=click.y();
+        if(mx>=26&&mx<=200&&my>=56&&my<=180){int i=(int)((my-56)/31);if(i>=0&&i<4){selected=i;return true;}}
+        if(click.button()==1){current().visible=!current().visible;ClientConfig.save();return true;}
+        if(click.button()==0){dragging=true;lastX=mx;lastY=my;return true;}
         return super.mouseClicked(click,doubled);
     }
-    @Override public boolean mouseDragged(double mouseX,double mouseY,int button,double deltaX,double deltaY) {
-        if(dragging && button==0) {
-            ClientConfig.hudX+=(int)Math.round(mouseX-lastX);
-            ClientConfig.hudY+=(int)Math.round(mouseY-lastY);
-            lastX=mouseX; lastY=mouseY; return true;
-        }
-        return super.mouseDragged(mouseX,mouseY,button,deltaX,deltaY);
+    @Override public boolean mouseDragged(double x,double y,int button,double dx,double dy){
+        if(dragging&&button==0){current().x+=(int)Math.round(x-lastX);current().y+=(int)Math.round(y-lastY);lastX=x;lastY=y;return true;}return super.mouseDragged(x,y,button,dx,dy);
     }
-    @Override public boolean mouseScrolled(double mouseX,double mouseY,double horizontalAmount,double verticalAmount) {\n        if(net.minecraft.client.gui.screen.Screen.hasShiftDown()) ClientConfig.hudOpacity=Math.max(0.15f,Math.min(1.0f,ClientConfig.hudOpacity+(float)verticalAmount*0.05f));\n        else ClientConfig.hudScale=Math.max(0.65f,Math.min(1.6f,ClientConfig.hudScale+(float)verticalAmount*0.05f));\n        ClientConfig.save(); return true;\n    }\n    @Override public boolean mouseReleased(Click click) {
-        if(click.button()==0){ dragging=false; ClientConfig.save(); return true; }
-        return super.mouseReleased(click);
+    @Override public boolean mouseReleased(Click click){if(click.button()==0){dragging=false;ClientConfig.save();return true;}return super.mouseReleased(click);}
+    @Override public boolean mouseScrolled(double x,double y,double h,double v){
+        Element e=current();if(Screen.hasShiftDown())e.opacity=ClientConfig.clamp(e.opacity+(float)v*.05f,.1f,1f);else e.scale=ClientConfig.clamp(e.scale+(float)v*.05f,.5f,2f);ClientConfig.save();return true;
     }
-    @Override public boolean keyPressed(net.minecraft.client.input.KeyInput input) {
-        if(input.key()==256 || input.key()==257){ ClientConfig.save(); close(); return true; }
-        return super.keyPressed(input);
-    }
-    @Override public boolean shouldPause(){ return false; }
-    @Override public void close(){ ClientConfig.save(); super.close(); }
+    @Override public boolean keyPressed(net.minecraft.client.input.KeyInput input){if(input.key()==256||input.key()==257){ClientConfig.save();close();return true;}return super.keyPressed(input);}
+    @Override public boolean shouldPause(){return false;}
+    @Override public void close(){ClientConfig.save();super.close();}
 }
