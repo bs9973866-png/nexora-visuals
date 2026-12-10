@@ -26,6 +26,10 @@ public final class NexoraHud {
         MinecraftClient client = MinecraftClient.getInstance();
         if (client.options.hudHidden || client.player == null) return;
 
+        context.getMatrices().push();
+        context.getMatrices().translate(ClientConfig.hudX, ClientConfig.hudY, 0);
+        context.getMatrices().scale(ClientConfig.hudScale, ClientConfig.hudScale, 1.0f);
+
         int x = 12;
         int y = 12;
 
@@ -77,6 +81,7 @@ public final class NexoraHud {
             panel(context, right, 12, width, 27);
             context.drawText(client.textRenderer, coordinates, right + 9, 21, 0xFFECECEF, false);
         }
+        context.getMatrices().pop();
     }
 
     private static void drawCornerBox(DrawContext context, int x, int y, int width, int height, int color) {
