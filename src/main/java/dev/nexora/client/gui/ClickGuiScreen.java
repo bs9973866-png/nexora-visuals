@@ -2,73 +2,83 @@ package dev.nexora.client.gui;
 
 import dev.nexora.client.config.ClientConfig;
 import dev.nexora.client.feature.Feature;
+import dev.nexora.client.feature.FeatureCategory;
 import dev.nexora.client.feature.FeatureManager;
+import dev.nexora.client.render.UiDraw;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
 
 public final class ClickGuiScreen extends Screen {
-    private static final int PANEL_WIDTH = 330;
-    private static final int PANEL_HEIGHT = 250;
+ private static final int PANEL_WIDTH=470;
+ private static final int PANEL_HEIGHT=310;
+ private FeatureCategory selected=FeatureCategory.COMBAT;
+ private int panelLeft,panelTop,featureStartY;
 
-    public ClickGuiScreen() {
-        super(Text.literal("NEXORA VISUALS"));
-    }
+ public ClickGuiScreen(){super(Text.literal("NEXORA VISUALS"));}
 
-    @Override
-    public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-        renderBackground(context, mouseX, mouseY, delta);
+ @Override public void render(DrawContext context,int mouseX,int mouseY,float delta){
+  renderBackground(context,mouseX,mouseY,delta);
+  panelLeft=(width-PANEL_WIDTH)/2;panelTop=(height-PANEL_HEIGHT)/2;
+  int x=panelLeft,y=panelTop;
+  UiDraw.rounded(context,x,y,PANEL_WIDTH,PANEL_HEIGHT,13,0xF20A0A0D);
+  UiDraw.outline(context,x,y,PANEL_WIDTH,PANEL_HEIGHT,0x38FFFFFF);
+  UiDraw.rounded(context,x+1,y+1,PANEL_WIDTH-2,43,12,0xFF151519);
+  context.fill(x+1,y+34,x+PANEL_WIDTH-1,y+44,0xFF151519);
+  context.fill(x+15,y+43,x+PANEL_WIDTH-15,y+44,0x24FFFFFF);
+  context.drawText(textRenderer,"NEXORA",x+19,y+15,0xFFFFFFFF,false);
+  context.drawText(textRenderer,"VISUALS",x+83,y+15,0xFF92929A,false);
+  context.drawText(textRenderer,"CLIENT  /  1.0",x+PANEL_WIDTH-104,y+16,0xFF777780,false);
 
-        int left = (width - PANEL_WIDTH) / 2;
-        int top = (height - PANEL_HEIGHT) / 2;
+  int sideX=x+13,sideY=y+57;
+  UiDraw.rounded(context,sideX,sideY,119,PANEL_HEIGHT-72,9,0x99141418);
+  int index=0;
+  for(FeatureCategory category:FeatureCategory.values()){
+   int itemY=sideY+12+index*37;
+   boolean active=category==selected;
+   if(active)UiDraw.rounded(context,sideX+7,itemY-5,105,27,7,0xFF303035);
+   context.drawText(textRenderer,category.title(),sideX+17,itemY+4,active?0xFFFFFFFF:0xFF898991,false);
+   index++;
+  }
 
-        // Layered charcoal surfaces and restrained white borders.
-        context.fill(left, top, left + PANEL_WIDTH, top + PANEL_HEIGHT, 0xF20B0B0D);
-        context.fill(left, top, left + PANEL_WIDTH, top + 34, 0xFF17171A);
-        context.fill(left, top + 33, left + PANEL_WIDTH, top + 34, 0x55FFFFFF);
+  int contentX=x+150;
+  context.drawText(textRenderer,selected.title().toUpperCase(),contentX,y+60,0xFFFFFFFF,false);
+  context.drawText(textRenderer,"VISUAL CONTROL CENTER",contentX,y+75,0xFF777780,false);
+  featureStartY=y+103;
+  int row=0;
+  for(Feature feature:FeatureManager.byCategory(selected)){
+   int rowY=featureStartY+row*43;
+   if(rowY+35>y+PANEL_HEIGHT-18)break;
+   UiDraw.rounded(context,contentX,rowY,PANEL_WIDTH-170,35,7,0xFF17171B);
+   context.drawText(textRenderer,feature.getName(),contentX+12,rowY+7,0xFFF1F1F3,false);
+   context.drawText(textRenderer,feature.getDescription(),contentX+12,rowY+20,0xFF85858D,false);
+   int switchX=x+PANEL_WIDTH-48;
+   UiDraw.rounded(context,switchX,rowY+10,25,14,7,feature.isEnabled()?0xFFE8E8EB:0xFF414147);
+   int knobX=feature.isEnabled()?switchX+14:switchX+2;
+   UiDraw.rounded(context,knobX,rowY+12,10,10,5,feature.isEnabled()?0xFF151519:0xFFE5E5E8);
+   row++;
+  }
+  context.drawText(textRenderer,"RIGHT SHIFT  ·  CLOSE",x+17,y+PANEL_HEIGHT-19,0xFF777780,false);
+  context.drawText(textRenderer,"MONOCHROME INTERFACE",x+PANEL_WIDTH-151,y+PANEL_HEIGHT-19,0xFF66666E,false);
+ }
 
-        context.drawText(textRenderer, "NEXORA", left + 16, top + 12, 0xFFFFFFFF, false);
-        context.drawText(textRenderer, "VISUALS  /  CLIENT", left + 91, top + 13, 0xFF85858B, false);
-
-        int y = top + 52;
-        for (Feature feature : FeatureManager.all()) {
-            int color = feature.isEnabled() ? 0xFFFFFFFF : 0xFF77777D;
-            context.fill(left + 12, y - 5, left + PANEL_WIDTH - 12, y + 22,
-                    feature.isEnabled() ? 0xFF242428 : 0xFF141417);
-            context.drawText(textRenderer, feature.getName(), left + 22, y + 3, color, false);
-            context.drawText(textRenderer, feature.isEnabled() ? "ON" : "OFF",
-                    left + PANEL_WIDTH - 48, y + 3, color, false);
-            y += 34;
-        }
-
-        context.drawText(textRenderer, "RIGHT SHIFT  ·  CLOSE", left + 16,
-                top + PANEL_HEIGHT - 20, 0xFF77777D, false);
-    }
-
-    @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (button == 0) {
-            int left = (width - PANEL_WIDTH) / 2;
-            int top = (height - PANEL_HEIGHT) / 2;
-            int y = top + 52;
-            for (Feature feature : FeatureManager.all()) {
-                if (mouseX >= left + 12 && mouseX <= left + PANEL_WIDTH - 12
-                        && mouseY >= y - 5 && mouseY <= y + 22) {
-                    feature.toggle();
-                    return true;
-                }
-                y += 34;
-            }
-        }
-        return super.mouseClicked(mouseX, mouseY, button);
-    }
-
-    @Override
-    public boolean shouldPause() { return false; }
-
-    @Override
-    public void close() {
-        ClientConfig.save();
-        super.close();
-    }
+ @Override public boolean mouseClicked(double mouseX,double mouseY,int button){
+  if(button!=0)return super.mouseClicked(mouseX,mouseY,button);
+  int sideX=panelLeft+13,sideY=panelTop+57,index=0;
+  for(FeatureCategory category:FeatureCategory.values()){
+   int itemY=sideY+12+index*37;
+   if(mouseX>=sideX+5&&mouseX<=sideX+115&&mouseY>=itemY-7&&mouseY<=itemY+25){selected=category;return true;}
+   index++;
+  }
+  int row=0;
+  for(Feature feature:FeatureManager.byCategory(selected)){
+   int rowY=featureStartY+row*43;
+   if(rowY+35>panelTop+PANEL_HEIGHT-18)break;
+   if(mouseX>=panelLeft+150&&mouseX<=panelLeft+PANEL_WIDTH-16&&mouseY>=rowY&&mouseY<=rowY+35){feature.toggle();return true;}
+   row++;
+  }
+  return super.mouseClicked(mouseX,mouseY,button);
+ }
+ @Override public boolean shouldPause(){return false;}
+ @Override public void close(){ClientConfig.save();super.close();}
 }
