@@ -4,6 +4,8 @@ import dev.nexora.client.config.ClientConfig;
 import dev.nexora.client.feature.FeatureManager;
 import dev.nexora.client.gui.ClickGuiScreen;
 import dev.nexora.client.gui.HudEditorScreen;
+import dev.nexora.client.gui.AppearanceScreen;
+import dev.nexora.client.render.NexoraOverlayModules;
 import dev.nexora.client.hud.NexoraHud;
 import dev.nexora.client.render.WorldEspRenderer;
 import dev.nexora.client.render.NexoraParticleSystem;
@@ -19,6 +21,7 @@ public final class NexoraClient implements ClientModInitializer {
     public static final String MOD_ID = "nexora";
     private static KeyBinding openGuiKey;
     private static KeyBinding openHudEditorKey;
+    private static KeyBinding openAppearanceKey;
     private static final KeyBinding.Category CATEGORY = KeyBinding.Category.create(Identifier.of(MOD_ID, "general"));
 
     @Override
@@ -26,6 +29,9 @@ public final class NexoraClient implements ClientModInitializer {
         ClientConfig.load();
         FeatureManager.initialize();
         NexoraParticleSystem.register();
+
+        openAppearanceKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.nexora.appearance", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_F9, CATEGORY));
 
         openHudEditorKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.nexora.hud_editor", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_F8, CATEGORY));
@@ -40,6 +46,9 @@ public final class NexoraClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             FeatureManager.tick();
             NexoraParticleSystem.tick();
+            while (openAppearanceKey.wasPressed()) {
+                if (client.currentScreen == null) client.setScreen(new AppearanceScreen());
+            }
             while (openHudEditorKey.wasPressed()) {
                 if (client.currentScreen == null) client.setScreen(new HudEditorScreen());
             }
@@ -51,6 +60,7 @@ public final class NexoraClient implements ClientModInitializer {
         });
 
         NexoraHud.register();
+        NexoraOverlayModules.register();
         WorldEspRenderer.register();
     }
 }
