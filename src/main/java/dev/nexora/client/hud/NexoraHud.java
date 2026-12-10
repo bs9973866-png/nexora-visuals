@@ -8,6 +8,8 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.util.hit.EntityHitResult;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.util.math.MathHelper;
+import net.minecraft.util.Identifier;
+import net.minecraft.text.Text;
 
 public final class NexoraHud {
     private NexoraHud() {}
@@ -27,7 +29,7 @@ public final class NexoraHud {
 
         if (ClientConfig.watermarkEnabled) {
             panel(context, x, y, 112, 27);
-            context.drawText(client.textRenderer, "NEXORA", x + 10, y + 9, 0xFFFFFFFF, false);
+            context.drawText(client.textRenderer, Text.literal("NEXORA").styled(style -> style.withFont(Identifier.of("nexora", "display"))), x + 10, y + 9, 0xFFFFFFFF, false);
             context.fill(x + 79, y + 10, x + 81, y + 17, 0xFFFFFFFF);
         }
 
