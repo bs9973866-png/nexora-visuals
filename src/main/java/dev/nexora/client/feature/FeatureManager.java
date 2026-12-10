@@ -74,6 +74,7 @@ public final class FeatureManager {
   FEATURES.add(new LockSlotFeature());
   FEATURES.add(new ChangeHandFeature());
   FEATURES.add(new PickUpLoggerFeature());
+  FEATURES.add(new AutoReconnectFeature());
   FEATURES.add(new WorldLinesFeature());
   FEATURES.add(new KillEffectFeature());
   FEATURES.add(new TrailsFeature());
@@ -109,6 +110,7 @@ public final class FeatureManager {
   find("Wave").filter(WaveFeature.class::isInstance).map(WaveFeature.class::cast).filter(Feature::isEnabled).ifPresent(WaveFeature::tick);
   find("Effect Remind").filter(EffectRemindFeature.class::isInstance).map(EffectRemindFeature.class::cast).filter(Feature::isEnabled).ifPresent(EffectRemindFeature::tick);
   find("Quick Respawn").filter(QuickRespawnFeature.class::isInstance).map(QuickRespawnFeature.class::cast).filter(Feature::isEnabled).ifPresent(QuickRespawnFeature::tick);
+  find("Auto Reconnect").filter(AutoReconnectFeature.class::isInstance).map(AutoReconnectFeature.class::cast).filter(Feature::isEnabled).ifPresent(AutoReconnectFeature::tick);
   find("Auto Eat").filter(AutoEatFeature.class::isInstance).map(AutoEatFeature.class::cast).filter(Feature::isEnabled).ifPresent(AutoEatFeature::tick);
   find("Auto Swap").filter(AutoSwapFeature.class::isInstance).map(AutoSwapFeature.class::cast).filter(Feature::isEnabled).ifPresent(AutoSwapFeature::tick);
   find("Lock Slot").filter(LockSlotFeature.class::isInstance).map(LockSlotFeature.class::cast).filter(Feature::isEnabled).ifPresent(LockSlotFeature::tick);

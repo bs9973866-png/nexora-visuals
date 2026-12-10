@@ -104,7 +104,7 @@ Status legend:
 | AutoEvent | Pending — event providers must be public/authorized; no embedded credentials |
 | AutoLogin | Pending — credentials must never be stored in plaintext or copied from source |
 | AutoMessage | Pending |
-| AutoReconnect | Pending |
+| AutoReconnect | Implemented in NEXRA — retries the last server up to two times with a five-second delay |
 | AutoResell | Pending — requires independent design and server-policy review |
 | ChatHelper | Pending |
 | ChestSorter | Pending |
