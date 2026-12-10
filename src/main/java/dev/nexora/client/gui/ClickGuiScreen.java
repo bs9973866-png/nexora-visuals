@@ -25,6 +25,7 @@ public final class ClickGuiScreen extends Screen {
     private FeatureCategory selected=FeatureCategory.COMBAT;
     private int featureStartY;
     private int moduleScroll;
+    private boolean enabledOnly;
     private double scale=1.0;
 
     public ClickGuiScreen(){super(Text.literal("NEXORA CONTROL CENTER"));}
@@ -71,12 +72,16 @@ public final class ClickGuiScreen extends Screen {
 
         int contentX=185;
         c.drawText(textRenderer,NexoraText.of(selected.title().toUpperCase()),contentX,82,0xFFF5F6FA,false);
-        c.drawText(textRenderer,NexoraText.of("МОДУЛИ  /  "+visibleFeaturesCount(selected)+" ДОСТУПНО"),contentX,82,0xFFF5F6FA,false);
+        int enabledInCategory=(int)FeatureManager.byCategory(selected).stream().filter(Feature::isEnabled).count();
+        c.drawText(textRenderer,NexoraText.of("МОДУЛИ  /  "+enabledInCategory+" ВКЛЮЧЕНО"),contentX,82,0xFFF5F6FA,false);
         c.drawText(textRenderer,NexoraText.of("Персональная панель визуальных эффектов"),contentX,100,0xFF858C9B,false);
-        c.drawText(textRenderer,NexoraText.of("ЛКМ  ПЕРЕКЛЮЧИТЬ     ПКМ  НАСТРОИТЬ"),W-238,101,0xFF777F90,false);
+        UiDraw.rounded(c,W-238,91,105,23,7,enabledOnly?0xFF343047:0xFF1B202A);
+        c.drawText(textRenderer,NexoraText.of(enabledOnly?"● ВКЛЮЧЁННЫЕ":"ВСЕ МОДУЛИ"),W-230,99,enabledOnly?ClientConfig.clickGuiAccent:0xFFADB3C0,false);
+        UiDraw.rounded(c,W-126,91,108,23,7,0xFF1B202A);
+        c.drawText(textRenderer,NexoraText.of("ВКЛ. ВСЕ"),W-111,99,0xFFADB3C0,false);
         featureStartY=128;
         int row=0;
-        var visibleFeatures=FeatureManager.byCategory(selected);
+        var visibleFeatures=FeatureManager.byCategory(selected).stream().filter(f->!enabledOnly||f.isEnabled()).toList();
         int rows=(visibleFeatures.size()+1)/2;
         int maxScroll=Math.max(0,rows-3);
         moduleScroll=Math.max(0,Math.min(moduleScroll,maxScroll));
@@ -113,6 +118,15 @@ public final class ClickGuiScreen extends Screen {
         double mx=logicalX(click.x()),my=logicalY(click.y());
         int button=click.button();
         if(button==0&&mx>=W-190&&mx<=W-15&&my>=12&&my<=52){MinecraftClient.getInstance().setScreen(new AppearanceScreen(this));return true;}
+        if(button==0&&my>=90&&my<=117&&mx>=W-240&&mx<=W-15){
+            if(mx<=W-130){enabledOnly=!enabledOnly;moduleScroll=0;}
+            else{
+                for(Feature feature:FeatureManager.byCategory(selected))feature.setEnabled(true);
+                NexoraToast.show("NEXORA · "+selected.title(),"Все модули категории включены");
+                ClientConfig.save();
+            }
+            return true;
+        }
         if(button==0&&mx>=W/2-75&&mx<=W/2+75&&my>=H-38&&my<=H-12){MinecraftClient.getInstance().setScreen(new HudEditorScreen());return true;}
         if(button!=0&&button!=1)return super.mouseClicked(click,doubled);
         if(button==0&&mx>=15&&mx<=52&&my>=12&&my<=52){
@@ -126,11 +140,11 @@ public final class ClickGuiScreen extends Screen {
         int i=0;
         for(FeatureCategory category:FeatureCategory.values()){
             int iy=91+i*39;
-            if(mx>=22&&mx<=158&&my>=iy-7&&my<=iy+27){selected=category;return true;}
+            if(mx>=22&&mx<=158&&my>=iy-7&&my<=iy+27){selected=category;moduleScroll=0;return true;}
             i++;
         }
         int row=0;
-        for(Feature f:FeatureManager.byCategory(selected).stream().skip(moduleScroll*2L).limit(6).toList()){
+        for(Feature f:FeatureManager.byCategory(selected).stream().filter(f->!enabledOnly||f.isEnabled()).skip(moduleScroll*2L).limit(6).toList()){
             int col=row%2,line=row/2,cardX=185+col*207,ry=featureStartY+line*75;
             if(ry+65>H-48)break;
             if(mx>=cardX&&mx<=cardX+196&&my>=ry&&my<=ry+65){
@@ -162,7 +176,7 @@ public final class ClickGuiScreen extends Screen {
 
     @Override public boolean mouseScrolled(double mouseX,double mouseY,double horizontalAmount,double verticalAmount){
         double lx=logicalX(mouseX),ly=logicalY(mouseY);
-        if(lx>=180&&ly>=120&&ly<=H-45){int max=Math.max(0,(FeatureManager.byCategory(selected).size()+1)/2-3);moduleScroll=Math.max(0,Math.min(max,moduleScroll+(verticalAmount<0?1:-1)));return true;}
+        if(lx>=180&&ly>=120&&ly<=H-45){int count=(int)FeatureManager.byCategory(selected).stream().filter(f->!enabledOnly||f.isEnabled()).count();int max=Math.max(0,(count+1)/2-3);moduleScroll=Math.max(0,Math.min(max,moduleScroll+(verticalAmount<0?1:-1)));return true;}
         ClientConfig.clickGuiScale=ClientConfig.clamp(ClientConfig.clickGuiScale+(verticalAmount>0?0.05f:-0.05f),0.75f,1.35f);
         scale=ClientConfig.clickGuiScale;
         ClientConfig.save();
@@ -170,7 +184,6 @@ public final class ClickGuiScreen extends Screen {
     }
 
 
-    private static int visibleFeaturesCount(FeatureCategory category){return FeatureManager.byCategory(category).size();}
     private static String russianName(String name) {
         return switch(name) {
             case "Target ESP" -> "Подсветка сущностей";
