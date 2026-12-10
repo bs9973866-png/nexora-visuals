@@ -61,9 +61,13 @@ public final class NexoraParticleSystem {
             if (p.life <= 0) it.remove();
         }
 
-        if (!FeatureWeatherEnabled()) return;
-        WeatherFeature.Weather weather = WeatherFeature.getWeather();
-        if (weather == WeatherFeature.Weather.CLEAR) return;
+        WeatherFeature.Weather weather = FeatureWeatherEnabled()
+                ? WeatherFeature.getWeather() : WeatherFeature.Weather.CLEAR;
+        if (weather == WeatherFeature.Weather.CLEAR) {
+            if (++weatherClock % 30 == 0) fadeSnow();
+            trimSnowCover(mc.player.getBlockX(), mc.player.getBlockZ());
+            return;
+        }
 
         weatherClock++;
         boolean storm = weather == WeatherFeature.Weather.STORM || weather == WeatherFeature.Weather.BLIZZARD;
@@ -75,6 +79,7 @@ public final class NexoraParticleSystem {
 
         if (snow && weatherClock % 12 == 0) accumulateSnow();
         if (!snow && weatherClock % 30 == 0) fadeSnow();
+        trimSnowCover(mc.player.getBlockX(), mc.player.getBlockZ());
     }
 
     private static boolean FeatureWeatherEnabled() {
@@ -149,6 +154,13 @@ public final class NexoraParticleSystem {
         SNOW_COVER.entrySet().removeIf(entry -> entry.getValue() <= 0.001f);
     }
 
+    private static void trimSnowCover(int playerX, int playerZ) {
+        SNOW_COVER.keySet().removeIf(cell -> {
+            int dx = cell.x - playerX, dz = cell.z - playerZ;
+            return dx * dx + dz * dz > 64 * 64;
+        });
+    }
+
     private static void add(WorldParticle p) {
         int max = Math.max(80, ClientConfig.particleDensity * 12);
         PARTICLES.add(p);
@@ -177,9 +189,9 @@ public final class NexoraParticleSystem {
                 case SPLASH -> GizmoDrawing.line(p.position, p.position.add(p.velocity.multiply(2.0)), 0xB8CDEEFF, 0.9f);
             }
         }
-        if (FeatureWeatherEnabled() && WeatherFeature.getWeather() != WeatherFeature.Weather.CLEAR) {
-            renderSnowCover(mc);
-        }
+        WeatherFeature.Weather weather = WeatherFeature.getWeather();
+        if (FeatureWeatherEnabled() && (weather == WeatherFeature.Weather.SNOW
+                || weather == WeatherFeature.Weather.BLIZZARD)) renderSnowCover(mc);
     }
 
     private static void renderSnowCover(MinecraftClient mc) {
