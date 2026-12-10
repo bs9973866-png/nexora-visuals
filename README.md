@@ -1,23 +1,32 @@
 # NEXORA VISUALS
 
-A monochrome visual client for Minecraft 1.21.11, built on Fabric with a custom rounded UI layer and modular client-side visuals.
+A monochrome visual client for Minecraft 1.21.11, built on Fabric and Java 21. NEXORA uses a rounded black/graphite interface, its own bitmap typeface, world-space ESP and a multi-pass post-processing pipeline.
 
-## Current foundation
+## Controls
 
-- Java 21 / Fabric Loader 0.18.4 / Fabric API 0.141.x
-- Right Shift opens the NEXORA menu
-- Category-based monochrome click GUI with rounded surfaces and custom toggle controls
-- Persistent settings in `config/nexora.json`
-- HUD watermark and Dynamic Island-style FPS pill
-- Optional coordinates panel
-- Target Info card with live entity name and health
-- Minimal crosshair Target ESP brackets for the entity currently under the crosshair
-- Client-only ChamParticles and ambient snowfall effects
-- GitHub Actions build verification
+- **Right Shift** — open the NEXORA Click GUI.
+- **Left click** a feature — enable or disable it.
+- **Right click** Weather / World Tweaks / View Model — cycle the available preset.
 
-## Design
+## Implemented
 
-The interface follows a restrained black / graphite / white direction. The UI drawing helper builds rounded surfaces from scanline fills; it does not depend on Minecraft's vanilla button widgets.
+- Category-based monochrome Click GUI with rounded surfaces and background blur.
+- Custom NEXORA bitmap font used by the interface branding and HUD watermark.
+- HUD watermark, Dynamic Island-style FPS pill, coordinates option and Target Info card.
+- **3D Target ESP** using world-space entity bounding boxes through the 1.21.11 gizmo collector. The standard path is depth-tested, so terrain can occlude boxes. The renderer scans living entities within 48 blocks.
+- Client-side Weather presets: Clear, Rain and Snow.
+- World Tweaks time presets: Day, Sunset, Night and Moonlit.
+- View Model first-person item transforms with Default, Compact, Low and Wide presets.
+- Shared animation clock, used by the pulsing Dynamic Island status indicator.
+- ChamParticles cosmetic particle feature.
+- Custom post-effect pipeline: bright-area extraction, horizontal and vertical blur passes, glow compositing and a final blit to the main framebuffer. Enable **Bloom + Glow** in Render.
+- Persistent base settings in config/nexora.json.
+
+## Important limitations
+
+Weather and time presets change local client world properties. In multiplayer, the server may override those values; these options do not alter server weather or world time. Snow is a client-side particle effect. The current World Tweaks implementation controls time presets and is not a full environment editor.
+
+The post-effect pipeline is compiled and registered as a Minecraft post effect, but should still be tested in-game on the target GPU/driver. Shader availability and performance can vary by graphics backend.
 
 ## Build
 
@@ -33,11 +42,7 @@ Or, after adding the Gradle wrapper:
 .\gradlew.bat build
 ```
 
-## Roadmap
-
-The following are planned and are not yet complete: projected world-space ESP for multiple entities, weather mode selection and full world-weather overrides, expanded World Tweaks, View Model controls, a dedicated shader/post-processing pipeline (blur, bloom and glow), a bundled custom font, and synchronized UI animations.
-
-NEXORA avoids presenting unfinished controls as implemented functionality. Each roadmap feature will be added against the exact 1.21.11 APIs and verified by CI.
+GitHub Actions runs the same Gradle build on pushes to main.
 
 ## License
 
