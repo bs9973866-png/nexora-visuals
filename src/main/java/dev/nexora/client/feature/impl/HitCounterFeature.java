@@ -21,13 +21,12 @@ public final class HitCounterFeature extends Feature {
 
     public static void register() {
         AttackEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
-            if (player == MinecraftClient.getInstance().player
-                    && entity instanceof LivingEntity
-                    && FeatureManager.find("Hit Counter").map(Feature::isEnabled).orElse(false)) {
-                count++;
-                if (FeatureManager.find("Hit Bubbles").map(Feature::isEnabled).orElse(false)) {
-                    NexoraParticleSystem.hitBurst(entity.getPos().add(0, entity.getHeight() * 0.5, 0));
-                }
+            boolean counterEnabled = FeatureManager.find("Hit Counter").map(Feature::isEnabled).orElse(false);
+            boolean bubblesEnabled = FeatureManager.find("Hit Bubbles").map(Feature::isEnabled).orElse(false);
+            if (player == MinecraftClient.getInstance().player && entity instanceof LivingEntity
+                    && (counterEnabled || bubblesEnabled)) {
+                if (counterEnabled) count++;
+                if (bubblesEnabled) NexoraParticleSystem.hitBurst(entity.getPos().add(0, entity.getHeight() * 0.5, 0));
             }
             return ActionResult.PASS;
         });
