@@ -51,7 +51,7 @@ Status legend:
 | FriendLabels | Pending |
 | FriendMarkers | Pending |
 | FriendScreen | Pending |
-| Gamma | Pending |
+| Gamma | Implemented in NEXRA — temporary client-side maximum brightness with restoration |
 | GuiCustomized | Existing foundation — NEXRA theme and appearance settings |
 | Hands | Existing foundation — view-model controls |
 | Hats | Pending |
