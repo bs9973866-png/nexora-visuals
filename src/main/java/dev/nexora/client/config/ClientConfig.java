@@ -5,13 +5,18 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonParseException;
 import net.fabricmc.loader.api.FabricLoader;
 import dev.nexora.client.feature.impl.ViewModelFeature;
+import dev.nexora.client.feature.Feature;
+import dev.nexora.client.feature.FeatureManager;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
 public final class ClientConfig {
     private static final Gson GSON=new GsonBuilder().setPrettyPrinting().create();
-    private static final Path FILE=FabricLoader.getInstance().getConfigDir().resolve("nexora.json");
+    private static final Path FILE=FabricLoader.getInstance().getConfigDir().resolve("nexra.json");
+    private static final Map<String, Boolean> SAVED_FEATURE_STATES = new LinkedHashMap<>();
     public static boolean hudEnabled=true,clickGuiBlur=true,showFps=true,showCoordinates=false;
     public static float clickGuiScale=1.0f;
     public static int clickGuiAccent=0xFFB7A5FF;
@@ -33,6 +38,8 @@ public final class ClientConfig {
         if(!Files.exists(FILE)){save();return;}
         try{
             Data d=GSON.fromJson(Files.readString(FILE),Data.class); if(d==null)return;
+            SAVED_FEATURE_STATES.clear();
+            if(d.featureStates!=null) SAVED_FEATURE_STATES.putAll(d.featureStates);
             hudEnabled=d.hudEnabled;clickGuiBlur=d.clickGuiBlur;showFps=d.showFps;showCoordinates=d.showCoordinates;
             watermarkEnabled=d.watermarkEnabled;islandEnabled=d.islandEnabled;targetInfoEnabled=d.targetInfoEnabled;
             targetEspEnabled=d.targetEspEnabled;weatherEnabled=d.weatherEnabled;fpsBoost=d.fpsBoost;particleOptimizer=d.particleOptimizer;espOptimizer=d.espOptimizer;premiumWeather=d.premiumWeather;weatherLite=d.weatherLite;hudMotionReduction=d.hudMotionReduction;hudAccent=d.hudAccent;clickGuiScale=clamp(d.clickGuiScale,.75f,1.35f);clickGuiAccent=d.clickGuiAccent;appearanceRoundness=Math.max(2,Math.min(22,d.appearanceRoundness));particleDensity=Math.max(20,Math.min(200,d.particleDensity));customParticles=d.customParticles;
@@ -41,8 +48,19 @@ public final class ClientConfig {
             ViewModelFeature.setCustom(d.vmX,d.vmY,d.vmZ,d.vmScale,d.vmRotX,d.vmRotY,d.vmRotZ);
         }catch(IOException|JsonParseException e){System.err.println("[NEXRA] Config load failed: "+e.getMessage());}
     }
+    public static void restoreFeatureStates(){
+        for (Feature feature : FeatureManager.all()) {
+            Boolean saved = SAVED_FEATURE_STATES.get(feature.getName());
+            if (saved != null) feature.setEnabled(saved);
+        }
+    }
     public static void save(){
-        Data d=new Data();d.hudEnabled=hudEnabled;d.clickGuiBlur=clickGuiBlur;d.showFps=showFps;d.showCoordinates=showCoordinates;
+        Data d=new Data();
+        if (FeatureManager.isInitialized()) {
+            SAVED_FEATURE_STATES.clear();
+            for (Feature feature : FeatureManager.all()) SAVED_FEATURE_STATES.put(feature.getName(), feature.isEnabled());
+        }
+        d.featureStates = new LinkedHashMap<>(SAVED_FEATURE_STATES);d.hudEnabled=hudEnabled;d.clickGuiBlur=clickGuiBlur;d.showFps=showFps;d.showCoordinates=showCoordinates;
         d.watermarkEnabled=watermarkEnabled;d.islandEnabled=islandEnabled;d.targetInfoEnabled=targetInfoEnabled;
         d.targetEspEnabled=targetEspEnabled;d.weatherEnabled=weatherEnabled;d.fpsBoost=fpsBoost;d.particleOptimizer=particleOptimizer;d.espOptimizer=espOptimizer;d.premiumWeather=premiumWeather;d.weatherLite=weatherLite;d.hudMotionReduction=hudMotionReduction;d.hudAccent=hudAccent;d.clickGuiScale=clickGuiScale;d.clickGuiAccent=clickGuiAccent;d.appearanceRoundness=appearanceRoundness;d.particleDensity=particleDensity;d.customParticles=customParticles;
         d.hudScale=hudScale;d.hudOpacity=hudOpacity;d.hudX=hudX;d.hudY=hudY;
@@ -60,6 +78,7 @@ public final class ClientConfig {
         public Element copy(){Element e=new Element(x,y,scale,opacity,color,visible);e.widthScale=widthScale;e.heightScale=heightScale;return e;}
     }
     private static final class Data{
+        Map<String, Boolean> featureStates = new LinkedHashMap<>();
         boolean hudEnabled=true,clickGuiBlur=true,showFps=true,showCoordinates=false,targetEspEnabled=true,weatherEnabled=false;
         boolean fpsBoost=false,particleOptimizer=false,espOptimizer=false,premiumWeather=true,weatherLite=false,hudMotionReduction=false;
         boolean watermarkEnabled=true,islandEnabled=true,targetInfoEnabled=true;
