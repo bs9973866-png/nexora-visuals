@@ -154,6 +154,12 @@ public final class ClickGuiScreen extends Screen {
                     MinecraftClient.getInstance().setScreen(new ViewModelSettingsScreen());
                     return true;
                 }
+                if (gearClick && (selected == FeatureCategory.VISUALS
+                        || feature instanceof FogFeature
+                        || feature instanceof SwingAnimationFeature
+                        || feature instanceof WeatherFeature
+                        || feature instanceof WorldTweaksFeature
+                        || feature.getName().equals("Weather HUD"))) return true;
                 if (gearClick && selected != FeatureCategory.VISUALS
                         && !(feature instanceof FogFeature)
                         && !(feature instanceof SwingAnimationFeature)
