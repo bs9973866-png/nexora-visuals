@@ -44,7 +44,8 @@ public final class FeatureManager {
  public static List<Feature> byCategory(FeatureCategory category){return FEATURES.stream().filter(f->f.getCategory()==category).toList();}
  public static Optional<Feature> find(String name){return FEATURES.stream().filter(f->f.getName().equalsIgnoreCase(name)).findFirst();}
  public static void tick(){
-  find("Auto Sprint").filter(AutoSprintFeature.class::isInstance).map(AutoSprintFeature.class::cast).filter(Feature::isEnabled).ifPresent(AutoSprintFeature::tick);\n  find("ChamParticles").filter(ChamParticlesFeature.class::isInstance).map(ChamParticlesFeature.class::cast).ifPresent(ChamParticlesFeature::tick);
+  find("Auto Sprint").filter(AutoSprintFeature.class::isInstance).map(AutoSprintFeature.class::cast).filter(Feature::isEnabled).ifPresent(AutoSprintFeature::tick);
+  find("ChamParticles").filter(ChamParticlesFeature.class::isInstance).map(ChamParticlesFeature.class::cast).ifPresent(ChamParticlesFeature::tick);
   find("Jump Circles").filter(JumpCirclesFeature.class::isInstance).map(JumpCirclesFeature.class::cast).ifPresent(JumpCirclesFeature::tick);
   if(find("World Tweaks").map(Feature::isEnabled).orElse(false))WorldTweaksFeature.apply();
   find("Gamma").filter(GammaFeature.class::isInstance).map(GammaFeature.class::cast).filter(Feature::isEnabled).ifPresent(GammaFeature::tick);
