@@ -67,6 +67,10 @@ public final class ClickGuiScreen extends Screen {
             if(active)c.fill(26,iy+2,28,iy+20,ClientConfig.clickGuiAccent);
             c.drawText(textRenderer,NexoraText.of(category.title()),38,iy+5,
                     active?0xFFF5F6FA:0xFF9298A7,false);
+            int total=FeatureManager.byCategory(category).size();
+            int enabled=(int)FeatureManager.byCategory(category).stream().filter(Feature::isEnabled).count();
+            c.drawText(textRenderer,NexoraText.of(enabled+"/"+total),124,iy+5,
+                    active?ClientConfig.clickGuiAccent:0xFF626977,false);
             i++;
         }
 
@@ -77,8 +81,9 @@ public final class ClickGuiScreen extends Screen {
         c.drawText(textRenderer,NexoraText.of("Персональная панель визуальных эффектов"),contentX,100,0xFF858C9B,false);
         UiDraw.rounded(c,W-238,91,105,23,7,enabledOnly?0xFF343047:0xFF1B202A);
         c.drawText(textRenderer,NexoraText.of(enabledOnly?"● ВКЛЮЧЁННЫЕ":"ВСЕ МОДУЛИ"),W-230,99,enabledOnly?ClientConfig.clickGuiAccent:0xFFADB3C0,false);
+        boolean anyEnabled=FeatureManager.byCategory(selected).stream().anyMatch(Feature::isEnabled);
         UiDraw.rounded(c,W-126,91,108,23,7,0xFF1B202A);
-        c.drawText(textRenderer,NexoraText.of("ВКЛ. ВСЕ"),W-111,99,0xFFADB3C0,false);
+        c.drawText(textRenderer,NexoraText.of(anyEnabled?"ВЫКЛ. ВСЕ":"ВКЛ. ВСЕ"),W-111,99,0xFFADB3C0,false);
         featureStartY=128;
         int row=0;
         var visibleFeatures=FeatureManager.byCategory(selected).stream().filter(f->!enabledOnly||f.isEnabled()).toList();
@@ -121,8 +126,9 @@ public final class ClickGuiScreen extends Screen {
         if(button==0&&my>=90&&my<=117&&mx>=W-240&&mx<=W-15){
             if(mx<=W-130){enabledOnly=!enabledOnly;moduleScroll=0;}
             else{
-                for(Feature feature:FeatureManager.byCategory(selected))feature.setEnabled(true);
-                NexoraToast.show("NEXORA · "+selected.title(),"Все модули категории включены");
+                boolean enable=FeatureManager.byCategory(selected).stream().noneMatch(Feature::isEnabled);
+                for(Feature feature:FeatureManager.byCategory(selected))feature.setEnabled(enable);
+                NexoraToast.show("NEXORA · "+selected.title(),enable?"Все модули включены":"Все модули выключены");
                 ClientConfig.save();
             }
             return true;
