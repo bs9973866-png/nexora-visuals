@@ -25,8 +25,13 @@ public final class ClickGuiScreen extends Screen {
 
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-        renderBackground(context, mouseX, mouseY, delta);
-        if (ClientConfig.clickGuiBlur) context.applyBlur();
+        // renderBackground already performs Minecraft's frame blur on 1.21.11.
+        // Calling context.applyBlur() here as well causes "Can only blur once per frame".
+        if (ClientConfig.clickGuiBlur) {
+            renderBackground(context, mouseX, mouseY, delta);
+        } else {
+            context.fill(0, 0, width, height, 0x99000000);
+        }
 
         panelLeft = (width - PANEL_WIDTH) / 2;
         panelTop = (height - PANEL_HEIGHT) / 2;
@@ -60,11 +65,11 @@ public final class ClickGuiScreen extends Screen {
             int rowY = featureStartY + row * 43;
             if (rowY + 35 > y + PANEL_HEIGHT - 18) break;
             UiDraw.rounded(context, contentX, rowY, PANEL_WIDTH - 170, 35, 7, 0xFF17171B);
-            context.drawText(textRenderer, Text.literal(feature.getName()).styled(style -> style.withFont(new StyleSpriteSource.Font(Identifier.of("nexora", "display")) )), contentX + 12, rowY + 7, 0xFFF1F1F3, false);
+            context.drawText(textRenderer, Text.literal(feature.getName()).styled(style -> style.withFont(new StyleSpriteSource.Font(Identifier.of("nexora", "display")))), contentX + 12, rowY + 7, 0xFFF1F1F3, false);
             String detail = feature.getDescription();
-            if (feature instanceof WeatherFeature) detail = "Preset: " + WeatherFeature.getWeather() + "  ·  RMB cycle";
-            else if (feature instanceof WorldTweaksFeature) detail = "Time: " + WorldTweaksFeature.getPreset() + "  ·  RMB cycle";
-            else if (feature instanceof ViewModelFeature) detail = "Preset: " + ViewModelFeature.getPreset() + "  ·  RMB cycle";
+            if (feature instanceof WeatherFeature) detail = "Preset: " + WeatherFeature.getWeather() + "  · RMB cycle";
+            else if (feature instanceof WorldTweaksFeature) detail = "Time: " + WorldTweaksFeature.getPreset() + "  · RMB cycle";
+            else if (feature instanceof ViewModelFeature) detail = "Preset: " + ViewModelFeature.getPreset() + "  · RMB cycle";
             context.drawText(textRenderer, detail, contentX + 12, rowY + 20, 0xFF85858D, false);
             int switchX = x + PANEL_WIDTH - 48;
             UiDraw.rounded(context, switchX, rowY + 10, 25, 14, 7,
