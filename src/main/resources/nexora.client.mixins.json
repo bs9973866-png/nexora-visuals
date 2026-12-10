@@ -17,7 +17,8 @@
     "ParticleManagerMixin",
     "NoHurtCamMixin",
     "NoBobMixin",
-    "NoFireOverlayMixin"
+    "NoFireOverlayMixin",
+    "NoUnderwaterOverlayMixin"
   ],
   "injectors": {
     "defaultRequire": 1
