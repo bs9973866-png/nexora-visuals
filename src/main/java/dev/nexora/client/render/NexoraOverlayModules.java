@@ -35,7 +35,7 @@ public final class NexoraOverlayModules {
       e->e instanceof net.minecraft.entity.LivingEntity living&&living.isAlive()).stream()
       .sorted(java.util.Comparator.comparingDouble(e->e.squaredDistanceTo(mc.player))).limit(3).toList();
    int row=62;
-   for(var entity:nearby){panel(c,sw-142,row,entity.getName().getString()+"  "+String.format("%.1fm",Math.sqrt(entity.squaredDistanceTo(mc.player))));row+=23;}
+   for(var entity:nearby){String label=on("Streamer Mode")&&entity instanceof net.minecraft.entity.player.PlayerEntity?"PLAYER":entity.getName().getString();panel(c,sw-142,row,label+"  "+String.format("%.1fm",Math.sqrt(entity.squaredDistanceTo(mc.player))));row+=23;}
   }
   if(on("Low Health Alert")&&mc.player.getHealth()<=6f){c.fill(0,0,sw,3,0xDFFF465F);c.fill(0,sh-3,sw,sh,0xDFFF465F);c.fill(0,0,3,sh,0xDFFF465F);c.fill(sw-3,0,sw,sh,0xDFFF465F);panel(c,sw/2-53,sh/2+25,"LOW HEALTH");}
   if(on("FPS Graph"))fpsGraph(c,sw-112,sh-66,100,48,mc);

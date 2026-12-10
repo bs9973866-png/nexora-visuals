@@ -36,7 +36,7 @@ public final class NexoraHud {
             c.drawText(mc.textRenderer,NexoraText.of(status),23,11,e.color,false);c.getMatrices().popMatrix();
         }
         if(ClientConfig.targetInfoEnabled&&ClientConfig.targetInfo.visible&&mc.crosshairTarget instanceof EntityHitResult hit&&hit.getEntity() instanceof LivingEntity target&&target.isAlive()){
-            Element e=ClientConfig.targetInfo;String name=target.getName().getString(),health=String.format(java.util.Locale.ROOT,"%.1f / %.1f HP",target.getHealth(),target.getMaxHealth());
+            Element e=ClientConfig.targetInfo;String name=FeatureManager.find("Streamer Mode").map(f->f.isEnabled()).orElse(false)&&target instanceof net.minecraft.entity.player.PlayerEntity?"PLAYER":target.getName().getString(),health=String.format(java.util.Locale.ROOT,"%.1f / %.1f HP",target.getHealth(),target.getMaxHealth());
             int w=Math.max(mc.textRenderer.getWidth(name),mc.textRenderer.getWidth(health))+24;
             c.getMatrices().pushMatrix();c.getMatrices().translate(12+e.x,c.getScaledWindowHeight()-58+e.y);c.getMatrices().scale(e.scale*ClientConfig.hudScale*e.widthScale,e.scale*ClientConfig.hudScale*e.heightScale);
             panel(c,0,0,w,46,e.opacity*ClientConfig.hudOpacity);c.drawText(mc.textRenderer,NexoraText.of(name),10,8,e.color,false);

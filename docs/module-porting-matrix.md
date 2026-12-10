@@ -127,7 +127,7 @@ Status legend:
 | Protect | Pending |
 | PvPSafe | Implemented in NEXRA — low-health warning when other players are nearby |
 | ServerPackUnlocker | Pending — requires compatibility and server-policy review |
-| StreamerMode | Pending |
+| StreamerMode | Existing foundation — masks player names in NEXRA target and distance HUD; full vanilla UI coverage pending |
 | TotemTracker | Existing foundation — totem count HUD exists; parity pending |
 | Xeaklt | Pending — behavior requires review before any implementation |
 
