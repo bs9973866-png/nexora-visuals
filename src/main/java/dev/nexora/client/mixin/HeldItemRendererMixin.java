@@ -15,11 +15,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class HeldItemRendererMixin {
     @Inject(method = "applyEquipOffset", at = @At("HEAD"))
     private void nexora$applyViewModel(MatrixStack matrices, Arm arm, float equipProgress, CallbackInfo ci) {
-        if (!ViewModelFeature.active) return;
-        matrices.translate(ViewModelFeature.offsetX, ViewModelFeature.offsetY, ViewModelFeature.offsetZ);
-        float scale = Math.max(0.35f, Math.min(1.75f, ViewModelFeature.scale));
-        matrices.scale(scale, scale, scale);
-        if (SwingAnimationFeature.class != null) {
+        if (ViewModelFeature.active) {
+            matrices.translate(ViewModelFeature.offsetX, ViewModelFeature.offsetY, ViewModelFeature.offsetZ);
+            float scale = Math.max(0.35f, Math.min(1.75f, ViewModelFeature.scale));
+            matrices.scale(scale, scale, scale);
+        }
+        if (SwingAnimationFeature.active) {
             float t = (System.nanoTime() % 4_000_000_000L) / 1_000_000_000.0f;
             float wave = (float) Math.sin(t * Math.PI * 2.0f);
             matrices.translate(wave * 0.006f, Math.abs(wave) * 0.008f, 0.0f);
