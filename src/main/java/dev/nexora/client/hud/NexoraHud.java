@@ -52,6 +52,6 @@ public final class NexoraHud {
         // Two-pass surface: dark translucent body and a subtle top highlight.
         context.fill(x, y, x + width, y + height, 0xD90B0B0D);
         context.fill(x, y, x + width, y + 1, 0x55FFFFFF);
-        context.fill(x, y + height - 1, x + width, y + height, 0x332FFFFFF);
+        context.fill(x, y + height - 1, x + width, y + height, 0x33FFFFFF);
     }
 }
