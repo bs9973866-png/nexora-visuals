@@ -9,79 +9,48 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.client.render.DrawStyle;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.util.hit.EntityHitResult;
+import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.debug.gizmo.GizmoDrawing;
-
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Cached world-space ESP. Entity queries are performed periodically on client
- * ticks rather than every rendered frame, keeping the render callback allocation-free.
- */
+/** Cached world-space ESP and tracers, updated outside the render loop. */
 public final class WorldEspRenderer {
-    private static final int MAX_TARGETS = 20;
-    private static final double SEARCH_RADIUS = 24.0;
-    private static final double SEARCH_RADIUS_SQUARED = SEARCH_RADIUS * SEARCH_RADIUS;
-    private static final int REFRESH_INTERVAL_TICKS = 5;
-    private static final DrawStyle BOX_STYLE = DrawStyle.stroked(0xEFFFFFFF, 1.35f);
-    private static final List<LivingEntity> CACHED_ENTITIES = new ArrayList<>(MAX_TARGETS);
-
-    private static ClientWorld cachedWorld;
-    private static int ticksUntilRefresh;
-
-    private WorldEspRenderer() {}
-
-    public static void register() {
-        ClientTickEvents.END_CLIENT_TICK.register(client -> refreshCache(client));
-        WorldRenderEvents.AFTER_ENTITIES.register(context -> render());
-    }
-
-    private static boolean isEnabled() {
-        return FeatureManager.find("Target ESP")
-                .map(Feature::isEnabled)
-                .orElse(ClientConfig.targetEspEnabled);
-    }
-
-    private static void refreshCache(MinecraftClient client) {
-        if (client.world != cachedWorld) {
-            cachedWorld = client.world;
-            CACHED_ENTITIES.clear();
-            ticksUntilRefresh = 0;
-        }
-
-        if (!isEnabled() || client.world == null || client.player == null) {
-            CACHED_ENTITIES.clear();
-            ticksUntilRefresh = 0;
-            return;
-        }
-
-        if (++ticksUntilRefresh < REFRESH_INTERVAL_TICKS) return;
-        ticksUntilRefresh = 0;
-        CACHED_ENTITIES.clear();
-
-        var player = client.player;
-        var searchBox = player.getBoundingBox().expand(SEARCH_RADIUS);
-        for (var entity : client.world.getOtherEntities(player, searchBox,
-                candidate -> candidate instanceof LivingEntity living && living.isAlive())) {
-            if (!(entity instanceof LivingEntity living)
-                    || living.squaredDistanceTo(player) > SEARCH_RADIUS_SQUARED) {
-                continue;
-            }
-
-            CACHED_ENTITIES.add(living);
-            if (CACHED_ENTITIES.size() >= MAX_TARGETS) break;
-        }
-    }
-
-    private static void render() {
-        if (!isEnabled() || CACHED_ENTITIES.isEmpty()) return;
-
-        MinecraftClient client = MinecraftClient.getInstance();
-        if (client.world == null || client.player == null) return;
-
-        for (LivingEntity living : CACHED_ENTITIES) {
-            if (!living.isAlive()) continue;
-            GizmoDrawing.box(living.getBoundingBox().expand(0.025), BOX_STYLE);
-        }
-    }
+ private static final int MAX_TARGETS=20;
+ private static final double SEARCH_RADIUS=24.0,SEARCH_RADIUS_SQUARED=SEARCH_RADIUS*SEARCH_RADIUS;
+ private static final int REFRESH_INTERVAL_TICKS=5;
+ private static final DrawStyle BOX_STYLE=DrawStyle.stroked(0xEFFFFFFF,1.35f);
+ private static final DrawStyle TARGET_STYLE=DrawStyle.stroked(0xFFFF7D9B,1.8f);
+ private static final List<LivingEntity> CACHED_ENTITIES=new ArrayList<>(MAX_TARGETS);
+ private static ClientWorld cachedWorld;
+ private static int ticksUntilRefresh;
+ private WorldEspRenderer(){}
+ public static void register(){ClientTickEvents.END_CLIENT_TICK.register(WorldEspRenderer::refreshCache);WorldRenderEvents.AFTER_ENTITIES.register(context->render());}
+ private static boolean enabled(String name){return FeatureManager.find(name).map(Feature::isEnabled).orElse(false);}
+ private static boolean isEnabled(){return FeatureManager.find("Target ESP").map(Feature::isEnabled).orElse(ClientConfig.targetEspEnabled);}
+ private static void refreshCache(MinecraftClient client){
+  if(client.world!=cachedWorld){cachedWorld=client.world;CACHED_ENTITIES.clear();ticksUntilRefresh=0;}
+  if((!isEnabled()&&!enabled("Tracers")&&!enabled("Entity Distance"))||client.world==null||client.player==null){CACHED_ENTITIES.clear();ticksUntilRefresh=0;return;}
+  if(++ticksUntilRefresh<REFRESH_INTERVAL_TICKS)return;ticksUntilRefresh=0;CACHED_ENTITIES.clear();
+  var player=client.player;var box=player.getBoundingBox().expand(SEARCH_RADIUS);
+  for(var entity:client.world.getOtherEntities(player,box,e->e instanceof LivingEntity l&&l.isAlive())){
+   if(!(entity instanceof LivingEntity living)||living.squaredDistanceTo(player)>SEARCH_RADIUS_SQUARED)continue;
+   CACHED_ENTITIES.add(living);if(CACHED_ENTITIES.size()>=MAX_TARGETS)break;
+  }
+ }
+ private static void render(){
+  MinecraftClient client=MinecraftClient.getInstance();
+  if(client.world==null||client.player==null||CACHED_ENTITIES.isEmpty())return;
+  boolean esp=isEnabled(),tracers=enabled("Tracers"),highlight=enabled("Target Highlight");
+  if(!esp&&!tracers)return;
+  Vec3d eye=client.player.getEyePos();
+  var hit=client.crosshairTarget instanceof EntityHitResult entityHit?entityHit.getEntity():null;
+  for(LivingEntity living:CACHED_ENTITIES){
+   if(!living.isAlive())continue;
+   boolean target=living==hit;
+   if(esp)GizmoDrawing.box(living.getBoundingBox().expand(0.025),target&&highlight?TARGET_STYLE:BOX_STYLE);
+   if(tracers)GizmoDrawing.line(eye,living.getBoundingBox().getCenter(),target?0xFFFF7D9B:0xAAB7A5FF,target?1.65f:1.0f);
+  }
+ }
 }

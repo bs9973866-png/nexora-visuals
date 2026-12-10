@@ -25,7 +25,6 @@ public final class FeatureManager {
   FEATURES.add(new UtilityFeature("Tracers","Depth-aware lines to nearby living entities",FeatureCategory.RENDER));
   FEATURES.add(new UtilityFeature("Entity Distance","Distance labels for nearby entities",FeatureCategory.RENDER));
   FEATURES.add(new UtilityFeature("Target Highlight","Emphasize entity under crosshair",FeatureCategory.COMBAT));
-  FEATURES.add(new UtilityFeature("Night Vision","Client-side brightness boost",FeatureCategory.VISUALS));
   initialized=true;
  }
  public static List<Feature> all(){return Collections.unmodifiableList(FEATURES);}

@@ -30,6 +30,13 @@ public final class NexoraOverlayModules {
   if(on("Totem Counter")){int n=0;for(int i=0;i<mc.player.getInventory().size();i++){var st=mc.player.getInventory().getStack(i);if(st.isOf(Items.TOTEM_OF_UNDYING))n+=st.getCount();}panel(c,12,sh-109,"TOTEMS  "+n);}
   if(on("Item Durability")){var st=mc.player.getMainHandStack();if(st.isDamageable()){int p=Math.round((st.getMaxDamage()-st.getDamage())*100f/st.getMaxDamage());panel(c,sw-145,sh-36,"DURABILITY  "+p+"%");}}
   if(on("Weather HUD"))panel(c,sw-150,38,"NEXORA  "+WeatherFeature.getWeather().name());
+  if(on("Entity Distance")){
+   var nearby=mc.world.getOtherEntities(mc.player,mc.player.getBoundingBox().expand(20),
+      e->e instanceof net.minecraft.entity.LivingEntity living&&living.isAlive()).stream()
+      .sorted(java.util.Comparator.comparingDouble(e->e.squaredDistanceTo(mc.player))).limit(3).toList();
+   int row=62;
+   for(var entity:nearby){panel(c,sw-142,row,entity.getName().getString()+"  "+String.format("%.1fm",Math.sqrt(entity.squaredDistanceTo(mc.player))));row+=23;}
+  }
   if(on("Low Health Alert")&&mc.player.getHealth()<=6f){c.fill(0,0,sw,3,0xDFFF465F);c.fill(0,sh-3,sw,sh,0xDFFF465F);c.fill(0,0,3,sh,0xDFFF465F);c.fill(sw-3,0,sw,sh,0xDFFF465F);panel(c,sw/2-53,sh/2+25,"LOW HEALTH");}
   if(on("FPS Graph"))fpsGraph(c,sw-112,sh-66,100,48,mc);
  }
