@@ -3,6 +3,8 @@ package dev.nexora.client.hud;
 import dev.nexora.client.config.ClientConfig;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.util.hit.EntityHitResult;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.util.math.MathHelper;
 
@@ -35,6 +37,26 @@ public final class NexoraHud {
             panel(context, center - width / 2, 12, width, 27);
             context.fill(center - width / 2 + 10, 23, center - width / 2 + 15, 28, 0xFFFFFFFF);
             context.drawText(client.textRenderer, status, center - width / 2 + 21, 21, 0xFFECECEF, false);
+        }
+
+        if (ClientConfig.targetInfoEnabled && client.crosshairTarget instanceof EntityHitResult hit
+                && hit.getEntity() instanceof LivingEntity target && target.isAlive()) {
+            String name = target.getName().getString();
+            String health = String.format(java.util.Locale.ROOT, "%.1f / %.1f HP",
+                    target.getHealth(), target.getMaxHealth());
+            int cardWidth = Math.max(client.textRenderer.getWidth(name),
+                    client.textRenderer.getWidth(health)) + 24;
+            int cardX = 12;
+            int cardY = context.getScaledWindowHeight() - 58;
+            panel(context, cardX, cardY, cardWidth, 46);
+            context.drawText(client.textRenderer, name, cardX + 10, cardY + 8, 0xFFFFFFFF, false);
+            context.drawText(client.textRenderer, health, cardX + 10, cardY + 23, 0xFFB8B8BE, false);
+            float ratio = target.getMaxHealth() <= 0 ? 0 : target.getHealth() / target.getMaxHealth();
+            int barWidth = cardWidth - 20;
+            context.fill(cardX + 10, cardY + 39, cardX + 10 + barWidth, cardY + 42, 0xFF343439);
+            context.fill(cardX + 10, cardY + 39,
+                    cardX + 10 + Math.round(barWidth * Math.max(0, Math.min(1, ratio))),
+                    cardY + 42, 0xFFFFFFFF);
         }
 
         if (ClientConfig.showCoordinates) {
