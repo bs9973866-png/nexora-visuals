@@ -119,7 +119,7 @@ public final class ClickGuiScreen extends Screen {
                     0x332E3540, 0xFFAEB7C4);
         }
         UiDraw.glass(c, 180, H - 57, W - 202, 34, 9, 0.62f, false);
-        c.drawText(textRenderer, NexoraText.of("LMB  TOGGLE     ⚙  SETTINGS     RMB  PRESET"),
+        c.drawText(textRenderer, NexoraText.of("LMB  TOGGLE     ⚙  SETTINGS     RMB  QUICK ACTION"),
                 194, H - 45, 0xFF9CA6B3, false);
         c.drawText(textRenderer, NexoraText.of("F8  HUD STUDIO"), W - 162, H - 45,
                 0xFFE0E4EA, false);
